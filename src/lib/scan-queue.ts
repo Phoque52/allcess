@@ -1,3 +1,5 @@
+import { envPositiveInt } from "@/lib/env";
+
 /**
  * A minimal in-process, concurrency-limited job queue. This is intentionally
  * not a durable queue: it lives in this Node process's memory, so a restart
@@ -41,7 +43,7 @@ class ScanQueue {
 const globalForQueue = globalThis as unknown as { scanQueue?: ScanQueue };
 
 export const scanQueue =
-  globalForQueue.scanQueue ?? new ScanQueue(Number(process.env.SCAN_CONCURRENCY ?? 2));
+  globalForQueue.scanQueue ?? new ScanQueue(envPositiveInt(process.env.SCAN_CONCURRENCY, 2));
 
 if (process.env.NODE_ENV !== "production") {
   globalForQueue.scanQueue = scanQueue;

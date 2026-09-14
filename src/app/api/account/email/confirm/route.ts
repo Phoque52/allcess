@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { consumeVerificationToken } from "@/lib/verification-token";
 
 function redirectTo(req: Request, path: string): NextResponse {
-  return NextResponse.redirect(new URL(path, process.env.NEXT_PUBLIC_SITE_URL ?? req.url));
+  return NextResponse.redirect(new URL(path, process.env.NEXT_PUBLIC_SITE_URL?.trim() || req.url));
 }
 
 /**

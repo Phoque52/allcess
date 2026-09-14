@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { scanQueue } from "@/lib/scan-queue";
 import { runScan } from "@/lib/scan-runner";
 import { recoverScansOnStartup, failStalledScans } from "@/lib/scan-recovery";
+import { envPositiveInt } from "@/lib/env";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const WEEK_MS = 7 * DAY_MS;
@@ -9,7 +10,7 @@ const WEEK_MS = 7 * DAY_MS;
 // How often we check for sites that are due for an automatic scan. Coarse
 // on purpose: no schedule here needs minute-level precision, and this can be
 // overridden for testing.
-const TICK_MS = Number(process.env.SCHEDULER_TICK_MS ?? 5 * 60 * 1000);
+const TICK_MS = envPositiveInt(process.env.SCHEDULER_TICK_MS, 5 * 60 * 1000);
 
 /** Every frequency the scheduler acts on, and how far ahead each one reschedules. */
 export const RECURRING_FREQUENCIES = ["DAILY", "WEEKLY", "MONTHLY", "YEARLY"] as const;

@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site-meta";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = SITE_URL;
 
   // The marketing pages were missing here, so nothing but the landing page
   // and the two legal pages was being offered to crawlers.

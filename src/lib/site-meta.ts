@@ -19,5 +19,11 @@ export const CONTACT_EMAIL =
 export const LEGAL_JURISDICTION =
   process.env.NEXT_PUBLIC_LEGAL_JURISDICTION?.trim() || "Türkiye";
 
+/**
+ * The site's public address, without a trailing slash. Read as a literal
+ * process.env.NEXT_PUBLIC_SITE_URL so Next can compile it into the build.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
+
 /** Bump when the Terms or Privacy text materially changes. */
 export const LEGAL_LAST_UPDATED = "7 September 2026";

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Titillium_Web } from "next/font/google";
 import "./globals.css";
 import { THEME_INIT_SCRIPT, THEME_COLOR, DEFAULT_THEME } from "@/lib/theme";
+import { SITE_URL } from "@/lib/site-meta";
 
 const titillium = Titillium_Web({
   subsets: ["latin"],
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   description:
     "The simplest way to run a professional accessibility scan on your store. Automated scanning with axe-core, results explained in plain English.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Allcess",
     description:

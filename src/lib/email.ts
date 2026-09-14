@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { envString } from "@/lib/env";
 
 /**
  * Transactional email, used only for account-security messages right now:
@@ -11,7 +12,7 @@ import { Resend } from "resend";
  * confused about whether anything happened.
  */
 
-const FROM = process.env.EMAIL_FROM ?? "Allcess <onboarding@resend.dev>";
+const FROM = envString(process.env.EMAIL_FROM, "Allcess <onboarding@resend.dev>");
 
 function client(): Resend | null {
   const key = process.env.RESEND_API_KEY;
