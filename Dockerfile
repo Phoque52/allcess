@@ -2,8 +2,8 @@
 #
 # One stage on purpose. The running server needs nearly everything the build
 # does: Puppeteer's own Chrome and the system libraries it links against, and
-# Prisma's CLI, which runs `migrate deploy` from this same image before each
-# release. A slimmer runtime stage would have to copy all of that back in.
+# Prisma's CLI, which applies database migrations each time the container
+# starts. A slimmer runtime stage would have to copy all of that back in.
 #
 # Railway builds on linux/amd64, which matters: Chrome for Testing has no
 # ARM Linux build.
@@ -15,7 +15,8 @@ WORKDIR /app
 # Chrome downloads into the project rather than root's home directory, so the
 # unprivileged user the server runs as can still find and execute it.
 ENV PUPPETEER_CACHE_DIR=/app/.cache/puppeteer \
-    NEXT_TELEMETRY_DISABLED=1
+    NEXT_TELEMETRY_DISABLED=1 \
+    PRISMA_HIDE_UPDATE_MESSAGE=true
 
 # openssl before `npm ci`: Prisma picks which native migration engine to
 # download by detecting the installed OpenSSL, and slim images have none.
@@ -75,7 +76,18 @@ RUN chown -R node:node /app/.next
 USER node
 
 EXPOSE 3000
-# The Next binary directly rather than through npx, which sits in between as
-# an extra process and has not always passed on the shutdown signal. Next
-# listens on Railway's PORT and on all interfaces by default.
-CMD ["node_modules/.bin/next", "start"]
+# Migrations first, then the server. They live here rather than in a Railway
+# pre-deploy step because Railway stopped reading railway.json for services
+# created after 28 August 2026, so that step never ran and the first deploy
+# started against a database with no tables.
+#
+# `migrate deploy` only applies migrations not yet recorded, and holds a
+# Postgres advisory lock while it does, so it is safe on every restart and when
+# an old and new container briefly overlap during a deploy. If it fails, the
+# container exits and never answers the health check, so Railway keeps the
+# previous deployment serving.
+#
+# `exec` replaces the shell with the server, so Railway's shutdown signal
+# reaches Next directly instead of stopping at sh. Next binds to Railway's PORT
+# on all interfaces by default.
+CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && exec node_modules/.bin/next start"]
