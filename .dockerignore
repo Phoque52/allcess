@@ -1,0 +1,16 @@
+# Keep the build context small and secrets out of the image.
+node_modules
+.next
+.cache
+.git
+.env
+.env.*
+!.env.example
+media-source
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+.claude
+.axe-*.mjs
+Dockerfile
+.dockerignore

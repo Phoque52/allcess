@@ -1,0 +1,18 @@
+# Dependencies and build output: rebuilt from package-lock.json on every deploy.
+node_modules
+.next
+.cache
+tsconfig.tsbuildinfo
+
+# Secrets. Production values live in Railway's variables, never in the repo.
+.env
+.env.local
+.env.*.local
+
+# Raw screen recordings. The web encodes in public/ are what ship.
+media-source/
+
+# Local tooling and OS clutter.
+.claude/
+.DS_Store
+*.log

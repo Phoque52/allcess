@@ -1,0 +1,73 @@
+# Builds and runs Allcess.
+#
+# One stage on purpose. The running server needs nearly everything the build
+# does: Puppeteer's own Chrome and the system libraries it links against, and
+# Prisma's CLI, which runs `migrate deploy` from this same image before each
+# release. A slimmer runtime stage would have to copy all of that back in.
+#
+# Railway builds on linux/amd64, which matters: Chrome for Testing has no
+# ARM Linux build.
+
+FROM node:24-bookworm-slim
+
+WORKDIR /app
+
+# Chrome downloads into the project rather than root's home directory, so the
+# unprivileged user the server runs as can still find and execute it.
+ENV PUPPETEER_CACHE_DIR=/app/.cache/puppeteer \
+    NEXT_TELEMETRY_DISABLED=1
+
+# openssl before `npm ci`: Prisma picks which native migration engine to
+# download by detecting the installed OpenSSL, and slim images have none.
+# The fonts are what the PDF report and scanned pages render with; without
+# them Helvetica and Arial fall back to missing glyphs.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends openssl ca-certificates fonts-liberation fonts-dejavu-core \
+ && rm -rf /var/lib/apt/lists/*
+
+# Dependencies first, so source edits don't redo the slow install layer.
+# `npm ci` installs exactly package-lock.json, which matters here because
+# package.json asks for "latest" on several packages. Dev dependencies are
+# needed: Tailwind and TypeScript for the build, Prisma's CLI at release.
+COPY package.json package-lock.json prisma.config.ts ./
+COPY prisma ./prisma
+# prisma.config.ts reads DATABASE_URL when it loads, and the postinstall
+# `prisma generate` needs it to exist, not to work. The real value only ever
+# reaches the running container, never an image layer.
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npm ci --include=dev
+
+# The system libraries Chrome needs. Puppeteer knows the exact list for the
+# Chrome it downloaded, but calls apt-get without refreshing the package
+# index, which slim images ship empty, so refresh it first.
+RUN apt-get update \
+ && npx puppeteer browsers install chrome --install-deps \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY . .
+
+# NEXT_PUBLIC_ values are compiled into the JavaScript at build time, so they
+# have to be present now; setting them only at runtime changes nothing.
+# Railway passes a service variable in only when it is declared here.
+ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_CONTACT_EMAIL
+ARG NEXT_PUBLIC_LEGAL_JURISDICTION
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL \
+    NEXT_PUBLIC_LEGAL_JURISDICTION=$NEXT_PUBLIC_LEGAL_JURISDICTION
+
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npm run build
+
+ENV NODE_ENV=production
+
+# The server writes its cache under .next at runtime; everything else stays
+# read-only to it. Running as `node` rather than root limits what a page
+# that broke out of Chrome's renderer could reach, since Chrome runs without
+# its own sandbox in a container.
+RUN chown -R node:node /app/.next
+USER node
+
+EXPOSE 3000
+# The Next binary directly rather than through npx, which sits in between as
+# an extra process and has not always passed on the shutdown signal. Next
+# listens on Railway's PORT and on all interfaces by default.
+CMD ["node_modules/.bin/next", "start"]

@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique
+  // Null for accounts created through an OAuth provider, which never set one.
+  passwordHash       String?
+  name               String?
+  image              String?   @db.Text
+  emailNotifications Boolean   @default(true)
+  emailVerified      DateTime?
+  // Where an in-flight email change is headed, until the new address is
+  // confirmed. The `email` field only moves once verification succeeds.
+  pendingEmail       String?
+  // Tokens carry the value this had when they were issued; anything older is
+  // rejected. Incremented on password change and on email change, so those
+  // actions really do kick out other devices. Deliberately a counter rather
+  // than a timestamp: no clock skew, no timezone semantics, no ambiguity
+  // about which of two instants came first.
+  sessionsVersion    Int       @default(0)
+  createdAt          DateTime  @default(now())
+
+  sites    Site[]
+  accounts Account[]
+  tokens   VerificationToken[]
+}
+
+/// An OAuth provider account linked to a user (Auth.js's standard shape).
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+enum TokenPurpose {
+  EMAIL_CHANGE
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+/// Single-use, expiring tokens for email verification and email changes.
+/// Only a hash of the token is stored, so a database leak doesn't hand an
+/// attacker usable links.
+model VerificationToken {
+  id        String       @id @default(cuid())
+  userId    String
+  tokenHash String       @unique
+  purpose   TokenPurpose
+  /// The address being confirmed — for an email change this is the new one.
+  target    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+}
+
+enum ScanFrequency {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+model Site {
+  id            String        @id @default(cuid())
+  userId        String
+  url           String
+  name          String
+  createdAt     DateTime      @default(now())
+  scanFrequency ScanFrequency @default(NONE)
+  nextScanAt    DateTime? // when the scheduler should next auto-run a scan; null if not scheduled
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scans Scan[]
+
+  @@unique([userId, url])
+  @@index([scanFrequency, nextScanAt])
+}
+
+enum ScanStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+// Detected once per scan from the entry page's HTML, so remediation
+// guidance can be tailored to the platform instead of staying generic.
+enum Platform {
+  SHOPIFY
+  WOOCOMMERCE
+  OTHER
+}
+
+// A Scan is one crawl of a site: it can cover many pages (see ScanPage),
+// capped and time-boxed so one crawl can't run forever. The count fields
+// here are aggregates across every page in the crawl.
+model Scan {
+  id           String     @id @default(cuid())
+  siteId       String
+  status       ScanStatus @default(PENDING)
+  createdAt    DateTime   @default(now())
+  startedAt    DateTime?
+  completedAt  DateTime?
+  errorMessage String?
+
+  pagesFound   Int? // distinct same-origin pages discovered while crawling
+  pagesScanned Int? // how many were actually scanned (<= pagesFound, capped)
+  truncated    Boolean @default(false) // true if more pages were found than the cap allows
+  platform     Platform? // detected from the entry page; null if not yet detected or scan failed early
+
+  // Two different units, and conflating them misleads people: `issueCount`
+  // is how many distinct rules failed (the number of problems to fix), while
+  // `violationCount` is how many individual elements failed (the size of the
+  // job). One broken link template can be 1 issue and 166 violations.
+  issueCount     Int?
+  violationCount Int?
+  criticalCount  Int?
+  seriousCount   Int?
+  moderateCount  Int?
+  minorCount     Int?
+
+  site       Site        @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  pages      ScanPage[]
+  violations Violation[]
+
+  @@index([siteId, createdAt])
+}
+
+// One page within a crawl. Kept even when a single page fails to load, so a
+// broken page doesn't take down the whole site's crawl.
+model ScanPage {
+  id             String     @id @default(cuid())
+  scanId         String
+  url            String
+  status         ScanStatus @default(PENDING)
+  errorMessage   String?
+  scannedAt      DateTime?
+  violationCount Int?
+  criticalCount  Int?
+  seriousCount   Int?
+  moderateCount  Int?
+  minorCount     Int?
+
+  scan       Scan        @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  violations Violation[]
+
+  @@index([scanId])
+}
+
+enum Severity {
+  CRITICAL
+  SERIOUS
+  MODERATE
+  MINOR
+}
+
+model Violation {
+  id          String   @id @default(cuid())
+  scanId      String
+  scanPageId  String
+  ruleId      String
+  impact      Severity
+  description String
+  helpUrl     String
+  target      Json
+  html        String
+
+  scan     Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  scanPage ScanPage @relation(fields: [scanPageId], references: [id], onDelete: Cascade)
+
+  @@index([scanId, ruleId])
+  @@index([scanPageId])
+}

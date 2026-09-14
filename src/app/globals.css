@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Every colour in the app is a channel triplet here rather than a hex value
+ * in the Tailwind config, so `bg-canvas` and `text-ink` resolve differently
+ * under `.dark` without any component carrying a `dark:` variant. The
+ * triplet form (not `#RRGGBB`) is what lets Tailwind's `<alpha-value>`
+ * placeholder keep working, which matters because the codebase leans on
+ * `text-ink/60` and `bg-clay/40` throughout.
+ *
+ * Contrast was checked against WCAG AA for both themes before these were
+ * committed. We ship an accessibility scanner; our own site has to pass it.
+ */
+:root {
+  color-scheme: light;
+
+  --canvas: 244 245 247; /* #F4F5F7 page background */
+  --surface: 255 255 255; /* #FFFFFF cards and panels */
+  --clay: 238 240 242; /* #EEF0F2 subtle fills, hover states */
+  --line: 220 223 227; /* #DCDFE3 dividers and card edges */
+  --line-strong: 168 175 183; /* #A8AFB7 the visible edge of a control */
+  --ink: 21 24 28; /* #15181C primary text */
+  --cream: 255 255 255; /* #FFFFFF text that sits on top of `ink` */
+  --moss: 85 99 111; /* #55636F muted text */
+
+  /* Brand orange is identity, so it does not move between themes. Only the
+     orange that carries text does, because a 4.5:1 orange on white is a
+     different colour from a 4.5:1 orange on near-black. */
+  --rust: 255 90 31; /* #FF5A1F */
+  --rust-dark: 219 71 18; /* #DB4712 hover on filled orange */
+  --rust-deep: 194 65 12; /* #C2410C links, icons, interactive text */
+  --rust-deeper: 154 51 9; /* #9A3309 hover on the above */
+  --on-rust: 21 24 28; /* #15181C fixed dark text for orange fills */
+
+  /* Severity keeps the conventional red/orange/yellow/grey register in both
+     themes. People read these by habit and re-hueing them would cost more
+     comprehension than it buys in tidiness. */
+  --sev-critical: 185 28 28; /* #B91C1C */
+  --sev-serious: 194 65 12; /* #C2410C */
+  --sev-moderate: 133 77 14; /* #854D0E */
+  --sev-minor: 75 85 99; /* #4B5563 */
+  --sev-critical-soft: 254 226 226; /* #FEE2E2 */
+  --sev-serious-soft: 255 237 213; /* #FFEDD5 */
+  --sev-moderate-soft: 254 249 195; /* #FEF9C3 */
+  --sev-minor-soft: 243 244 246; /* #F3F4F6 */
+
+  /* Bar and chart fills. Unlike the text colours above these sit on their
+     own, so they stay saturated and only lighten enough to hold up against
+     a dark backdrop. */
+  --bar-critical: 220 38 38; /* #DC2626 */
+  --bar-serious: 249 115 22; /* #F97316 */
+  --bar-moderate: 234 179 8; /* #EAB308 */
+  --bar-minor: 156 163 175; /* #9CA3AF */
+
+  --ok: 21 128 61; /* #15803D confirmations */
+  --danger: 220 38 38; /* #DC2626 fill of a destructive button */
+  --danger-strong: 185 28 28; /* #B91C1C its hover */
+
+  /* Decorative hero grid. Not a token colour because it is deliberately at
+     the edge of visibility, and the alpha it needs differs per theme. */
+  --grid-line: rgba(21, 24, 28, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --canvas: 16 19 23; /* #101317 */
+  --surface: 28 33 39; /* #1C2127 — lifted off the canvas enough that a card
+                          reads as a card without leaning on a shadow, which
+                          is nearly invisible on a dark ground */
+  --clay: 38 44 51; /* #262C33 */
+  --line: 44 51 58; /* #2C333A */
+  --line-strong: 74 83 93; /* #4A535D */
+  --ink: 231 234 238; /* #E7EAEE */
+  --cream: 16 19 23; /* #101317 — inverted, so `bg-ink text-cream` still reads */
+  --moss: 154 166 178; /* #9AA6B2 */
+
+  --rust: 255 90 31; /* unchanged: the mark is the mark */
+  --rust-dark: 255 112 56; /* #FF7038 — hover brightens rather than darkens */
+  --rust-deep: 255 139 77; /* #FF8B4D 7.4:1 on surface */
+  --rust-deeper: 255 168 117; /* #FFA875 */
+  --on-rust: 21 24 28; /* still dark: orange is a light fill in both themes */
+
+  --sev-critical: 255 107 107; /* #FF6B6B */
+  --sev-serious: 255 162 76; /* #FFA24C */
+  --sev-moderate: 232 199 102; /* #E8C766 */
+  --sev-minor: 169 179 189; /* #A9B3BD */
+  --sev-critical-soft: 58 26 28; /* #3A1A1C */
+  --sev-serious-soft: 58 36 18; /* #3A2412 */
+  --sev-moderate-soft: 50 43 18; /* #322B12 */
+  --sev-minor-soft: 38 43 49; /* #262B31 */
+
+  --bar-critical: 248 81 81; /* #F85151 */
+  --bar-serious: 251 146 60; /* #FB923C */
+  --bar-moderate: 234 190 62; /* #EABE3E */
+  --bar-minor: 138 148 159; /* #8A949F */
+
+  --ok: 93 211 158; /* #5DD39E */
+  --danger: 220 38 38;
+  --danger-strong: 239 68 68; /* #EF4444 — hover brightens here too */
+
+  --grid-line: rgba(231, 234, 238, 0.055);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Edge ships its own reveal control inside password inputs. We provide our
+   own, so hide the native one rather than showing two eye icons. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* The theme flips instantly on toggle by default, which reads as a flash.
+   A short tint transition on the two surfaces that cover the most area is
+   enough to make it feel deliberate without animating every element. */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  html {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+}
