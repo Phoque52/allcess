@@ -19,10 +19,13 @@ ENV PUPPETEER_CACHE_DIR=/app/.cache/puppeteer \
 
 # openssl before `npm ci`: Prisma picks which native migration engine to
 # download by detecting the installed OpenSSL, and slim images have none.
+# unzip: Puppeteer unpacks Chrome with it and the slim image doesn't ship it.
+# Without it the first Railway builds failed, while every Mac, which has unzip
+# built in, worked.
 # The fonts are what the PDF report and scanned pages render with; without
 # them Helvetica and Arial fall back to missing glyphs.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends openssl ca-certificates fonts-liberation fonts-dejavu-core \
+ && apt-get install -y --no-install-recommends openssl ca-certificates unzip fonts-liberation fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
 
 # Dependencies first, so source edits don't redo the slow install layer.
@@ -34,12 +37,17 @@ COPY prisma ./prisma
 # prisma.config.ts reads DATABASE_URL when it loads, and the postinstall
 # `prisma generate` needs it to exist, not to work. The real value only ever
 # reaches the running container, never an image layer.
-RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npm ci --include=dev
+# PUPPETEER_SKIP_DOWNLOAD: Chrome gets its own step below, where a failure
+# stops the build. Puppeteer's install script only prints a warning when the
+# download fails, which once let an empty Chrome folder into the image.
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev
 
-# The system libraries Chrome needs. Puppeteer knows the exact list for the
-# Chrome it downloaded, but calls apt-get without refreshing the package
-# index, which slim images ship empty, so refresh it first.
+# Chrome, at the exact version this Puppeteer release is built for, plus the
+# system libraries it needs. Puppeteer knows that list, but calls apt-get
+# without refreshing the package index, which slim images ship empty, so
+# refresh it first. Any leftover partial download is cleared before starting.
 RUN apt-get update \
+ && rm -rf "$PUPPETEER_CACHE_DIR" \
  && npx puppeteer browsers install chrome --install-deps \
  && rm -rf /var/lib/apt/lists/*
 
