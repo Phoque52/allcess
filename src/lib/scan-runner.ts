@@ -9,6 +9,7 @@ import { detectPlatform } from "@/lib/platform-detection";
 import { MAX_PAGES } from "@/lib/scan-limits";
 import { CHROME_LAUNCH_OPTIONS } from "@/lib/chrome";
 import { discoverFaviconUrl } from "@/lib/favicon-discovery";
+import { notifyScheduledScanFinished } from "@/lib/scan-notifications";
 
 const NAVIGATION_TIMEOUT_MS = 30_000;
 const ANALYSIS_TIMEOUT_MS = 30_000;
@@ -299,6 +300,8 @@ export async function runScan(scanId: string): Promise<void> {
       await browser.close().catch(() => {});
     }
   }
+
+  if (scan.scheduled) await notifyScheduledScanFinished(scanId);
 }
 
 // Counts by affected element (node), not by rule — a rule that matches 10

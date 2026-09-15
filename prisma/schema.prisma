@@ -132,6 +132,10 @@ model Scan {
   startedAt    DateTime?
   completedAt  DateTime?
   errorMessage String?
+  // Started by the site's schedule rather than a "Run scan" click. Only these
+  // email their results: someone who starts a scan by hand is already in the
+  // app, where the scan-finished alert covers it.
+  scheduled    Boolean    @default(false)
 
   pagesFound   Int? // distinct same-origin pages discovered while crawling
   pagesScanned Int? // how many were actually scanned (<= pagesFound, capped)

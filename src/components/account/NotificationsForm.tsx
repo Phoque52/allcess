@@ -37,9 +37,10 @@ export function NotificationsForm({ emailNotifications }: { emailNotifications: 
     <div>
       <label className="flex items-center justify-between gap-4">
         <span>
-          <span className="block text-sm font-medium text-ink">Email notifications</span>
+          <span className="block text-sm font-medium text-ink">Automatic scan emails</span>
           <span className="block text-xs text-ink/70">
-            Your preference for scan-finished emails, once email delivery is turned on.
+            An email with the results whenever a scheduled scan finishes. Scans you start yourself
+            use the alert below instead.
           </span>
         </span>
         <input

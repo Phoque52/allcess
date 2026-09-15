@@ -68,7 +68,7 @@ export async function runDueScans(): Promise<void> {
 
     if (inFlight) continue;
 
-    const scan = await prisma.scan.create({ data: { siteId: site.id, status: "PENDING" } });
+    const scan = await prisma.scan.create({ data: { siteId: site.id, status: "PENDING", scheduled: true } });
     scanQueue.enqueue(() => runScan(scan.id));
   }
 }
