@@ -8,6 +8,7 @@ import { ScanProgress } from "@/components/scans/ScanProgress";
 import { DeleteScanButton } from "@/components/scans/DeleteScanButton";
 import { DeleteSiteButton } from "@/components/sites/DeleteSiteButton";
 import { Favicon } from "@/components/Favicon";
+import { LocalTime } from "@/components/LocalTime";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { TrendChart } from "@/components/scans/TrendChart";
 import { ScheduleControl } from "@/components/sites/ScheduleControl";
@@ -88,12 +89,9 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
               Latest result
             </h2>
             {lastCompleted.completedAt && (
-              <span
-                className="text-xs text-ink/60"
-                title={new Date(lastCompleted.completedAt).toLocaleString()}
-              >
+              <LocalTime date={lastCompleted.completedAt} className="text-xs text-ink/60">
                 {relativeTime(lastCompleted.completedAt)}
-              </span>
+              </LocalTime>
             )}
           </div>
           <p className="mt-2 text-2xl font-semibold tracking-tight">
@@ -153,11 +151,8 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
                 <div className="flex min-w-0 items-center gap-2.5">
                   <ScanStatusIcon status={scan.status} />
                   <div className="min-w-0">
-                    <p
-                      className="text-sm font-medium"
-                      title={new Date(scan.createdAt).toLocaleString()}
-                    >
-                      {relativeTime(scan.createdAt)}
+                    <p className="text-sm font-medium">
+                      <LocalTime date={scan.createdAt}>{relativeTime(scan.createdAt)}</LocalTime>
                     </p>
                     <p className="text-xs text-ink/60">
                       {scan.status === "COMPLETED" && scan.pagesScanned

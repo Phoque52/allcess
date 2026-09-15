@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight, AlertTriangle, CheckCircle2, Clock, XCircle } from "lucide-react";
 import type { Site, Scan } from "@prisma/client";
 import { Favicon } from "@/components/Favicon";
+import { LocalTime } from "@/components/LocalTime";
 import { SeverityBar } from "@/components/scans/SeverityBar";
 import { relativeTime, isStale } from "@/lib/relative-time";
 import { attentionLabel } from "@/lib/severity";
@@ -112,13 +113,13 @@ export function SiteCard({
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/60">
                   {completed.completedAt && (
-                    <span
-                      title={new Date(completed.completedAt).toLocaleString()}
+                    <LocalTime
+                      date={completed.completedAt}
                       className={stale ? "text-sev-moderate" : undefined}
                     >
                       Scanned {relativeTime(completed.completedAt)}
                       {stale ? " (may be out of date)" : ""}
-                    </span>
+                    </LocalTime>
                   )}
                   {(completed.violationCount ?? 0) > 0 && (
                     <span>

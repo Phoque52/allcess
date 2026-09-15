@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Clock } from "lucide-react";
 import type { ScanFrequency } from "@prisma/client";
+import { useTimeZone } from "@/components/LocalTime";
+import { formatInTimeZone } from "@/lib/datetime";
 
 const LABELS: Record<ScanFrequency, string> = {
   NONE: "Off",
@@ -23,6 +25,7 @@ export function ScheduleControl({
   nextScanAt: Date | null;
 }) {
   const router = useRouter();
+  const timeZone = useTimeZone();
   const [frequency, setFrequency] = useState(scanFrequency);
   const [nextAt, setNextAt] = useState(nextScanAt);
   const [loading, setLoading] = useState(false);
@@ -75,7 +78,7 @@ export function ScheduleControl({
         ))}
       </select>
       {frequency !== "NONE" && nextAt && (
-        <p className="text-xs text-ink/70">Next: {nextAt.toLocaleString()}</p>
+        <p className="text-xs text-ink/70">Next: {formatInTimeZone(nextAt, timeZone)}</p>
       )}
       {error && <p className="text-xs text-sev-critical">{error}</p>}
     </div>

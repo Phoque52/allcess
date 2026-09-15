@@ -1,6 +1,7 @@
 import type { Scan, ScanPage, Site, Violation } from "@prisma/client";
 import { groupByRule, formatTarget } from "@/lib/violations";
 import { platformLabel } from "@/lib/platform-detection";
+import { formatInTimeZone } from "@/lib/datetime";
 
 type ScanForReport = Scan & {
   site: Site;
@@ -52,10 +53,13 @@ function issueCountsBySeverity(violations: Violation[]) {
  * PDF (see the /report route) — kept as plain HTML/CSS with no external
  * assets or scripts, since it only ever needs to render once, headlessly,
  * from data we already trust (our own DB), not from the scanned site.
+ *
+ * Times are printed in `timeZone`, the zone of the browser that asked for
+ * the report, since the server's own clock is UTC.
  */
-export function renderScanReportHtml(scan: ScanForReport): string {
-  const scannedDate = scan.completedAt ? new Date(scan.completedAt).toLocaleString() : "";
-  const generatedDate = new Date().toLocaleString();
+export function renderScanReportHtml(scan: ScanForReport, timeZone: string): string {
+  const scannedDate = scan.completedAt ? formatInTimeZone(scan.completedAt, timeZone) : "";
+  const generatedDate = formatInTimeZone(new Date(), timeZone);
   const pagesWithIssues = scan.pages.filter((p) => (p.violationCount ?? 0) > 0);
   // Distinct failing rules, which is the number of problems to fix. Falls
   // back to counting them here for scans recorded before the field existed.

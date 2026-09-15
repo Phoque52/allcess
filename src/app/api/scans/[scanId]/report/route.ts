@@ -4,9 +4,10 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { renderScanReportHtml } from "@/lib/report";
 import { CHROME_LAUNCH_OPTIONS } from "@/lib/chrome";
+import { isoDateInTimeZone, safeTimeZone } from "@/lib/datetime";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ scanId: string }> }
 ) {
   const session = await auth();
@@ -34,7 +35,8 @@ export async function GET(
     );
   }
 
-  const html = renderScanReportHtml(scan);
+  const timeZone = safeTimeZone(new URL(req.url).searchParams.get("tz"));
+  const html = renderScanReportHtml(scan, timeZone);
 
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
   try {
@@ -50,7 +52,7 @@ export async function GET(
     });
 
     const safeName = scan.site.name.replace(/[^a-z0-9-_]+/gi, "-").toLowerCase();
-    const dateStamp = (scan.completedAt ?? new Date()).toISOString().slice(0, 10);
+    const dateStamp = isoDateInTimeZone(scan.completedAt ?? new Date(), timeZone);
 
     return new NextResponse(Buffer.from(pdf), {
       headers: {

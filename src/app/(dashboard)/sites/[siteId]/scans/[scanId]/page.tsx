@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Download, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ScanProgress } from "@/components/scans/ScanProgress";
 import { DeleteScanButton } from "@/components/scans/DeleteScanButton";
+import { ReportDownloadLink } from "@/components/scans/ReportDownloadLink";
 import { ScanResultsView } from "@/components/scans/ScanResultsView";
 import { FixFirst } from "@/components/scans/FixFirst";
 import { SeverityBar } from "@/components/scans/SeverityBar";
@@ -12,6 +13,7 @@ import { groupIssuesAcrossPages, topPriorities } from "@/lib/scan-summary";
 import { relativeTime } from "@/lib/relative-time";
 import { SeverityBadge } from "@/components/SeverityBadge";
 import { Favicon } from "@/components/Favicon";
+import { LocalTime } from "@/components/LocalTime";
 import { FadeIn } from "@/components/motion/FadeIn";
 
 export default async function ScanResultsPage({
@@ -99,9 +101,7 @@ export default async function ScanResultsPage({
             </h1>
             <p className="text-sm text-ink/60">
               {scan.completedAt && (
-                <span title={new Date(scan.completedAt).toLocaleString()}>
-                  {relativeTime(scan.completedAt)}
-                </span>
+                <LocalTime date={scan.completedAt}>{relativeTime(scan.completedAt)}</LocalTime>
               )}
               {scan.pagesScanned != null && (
                 <>
@@ -120,13 +120,10 @@ export default async function ScanResultsPage({
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <a
-            href={`/api/scans/${scan.id}/report`}
+          <ReportDownloadLink
+            scanId={scan.id}
             className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-rust-deep hover:text-rust-deep"
-          >
-            <Download size={14} />
-            Download report
-          </a>
+          />
           <DeleteScanButton scanId={scan.id} redirectTo={`/sites/${siteId}`} />
         </div>
       </div>

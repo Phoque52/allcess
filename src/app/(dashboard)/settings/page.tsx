@@ -7,6 +7,7 @@ import { EmailForm } from "@/components/account/EmailForm";
 import { NotificationsForm } from "@/components/account/NotificationsForm";
 import { ScanAlertSetting } from "@/components/account/ScanAlertSetting";
 import { DeleteAccountSection } from "@/components/account/DeleteAccountSection";
+import { LocalTime } from "@/components/LocalTime";
 
 export const metadata = { title: "Settings" };
 
@@ -76,7 +77,7 @@ export default async function SettingsPage() {
       <section className="rounded-lg border border-line bg-surface p-6 shadow-sm">
         <h2 className="text-lg font-semibold tracking-tight">Security</h2>
         <p className="mt-1 text-sm text-ink/70">
-          Account created {user.createdAt.toLocaleDateString()}. You&apos;re signed in with an
+          Account created <LocalTime date={user.createdAt} format="date" />. You&apos;re signed in with an
           email and password, there's no other device or session to manage yet.
         </p>
       </section>

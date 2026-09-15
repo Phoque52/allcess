@@ -1,4 +1,5 @@
 import type { Scan } from "@prisma/client";
+import { LocalDateText } from "@/components/LocalTime";
 
 const MAX_SCANS_SHOWN = 12;
 const CHART_HEIGHT = 120;
@@ -97,7 +98,7 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
                 fontSize="9"
                 style={{ fill: "rgb(var(--moss))" }}
               >
-                {new Date(scan.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                <LocalDateText date={scan.createdAt} format="day" />
               </text>
               <text
                 x={x + BAR_WIDTH / 2}
