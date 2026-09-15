@@ -4,6 +4,10 @@ node_modules
 .cache
 tsconfig.tsbuildinfo
 
+# Rewritten by Next.js itself, differently by the dev server and the build,
+# so tracking it shows a change every time the local server runs.
+next-env.d.ts
+
 # Secrets. Production values live in Railway's variables, never in the repo.
 .env
 .env.local
