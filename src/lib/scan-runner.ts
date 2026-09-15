@@ -8,6 +8,7 @@ import { isBlockedHost, isSafeToFetch } from "@/lib/url-safety";
 import { detectPlatform } from "@/lib/platform-detection";
 import { MAX_PAGES } from "@/lib/scan-limits";
 import { CHROME_LAUNCH_OPTIONS } from "@/lib/chrome";
+import { discoverFaviconUrl } from "@/lib/favicon-discovery";
 
 const NAVIGATION_TIMEOUT_MS = 30_000;
 const ANALYSIS_TIMEOUT_MS = 30_000;
@@ -207,6 +208,16 @@ export async function runScan(scanId: string): Promise<void> {
           }),
           ...violationCreates,
         ]);
+
+        // After the page's results are saved, so looking for the icon can't
+        // affect what axe saw. Best effort: a missing or slow icon never
+        // fails a scan.
+        if (scannedCount === 0) {
+          const faviconUrl = await withTimeout(discoverFaviconUrl(page), 15_000, "favicon lookup timed out").catch(() => null);
+          if (faviconUrl) {
+            await prisma.site.update({ where: { id: scan.siteId }, data: { faviconUrl } }).catch(() => {});
+          }
+        }
 
         for (const { violation } of nodeEntries) failingRules.add(violation.id);
         aggregate.violationCount += nodeEntries.length;

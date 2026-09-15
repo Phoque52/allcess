@@ -61,7 +61,7 @@ export default async function ScanResultsPage({
       <div className="space-y-4">
         {backLink}
         <div className="flex items-center gap-3">
-          <Favicon url={scan.site.url} size={28} />
+          <Favicon url={scan.site.url} src={scan.site.faviconUrl} size={28} />
           <h1 className="text-xl font-semibold tracking-tight">{scan.site.name}</h1>
         </div>
         <ScanProgress scanId={scan.id} status={scan.status} />
@@ -88,7 +88,7 @@ export default async function ScanResultsPage({
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
-          <Favicon url={scan.site.url} size={32} />
+          <Favicon url={scan.site.url} src={scan.site.faviconUrl} size={32} />
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rust-deep">
               <span className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />

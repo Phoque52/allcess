@@ -93,6 +93,11 @@ model Site {
   createdAt     DateTime      @default(now())
   scanFrequency ScanFrequency @default(NONE)
   nextScanAt    DateTime? // when the scheduler should next auto-run a scan; null if not scheduled
+  // The site's own icon, found on its entry page during a scan. Google's
+  // favicon service answers "not found" with a placeholder image that
+  // browsers load as a success, so for any site it hasn't cached (most small
+  // stores) there was no way to tell a real icon from the grey globe.
+  faviconUrl    String?
 
   user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   scans Scan[]

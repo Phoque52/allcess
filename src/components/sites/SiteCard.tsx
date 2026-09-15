@@ -81,7 +81,7 @@ export function SiteCard({
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
-          <Favicon url={site.url} size={28} />
+          <Favicon url={site.url} src={site.faviconUrl} size={28} />
           <div className="min-w-0">
             <h3 className="truncate font-medium">{site.name}</h3>
             <p className="truncate text-sm text-ink/60">{site.url}</p>
