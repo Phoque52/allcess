@@ -100,23 +100,10 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, var(--grid-line) 1px, transparent 1px), linear-gradient(var(--grid-line) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-transparent to-canvas"
-        />
+      <section>
         {/* An even split rather than 3/2: the hero now carries the video, and
             16:9 in two fifths of the column is too small to be worth pressing. */}
-        <div className="relative z-10 mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
+        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
           <Reveal>
             <SectionLabel>Accessibility scanning</SectionLabel>
             <AccentHeading as="h1" className="mt-4">

@@ -57,10 +57,6 @@
   --ok: 21 128 61; /* #15803D confirmations */
   --danger: 220 38 38; /* #DC2626 fill of a destructive button */
   --danger-strong: 185 28 28; /* #B91C1C its hover */
-
-  /* Decorative hero grid. Not a token colour because it is deliberately at
-     the edge of visibility, and the alpha it needs differs per theme. */
-  --grid-line: rgba(21, 24, 28, 0.05);
 }
 
 .dark {
@@ -100,8 +96,6 @@
   --ok: 93 211 158; /* #5DD39E */
   --danger: 220 38 38;
   --danger-strong: 239 68 68; /* #EF4444 — hover brightens here too */
-
-  --grid-line: rgba(231, 234, 238, 0.055);
 }
 
 html {
