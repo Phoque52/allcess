@@ -6,6 +6,17 @@ import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { googleConfigured } from "@/lib/providers";
+import { SITE_URL } from "@/lib/site-meta";
+
+// Behind Railway's proxy, Next.js builds each request's URL from the
+// container's own address, so Auth.js sent people to https://localhost:8080
+// after signing out (and would hand Google the same address as its callback).
+// AUTH_URL pins the public address. It's filled in from the site URL that
+// production already sets, so there's no second variable to forget; an
+// explicit AUTH_URL still wins.
+if (!process.env.AUTH_URL && process.env.NEXT_PUBLIC_SITE_URL?.trim()) {
+  process.env.AUTH_URL = SITE_URL;
+}
 
 // Auth.js does not support database-backed sessions for the Credentials
 // provider (there's no OAuth callback for it to hook a session-creation step
