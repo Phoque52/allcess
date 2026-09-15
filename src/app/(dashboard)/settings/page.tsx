@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { PasswordForm } from "@/components/account/PasswordForm";
 import { EmailForm } from "@/components/account/EmailForm";
 import { NotificationsForm } from "@/components/account/NotificationsForm";
+import { ScanAlertSetting } from "@/components/account/ScanAlertSetting";
 import { DeleteAccountSection } from "@/components/account/DeleteAccountSection";
 
 export const metadata = { title: "Settings" };
@@ -68,6 +69,7 @@ export default async function SettingsPage() {
         <h2 className="text-lg font-semibold tracking-tight">Notifications</h2>
         <div className="mt-4">
           <NotificationsForm emailNotifications={user.emailNotifications} />
+          <ScanAlertSetting />
         </div>
       </section>
 

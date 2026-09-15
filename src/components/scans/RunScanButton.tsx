@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { btnPrimary } from "@/lib/styles";
+import { SCAN_STARTED_EVENT } from "@/lib/scan-alert";
 
 function Spinner() {
   return (
@@ -42,6 +43,7 @@ export function RunScanButton({ siteId, disabled }: { siteId: string; disabled?:
         return;
       }
       router.refresh();
+      window.dispatchEvent(new Event(SCAN_STARTED_EVENT));
     } finally {
       setLoading(false);
     }

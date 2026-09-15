@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { Bell, BellOff, Loader2 } from "lucide-react";
 import { MAX_PAGES } from "@/lib/scan-limits";
+import { primeAudio, useScanAlertEnabled, writeScanAlertEnabled } from "@/lib/scan-alert";
 
 interface ScanStatus {
   status: string;
@@ -119,11 +120,38 @@ export function ScanProgress({ scanId, status }: { scanId: string; status: strin
           </AnimatePresence>
         </div>
 
-        <p className="mt-3 border-t border-line pt-3 text-xs text-ink/60">
-          We crawl up to {progress?.maxPages ?? MAX_PAGES} pages, so this can take a few minutes. You
-          can leave this page and come back.
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3">
+          <p className="text-xs text-ink/60">
+            We crawl up to {progress?.maxPages ?? MAX_PAGES} pages, so this can take a few minutes.
+            You can leave this page and come back.
+          </p>
+          <AlertToggle />
+        </div>
       </div>
     </motion.div>
+  );
+}
+
+/** Turns the scan-finished alert on or off without a trip to Settings. */
+function AlertToggle() {
+  const enabled = useScanAlertEnabled();
+  // Unknown until the browser setting is read; showing a guess would flicker.
+  if (enabled === null) return null;
+
+  return (
+    <button
+      type="button"
+      aria-pressed={enabled}
+      onClick={() => {
+        primeAudio();
+        writeScanAlertEnabled(!enabled);
+      }}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium transition-colors hover:bg-clay ${
+        enabled ? "text-rust-deep" : "text-ink/70"
+      }`}
+    >
+      {enabled ? <Bell size={14} aria-hidden="true" /> : <BellOff size={14} aria-hidden="true" />}
+      Alert when done
+    </button>
   );
 }

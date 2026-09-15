@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
+import { ScanAlertWatcher } from "@/components/scans/ScanAlertWatcher";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -28,7 +29,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <ProfileMenu name={user.name} email={user.email} image={user.image} />
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        {children}
+        <ScanAlertWatcher />
+      </main>
     </div>
   );
 }

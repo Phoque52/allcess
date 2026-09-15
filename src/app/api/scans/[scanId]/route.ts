@@ -15,7 +15,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ scanId:
     where: { id: scanId, site: { userId: session.user.id } },
     select: {
       id: true,
+      siteId: true,
       status: true,
+      issueCount: true,
       violationCount: true,
       criticalCount: true,
       seriousCount: true,
