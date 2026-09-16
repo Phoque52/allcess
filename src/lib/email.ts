@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { envString } from "@/lib/env";
+import { SITE_URL } from "@/lib/site-meta";
 
 /**
  * Transactional email: account-security messages (password reset, email
@@ -77,10 +78,31 @@ function plural(count: number, noun: string): string {
 const IGNORE_IF_NOT_YOU =
   "If you didn't request this, you can ignore this email. Nothing changes unless the link above is used.";
 
+/**
+ * The logo lockup the report PDF and the legal pages open with: the mark,
+ * the name, and an orange rule under both.
+ *
+ * The mark is an image because email clients drop CSS transforms, and the
+ * name stays real text so it survives images being blocked, scales with the
+ * reader's font size, and can be read aloud. A table because Outlook ignores
+ * flex, and `valign` because it ignores vertical-align in CSS.
+ */
+const LOGO = `
+  <div style="border-bottom:2px solid #FF5A1F;padding-bottom:14px;margin-bottom:18px">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
+      <tr>
+        <td valign="middle" style="padding-right:9px;vertical-align:middle">
+          <img src="${SITE_URL}/email-mark.png" width="18" height="22" alt="" style="display:block;border:0" />
+        </td>
+        <td valign="middle" style="vertical-align:middle;font-size:19px;font-weight:700;letter-spacing:-0.01em;color:#15181C">Allcess</td>
+      </tr>
+    </table>
+  </div>`;
+
 function layout(heading: string, body: string, footnote?: string): string {
   return `
-<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#15181C;line-height:1.5;max-width:520px">
-  <p style="font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#C2410C;margin:0 0 8px">Allcess</p>
+<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#ffffff;color:#15181C;line-height:1.5;max-width:520px">
+  ${LOGO}
   <h1 style="font-size:20px;margin:0 0 16px">${heading}</h1>
   ${body}${
     footnote
