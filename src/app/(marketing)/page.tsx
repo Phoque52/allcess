@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
 import { Section, SectionLabel, AccentHeading } from "@/components/marketing/Section";
+import { WorksWith } from "@/components/marketing/WorksWith";
 import { FeatureGrid, type Feature } from "@/components/marketing/FeatureGrid";
 import { ChecksGrid } from "@/components/marketing/ChecksGrid";
 import { Faq, type FaqItem } from "@/components/marketing/Faq";
@@ -129,8 +130,9 @@ export default async function Home() {
                 <ArrowRight size={16} />
               </Link>
             </div>
-            {/* Factual, and the closest honest equivalent to a "backed by" row.
-                PLACEHOLDER: swap for customer logos once you have any. */}
+            {/* Why now, next to the buttons. The credibility row lives in the
+                band below; real customer logos can only go there once there
+                are customers who have said yes. */}
             <p className="mt-8 max-w-md border-l-2 border-rust pl-3 text-xs leading-relaxed text-ink/60">
               The European Accessibility Act has applied to e-commerce in the EU since June
               2025.
@@ -154,6 +156,9 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* WORKS WITH */}
+      <WorksWith />
 
       {/* PROBLEM / SOLUTION */}
       <Section id="difference" tinted>
