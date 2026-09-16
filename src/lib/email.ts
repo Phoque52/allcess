@@ -43,11 +43,38 @@ async function send(to: string, subject: string, html: string): Promise<void> {
   try {
     // Resend reports refusals (an unverified domain, a bad key) in `error`
     // rather than by throwing, so both paths need logging.
-    const { error } = await resend.emails.send({ from: FROM, to, subject, html });
+    const { error } = await resend.emails.send({ from: FROM, to, subject, html, text: toPlainText(html) });
     if (error) console.error(`[email] Resend refused "${subject}" to ${to}: ${error.name}: ${error.message}`);
   } catch (err) {
     console.error(`[email] failed to send "${subject}" to ${to}`, err);
   }
+}
+
+/**
+ * A plain-text copy of the same message. HTML-only mail scores worse with
+ * spam filters, and a text part is what plain-text clients and some screen
+ * reader setups actually read.
+ */
+function toPlainText(html: string): string {
+  return html
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/gi, "$2: $1")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h1|h2|tr|li)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&middot;/g, "\u00b7")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    // A link whose text was already the address reads as "url: url".
+    .replace(/(\S+): \1(\s|$)/g, "$1$2")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 function escapeHtml(input: string): string {
