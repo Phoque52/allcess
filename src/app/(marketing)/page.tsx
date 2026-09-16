@@ -5,7 +5,6 @@ import { auth } from "@/lib/auth";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
 import { Section, SectionLabel, AccentHeading } from "@/components/marketing/Section";
-import { WorksWith } from "@/components/marketing/WorksWith";
 import { FeatureGrid, type Feature } from "@/components/marketing/FeatureGrid";
 import { ChecksGrid } from "@/components/marketing/ChecksGrid";
 import { Faq, type FaqItem } from "@/components/marketing/Faq";
@@ -130,9 +129,9 @@ export default async function Home() {
                 <ArrowRight size={16} />
               </Link>
             </div>
-            {/* Why now, next to the buttons. The credibility row lives in the
-                band below; real customer logos can only go there once there
-                are customers who have said yes. */}
+            {/* Why now, next to the buttons, with the directive itself a click
+                away. A customer logo row can only go up once there are
+                customers who have said yes to being named. */}
             <p className="mt-8 max-w-md border-l-2 border-rust pl-3 text-xs leading-relaxed text-ink/60">
               The{" "}
               {/* Linked to the directive itself. There is no EAA badge to show,
@@ -164,9 +163,6 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
-
-      {/* WORKS WITH */}
-      <WorksWith />
 
       {/* PROBLEM / SOLUTION */}
       <Section id="difference" tinted>
