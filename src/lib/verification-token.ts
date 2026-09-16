@@ -19,6 +19,8 @@ export async function createVerificationToken(params: {
   userId: string;
   purpose: TokenPurpose;
   target: string;
+  /** Defaults to an hour. Signup confirmation uses longer: nobody reads that mail straight away. */
+  ttlMs?: number;
 }): Promise<string> {
   // Any earlier token for the same purpose is dropped, so a fresh request
   // silently invalidates a link that was already sent.
@@ -33,7 +35,7 @@ export async function createVerificationToken(params: {
       purpose: params.purpose,
       target: params.target,
       tokenHash: hashToken(raw),
-      expiresAt: new Date(Date.now() + TOKEN_TTL_MS),
+      expiresAt: new Date(Date.now() + (params.ttlMs ?? TOKEN_TTL_MS)),
     },
   });
   return raw;

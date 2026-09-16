@@ -130,6 +130,21 @@ export async function sendEmailChangeVerification(
   );
 }
 
+export async function sendEmailVerification(to: string, confirmUrl: string): Promise<void> {
+  await send(
+    to,
+    "Confirm your email address for Allcess",
+    layout(
+      "Confirm your email address",
+      `<p style="margin:0 0 20px">Use the link below to confirm this address for your new Allcess account. Until it's confirmed, scans stay locked and we won't email you anything else.</p>
+       <p style="margin:0 0 20px">${button(confirmUrl, "Confirm my email")}</p>
+       <p style="margin:0 0 20px;font-size:12px;color:#6b7280;word-break:break-all">Or paste this into your browser: ${confirmUrl}</p>
+       <p style="margin:0">The link works for 24 hours.</p>`,
+      "If you didn't create an Allcess account, you can ignore this email. Nothing changes unless the link above is used."
+    )
+  );
+}
+
 export async function sendEmailChangeAlert(to: string, newEmail: string): Promise<void> {
   await send(
     to,

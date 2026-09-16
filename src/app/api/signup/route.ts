@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { signUpSchema } from "@/lib/validations";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { checkBreachedPassword, BREACHED_PASSWORD_MESSAGE } from "@/lib/breached-password";
+import { sendEmailVerificationLink } from "@/lib/email-verification";
 
 export async function POST(req: Request) {
   if (!rateLimit(`signup:${clientIp(req)}`, 5, 60 * 60 * 1000)) {
@@ -33,9 +34,11 @@ export async function POST(req: Request) {
 
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
 
+  let user;
   try {
-    await prisma.user.create({
+    user = await prisma.user.create({
       data: { email: parsed.data.email.toLowerCase(), passwordHash },
+      select: { id: true, email: true },
     });
   } catch (err) {
     // Note: this tells an anonymous caller whether an address is registered.
@@ -50,6 +53,12 @@ export async function POST(req: Request) {
     }
     throw err;
   }
+
+  // Best effort: a mail provider having a bad minute must not cost someone
+  // their account. The banner inside the app can send the link again.
+  await sendEmailVerificationLink(user.id, user.email).catch((err) =>
+    console.error(`[email] couldn't send the confirmation link to ${user.email}`, err)
+  );
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

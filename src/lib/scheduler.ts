@@ -51,6 +51,9 @@ export async function runDueScans(): Promise<void> {
     where: {
       scanFrequency: { in: [...RECURRING_FREQUENCIES] },
       nextScanAt: { lte: now },
+      // Same rule as a manual scan: nothing runs on an unconfirmed address,
+      // which also keeps results emails away from addresses that may bounce.
+      user: { emailVerified: { not: null } },
     },
   });
 

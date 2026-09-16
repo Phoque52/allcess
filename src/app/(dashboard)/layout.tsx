@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
 import { ScanAlertWatcher } from "@/components/scans/ScanAlertWatcher";
+import { EmailVerificationNotice } from "@/components/account/EmailVerificationNotice";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -11,7 +13,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { name: true, email: true, image: true },
+    select: { name: true, email: true, image: true, emailVerified: true },
   });
   if (!user) redirect("/login");
 
@@ -30,6 +32,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        {/* Suspense because the notice reads the query string, which the
+            confirmation link comes back with. */}
+        <Suspense fallback={null}>
+          <EmailVerificationNotice email={user.email} verified={Boolean(user.emailVerified)} />
+        </Suspense>
         {children}
         <ScanAlertWatcher />
       </main>

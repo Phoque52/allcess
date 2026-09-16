@@ -19,6 +19,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
+  // Scanning costs a real browser for minutes, and the results are emailed,
+  // so it waits until the address on the account has been confirmed.
+  const owner = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { email: true, emailVerified: true },
+  });
+  if (!owner?.emailVerified) {
+    return NextResponse.json(
+      { error: `Confirm your email address first. We sent a link to ${owner?.email ?? "your address"}.` },
+      { status: 403 }
+    );
+  }
+
   // Ownership check: a user can only scan a site they added.
   const site = await prisma.site.findFirst({
     where: { id: parsed.data.siteId, userId: session.user.id },
