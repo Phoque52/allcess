@@ -134,8 +134,16 @@ export default async function Home() {
                 band below; real customer logos can only go there once there
                 are customers who have said yes. */}
             <p className="mt-8 max-w-md border-l-2 border-rust pl-3 text-xs leading-relaxed text-ink/60">
-              The European Accessibility Act has applied to e-commerce in the EU since June
-              2025.
+              The{" "}
+              {/* Linked to the directive itself. There is no EAA badge to show,
+                  and a source someone can open beats one anyway. */}
+              <a
+                href="https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+                className="underline underline-offset-2 transition-colors hover:text-rust-deep"
+              >
+                European Accessibility Act
+              </a>{" "}
+              has applied to e-commerce in the EU since 28 June 2025.
             </p>
           </Reveal>
 
