@@ -73,7 +73,7 @@ const TIERS = [
 const FAQ_ITEMS: FaqItem[] = [
   {
     q: "What does early access mean?",
-    a: "Every plan is free while billing isn't open yet, and your account gets everything on this page. When billing opens you'll hear from us at least a month ahead, you pick a plan yourself, and nothing is charged until you do. Accounts that join during early access get 30% off their first year.",
+    a: "Every plan is free while billing isn't open yet, and your account gets everything on this page. When billing opens you'll hear from us at least a month ahead, you pick a plan yourself, and nothing is charged until you do.",
   },
   {
     q: "What counts as a site?",
@@ -116,8 +116,8 @@ export default function PricingPage() {
             <Sparkles size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-rust-deep" />
             <p className="text-sm leading-relaxed text-ink/80">
               <span className="font-semibold text-ink">Early access: every plan is free for now.</span>{" "}
-              Billing opens later. You&apos;ll hear from us a month before, nothing is charged
-              until you choose a plan, and early accounts get 30% off their first year.
+              Billing opens later. You&apos;ll hear from us a month before, and nothing is
+              charged until you choose a plan.
             </p>
           </div>
         </Reveal>
