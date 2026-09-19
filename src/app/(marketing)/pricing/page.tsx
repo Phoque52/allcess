@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, AlertTriangle } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
 import { Section, SectionLabel, AccentHeading } from "@/components/marketing/Section";
@@ -8,28 +8,30 @@ import { btnPrimaryClip } from "@/lib/styles";
 
 export const metadata = {
   title: "Pricing",
-  description: "Allcess pricing tiers.",
+  description:
+    "Allcess is free for one store and up to 25 pages. Store is €19 a month, Agency is €79 a month for up to 10 stores. Free for everyone during early access.",
 };
 
 /**
- * PLACEHOLDER PRICING.
+ * Early access pricing.
  *
- * Every price and limit below is invented to make the layout real. Nothing
- * here is a commitment and none of it is enforced in the product yet — there
- * is no billing, and no plan limits exist in the code. Replace before this
- * page is linked anywhere public.
+ * The prices and limits are real, but none of it is enforced yet: there is no
+ * billing (Stripe doesn't operate in Turkey, so it needs a merchant of record
+ * such as Paddle or Lemon Squeezy first) and every account gets everything.
+ * The early access note and the FAQ say so, and they must keep saying so until
+ * limits and checkout exist.
  */
 const TIERS = [
   {
     name: "Free",
     price: "€0",
     cadence: "forever",
-    blurb: "[PLACEHOLDER] For checking a single store occasionally.",
+    blurb: "For checking one store when you want to.",
     features: [
-      "[PLACEHOLDER] 1 site",
-      "[PLACEHOLDER] Manual scans only",
-      "[PLACEHOLDER] Up to 100 pages per scan",
-      "PDF export",
+      "1 site",
+      "Up to 25 pages per scan",
+      "Scans when you run them",
+      "Full report and PDF export",
     ],
     cta: "Create a free account",
     href: "/signup",
@@ -37,31 +39,32 @@ const TIERS = [
   },
   {
     name: "Store",
-    price: "€[??]",
-    cadence: "per month",
-    blurb: "[PLACEHOLDER] For a single store that wants to stay on top of it.",
+    price: "€19",
+    cadence: "per month, or €190 a year",
+    blurb: "For a store that wants problems caught as they appear.",
     features: [
-      "[PLACEHOLDER] 1 site",
-      "[PLACEHOLDER] Scheduled re-scans, weekly or monthly",
-      "Platform-tailored fix guidance",
+      "1 site",
+      "Up to 100 pages per scan",
+      "Automatic weekly or monthly scans, results by email",
       "Trend history across scans",
     ],
-    cta: "Choose Store",
+    cta: "Join early access",
     href: "/signup",
     featured: true,
   },
   {
     name: "Agency",
-    price: "€[??]",
-    cadence: "per month",
-    blurb: "[PLACEHOLDER] For people who look after several stores.",
+    price: "€79",
+    cadence: "per month, or €790 a year",
+    blurb: "For people who look after several stores.",
     features: [
-      "[PLACEHOLDER] Up to 10 sites",
-      "[PLACEHOLDER] Daily scheduled scans",
-      "Portfolio view sorted by attention needed",
-      "[PLACEHOLDER] Priority email support",
+      "Up to 10 sites",
+      "Up to 100 pages per scan",
+      "Daily automatic scans",
+      "Portfolio view sorted by what needs attention",
+      "Priority email support",
     ],
-    cta: "Choose Agency",
+    cta: "Join early access",
     href: "/signup",
     featured: false,
   },
@@ -69,20 +72,28 @@ const TIERS = [
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    q: "What counts as a site?",
-    a: "[PLACEHOLDER] One storefront domain. Decide whether staging domains and subdomains count separately before this goes live.",
+    q: "What does early access mean?",
+    a: "Every plan is free while billing isn't open yet, and your account gets everything on this page. When billing opens you'll hear from us at least a month ahead, you pick a plan yourself, and nothing is charged until you do. Accounts that join during early access get 30% off their first year.",
   },
   {
-    q: "What happens when a scan finds more than 100 pages?",
-    a: "The crawl stops at 100 and the report says the site has more. That cap exists to keep scans finishing in minutes rather than hours. [PLACEHOLDER: decide whether higher tiers raise it.]",
+    q: "What counts as a site?",
+    a: "One store address. yourstore.com and www.yourstore.com are the same site. A different domain, or a subdomain such as a staging copy, counts as another.",
+  },
+  {
+    q: "What happens when a scan finds more pages than the plan covers?",
+    a: "The scan stops at the limit, 25 pages on Free and 100 on the paid plans, and the report says the site has more. The cap keeps scans finishing in minutes rather than hours.",
   },
   {
     q: "Can I cancel any time?",
-    a: "[PLACEHOLDER] Write this once billing exists. It should say plainly what happens to your scan history when you cancel.",
+    a: "Yes. There's no contract, paid plans will run month to month or by the year, and you can delete your account and everything in it from Settings whenever you like.",
   },
   {
-    q: "Do you offer a discount for charities or small traders?",
-    a: "[PLACEHOLDER] Worth deciding. A visible discount for very small merchants fits the positioning well.",
+    q: "Do the prices include VAT?",
+    a: "No. Prices are shown before VAT, which is added at checkout where it applies.",
+  },
+  {
+    q: "Do you have a discount for charities or very small shops?",
+    a: "If you run a charity or a one-person shop and the price is what's stopping you, write to hello@allcess.com and we'll work something out.",
   },
 ];
 
@@ -96,22 +107,18 @@ export default function PricingPage() {
             Pick the shape that matches your store
           </AccentHeading>
           <p className="mt-5 max-w-2xl text-lg text-ink/80">
-            One store or ten, the scanner is the same. The tiers differ on how many sites
-            you track and how often they re-scan.
+            Every plan runs the same scanner and gives the same fix guidance. They differ
+            on how many stores you track, how much of each store a scan covers, and how
+            often it runs on its own.
           </p>
 
-          {/* Deliberately loud. This page should be impossible to publish by
-              accident with invented numbers still on it. */}
-          <div className="mt-8 flex items-start gap-2.5 rounded-md border-2 border-dashed border-sev-moderate/50 bg-sev-moderate-soft p-4">
-            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-sev-moderate" />
-            <div className="text-sm">
-              <p className="font-semibold text-ink">Placeholder pricing, not live</p>
-              <p className="mt-1 text-ink/70">
-                Every price, limit and plan name on this page is invented to build the
-                layout. There is no billing in the product yet and no limits are enforced.
-                Replace this before linking the page publicly, and delete this banner.
-              </p>
-            </div>
+          <div className="mt-8 flex max-w-2xl items-start gap-3 border-l-2 border-rust pl-4">
+            <Sparkles size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-rust-deep" />
+            <p className="text-sm leading-relaxed text-ink/80">
+              <span className="font-semibold text-ink">Early access: every plan is free for now.</span>{" "}
+              Billing opens later. You&apos;ll hear from us a month before, nothing is charged
+              until you choose a plan, and early accounts get 30% off their first year.
+            </p>
           </div>
         </Reveal>
       </Section>
@@ -160,6 +167,7 @@ export default function PricingPage() {
             </Reveal>
           ))}
         </div>
+        <p className="mt-4 text-xs text-ink/60">Prices in euros, before VAT.</p>
       </Section>
 
       <Section tinted width="narrow">
