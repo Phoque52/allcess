@@ -122,21 +122,10 @@ export default function PlatformPage() {
         <FeatureGrid features={CAPABILITIES} />
       </Section>
 
-      {/* PLACEHOLDER SECTION — see the handover notes. */}
-      <Section tinted width="narrow">
-        <Reveal>
-          <SectionLabel>Placeholder</SectionLabel>
-          <AccentHeading className="mt-3">A customer story goes here</AccentHeading>
-          <div className="mt-6 rounded-lg border border-dashed border-line bg-surface/60 p-6">
-            <p className="text-sm leading-relaxed text-ink/70">
-              This block is intentionally empty. Once a real store has run scans and fixed
-              something, replace it with what they found, what they changed, and what the
-              next scan showed. Until then it stays blank rather than carrying an invented
-              quote or a logo we haven&apos;t earned.
-            </p>
-          </div>
-        </Reveal>
-      </Section>
+      {/* A customer story belongs here, once a real store has run scans, fixed
+          something and agreed to be named: what they found, what they changed,
+          and what the next scan showed. Nothing goes here until then, not even
+          an empty box, and never an invented quote. */}
 
       <CtaBand />
     </>
