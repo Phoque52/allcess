@@ -60,7 +60,7 @@ const FEATURES: Feature[] = [
   {
     title: "We scan ourselves too",
     body: "Allcess runs its own scanner against this site. It found real problems in our buttons and list markup, and we fixed them before shipping this page.",
-    metric: "0 findings on allcess.com",
+    metric: "Scanned in both themes",
   },
 ];
 
@@ -83,7 +83,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "What about the European Accessibility Act?",
-    a: "The EAA has applied since June 2025 and covers e-commerce services in the EU, which includes merchants selling into the EU from elsewhere. Allcess helps you find and document problems. It isn't legal advice, and you should talk to a lawyer about whether and how the EAA applies to you.",
+    a: "The EAA may apply to your store depending on your size and where you sell. It covers e-commerce services in the EU, but very small businesses can be exempt. Allcess helps you find and document problems. It isn't legal advice. Whether the law applies to you depends on your size and where you sell. We are not a law firm, so check with someone who is.",
   },
 ];
 
@@ -142,7 +142,9 @@ export default async function Home() {
               >
                 European Accessibility Act
               </a>{" "}
-              has applied to e-commerce in the EU since 28 June 2025.
+              may apply to your store depending on your size and where you sell. Very small
+              businesses can be exempt. Whether the law applies to you depends on your size
+              and where you sell. We are not a law firm, so check with someone who is.
             </p>
           </Reveal>
 
@@ -344,7 +346,7 @@ export default async function Home() {
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" width="narrow" tinted>
+      <Section id="faq" tinted>
         <Reveal>
           <SectionLabel>FAQ</SectionLabel>
           <AccentHeading className="mt-3">The questions worth asking</AccentHeading>

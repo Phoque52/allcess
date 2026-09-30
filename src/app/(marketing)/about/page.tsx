@@ -40,7 +40,7 @@ const PROJECT: Feature[] = [
   {
     title: "It scans itself",
     body: "Every page of this site is run through the same scanner, in both themes. It has caught real problems here: a primary button under the contrast threshold, a list whose semantics an animation wrapper had broken, a missing landmark. All fixed before shipping.",
-    metric: "0 findings on allcess.com",
+    metric: "Every page, both themes",
   },
 ];
 
@@ -112,6 +112,7 @@ export default function AboutPage() {
               <p className="mt-5 text-lg font-semibold">Ayaz Ata Türkmen</p>
               <p className="text-sm text-ink/70">Founder and CEO, Allcess</p>
               <p className="text-sm text-ink/70">Istanbul, Türkiye</p>
+              <p className="text-sm text-ink/70">Allcess, as in all access.</p>
               {/* The rule sits on the wrapper, not the link: on the link it
                   would only be as wide as the text. */}
               <div className="mt-4 border-t border-line pt-3">
@@ -153,11 +154,12 @@ export default function AboutPage() {
           <SectionLabel>Project</SectionLabel>
           <AccentHeading className="mt-3">What Allcess is trying to do</AccentHeading>
           <p className="mt-4 max-w-2xl text-ink/80">
-            The European Accessibility Act has applied to e-commerce in the EU since June
-            2025, and most small stores have no way to find out where they stand that does
-            not cost more than the store makes in a month. Allcess is the cheap, honest
-            first step: find what is broken, say what it takes to fix, and stop short of
-            promising anything a scanner cannot deliver.
+            The European Accessibility Act may apply to e-commerce in the EU depending on
+            the size and location of the business, and very small businesses can be exempt.
+            Most small stores have no way to find out where they stand that does not cost
+            more than the store makes in a month. Allcess is the cheap, honest first step:
+            find what is broken, say what it takes to fix, and stop short of promising
+            anything a scanner cannot deliver.
           </p>
         </Reveal>
         <FeatureGrid features={PROJECT} />

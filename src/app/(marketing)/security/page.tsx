@@ -39,7 +39,7 @@ const PRACTICES: { title: string; body: string; detail: string }[] = [
   {
     title: "We scan ourselves",
     body: "Allcess runs its own scanner against this site. It found genuine problems, including a primary button below the contrast threshold, and those were fixed before this page shipped.",
-    detail: "0 findings on our own pages",
+    detail: "Scanned in both themes",
   },
 ];
 
