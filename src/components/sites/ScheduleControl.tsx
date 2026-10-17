@@ -6,6 +6,7 @@ import { Clock } from "lucide-react";
 import type { ScanFrequency } from "@prisma/client";
 import { useTimeZone } from "@/components/LocalTime";
 import { formatInTimeZone } from "@/lib/datetime";
+import { inputField } from "@/lib/styles";
 
 const LABELS: Record<ScanFrequency, string> = {
   NONE: "Off",
@@ -59,17 +60,25 @@ export function ScheduleControl({
   }
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-md border border-line bg-surface px-3 py-2">
-      <label className="flex items-center gap-2 text-xs font-medium text-ink/70" htmlFor="scan-frequency">
-        <Clock size={13} />
-        Automatic scans
-      </label>
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-surface px-6 py-5 shadow-sm">
+      <div className="min-w-0">
+        <label className="flex items-center gap-2 text-base font-semibold text-ink" htmlFor="scan-frequency">
+          <Clock size={16} aria-hidden="true" className="text-ink/60" />
+          Automatic scans
+        </label>
+        <p className="mt-1 text-sm text-ink/60">
+          {frequency !== "NONE" && nextAt
+            ? `Next scan: ${formatInTimeZone(nextAt, timeZone)}`
+            : "Scans run only when you start them."}
+        </p>
+        {error && <p className="mt-1 text-sm text-sev-critical">{error}</p>}
+      </div>
       <select
         id="scan-frequency"
         value={frequency}
         disabled={loading}
         onChange={(e) => handleChange(e.target.value as ScanFrequency)}
-        className="rounded-md border border-line bg-surface px-2 py-1 text-sm focus:border-rust focus:outline-none disabled:opacity-50"
+        className={`${inputField} w-full cursor-pointer sm:w-48 disabled:opacity-50`}
       >
         {(Object.keys(LABELS) as ScanFrequency[]).map((value) => (
           <option key={value} value={value}>
@@ -77,10 +86,6 @@ export function ScheduleControl({
           </option>
         ))}
       </select>
-      {frequency !== "NONE" && nextAt && (
-        <p className="text-xs text-ink/70">Next: {formatInTimeZone(nextAt, timeZone)}</p>
-      )}
-      {error && <p className="text-xs text-sev-critical">{error}</p>}
     </div>
   );
 }

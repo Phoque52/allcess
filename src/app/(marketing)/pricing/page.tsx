@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
 import { Section, SectionLabel, AccentHeading } from "@/components/marketing/Section";
 import { Faq, type FaqItem } from "@/components/marketing/Faq";
-import { btnPrimaryClip } from "@/lib/styles";
+import { btnPrimary, btnSecondary } from "@/lib/styles";
 
 export const metadata = {
   title: "Pricing",
@@ -106,15 +106,15 @@ export default function PricingPage() {
           <AccentHeading as="h1" className="mt-4">
             Pick the shape that matches your store
           </AccentHeading>
-          <p className="mt-5 max-w-2xl text-lg text-ink/80">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
             Every plan runs the same scanner and gives the same fix guidance. They differ
             on how many stores you track, how much of each store a scan covers, and how
             often it runs on its own.
           </p>
 
-          <div className="mt-8 flex max-w-2xl items-start gap-3 border-l-2 border-rust pl-4">
+          <div className="mt-10 flex max-w-2xl items-start gap-3 rounded-lg border border-rust/30 bg-rust/5 px-5 py-4">
             <Sparkles size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-rust-deep" />
-            <p className="text-sm leading-relaxed text-ink/80">
+            <p className="text-sm leading-6 text-ink/80">
               <span className="font-semibold text-ink">Early access: every plan is free for now.</span>{" "}
               Billing opens later. You&apos;ll hear from us a month before, and nothing is
               charged until you choose a plan.
@@ -124,50 +124,48 @@ export default function PricingPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {TIERS.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 0.08}>
               <HoverPanel
-                glow={tier.featured}
-                className={`flex h-full flex-col rounded-lg bg-surface p-6 shadow-sm ${
-                  tier.featured ? "border-2 border-rust" : "border border-line"
+                className={`flex h-full flex-col rounded-lg bg-surface p-8 ${
+                  tier.featured
+                    ? "border border-rust/70 shadow-md ring-4 ring-rust/10"
+                    : "border border-line shadow-sm"
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-semibold">{tier.name}</h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-semibold">{tier.name}</h2>
                   {tier.featured && (
-                    <span className="rounded-full bg-rust px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-on-rust">
+                    <span className="rounded-full bg-rust/10 px-2.5 py-0.5 text-xs font-medium text-rust-deep">
                       Most stores
                     </span>
                   )}
                 </div>
-                <p className="mt-4 text-3xl font-semibold tracking-tight">{tier.price}</p>
-                <p className="text-xs text-ink/60">{tier.cadence}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">{tier.blurb}</p>
-                <ul className="mt-5 flex-1 space-y-2 text-sm">
+                <p className="mt-2 min-h-[3rem] text-sm leading-6 text-ink/70">{tier.blurb}</p>
+                <p className="mt-6 flex items-baseline gap-1.5">
+                  <span className="text-5xl font-semibold tabular-nums">{tier.price}</span>
+                </p>
+                <p className="mt-1 text-sm text-ink/60">{tier.cadence}</p>
+                <Link
+                  href={tier.href}
+                  className={`mt-8 w-full ${tier.featured ? btnPrimary : btnSecondary}`}
+                >
+                  {tier.cta}
+                </Link>
+                <ul className="mt-8 flex-1 space-y-3 border-t border-line pt-8 text-sm">
                   {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-ink/80">
-                      <Check size={14} className="mt-0.5 shrink-0 text-moss" />
+                    <li key={feature} className="flex items-start gap-3 text-ink/80">
+                      <Check size={16} className="mt-0.5 shrink-0 text-ok" />
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={tier.href}
-                  style={tier.featured ? { clipPath: btnPrimaryClip } : undefined}
-                  className={`mt-6 block text-center transition-all duration-150 active:scale-[0.97] ${
-                    tier.featured
-                      ? "bg-rust px-5 py-2.5 text-[19px] font-bold leading-tight text-white hover:bg-rust-dark"
-                      : "rounded-sm border border-ink/20 px-5 py-2.5 font-medium text-ink hover:border-ink hover:bg-ink hover:text-cream"
-                  }`}
-                >
-                  {tier.cta}
-                </Link>
               </HoverPanel>
             </Reveal>
           ))}
         </div>
-        <p className="mt-4 text-xs text-ink/60">Prices in euros, before VAT.</p>
+        <p className="mt-6 text-sm text-ink/60">Prices in euros, before VAT.</p>
       </Section>
 
       <Section tinted width="narrow">

@@ -17,7 +17,7 @@ const IMPACT_STYLES: Record<string, string> = {
 function ImpactPill({ impact }: { impact: string }) {
   return (
     <span
-      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
+      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
         IMPACT_STYLES[impact] ?? IMPACT_STYLES.MINOR
       }`}
     >
@@ -45,7 +45,7 @@ export function ViolationList({
         return (
           <li
             key={group.ruleId}
-            className="rounded-lg border border-line bg-surface p-4 shadow-sm transition-shadow duration-200 hover:shadow-md"
+            className="rounded-lg border border-line bg-surface p-5 shadow-sm"
           >
             <div className="flex items-start justify-between gap-2">
               <span className="font-medium">{group.description}</span>
@@ -61,7 +61,7 @@ export function ViolationList({
               {shownTargets.map((target, i) => (
                 <p
                   key={i}
-                  className="break-all rounded bg-clay/40 px-2 py-1 font-mono text-xs text-ink/80"
+                  className="break-all rounded-sm bg-clay/40 px-2 py-1 font-mono text-xs text-ink/80"
                 >
                   {formatTarget(target)}
                 </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, ScanLine, Layers } from "lucide-react";
+import { ArrowRight, Check, ScanLine, Layers } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
@@ -11,7 +11,7 @@ import { Faq, type FaqItem } from "@/components/marketing/Faq";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { DemoVideo } from "@/components/marketing/DemoVideo";
 import { CHECKS } from "@/lib/marketing/checks";
-import { btnPrimaryClip } from "@/lib/styles";
+import { btnPrimaryLg, btnSecondaryLg, textLink } from "@/lib/styles";
 
 const STEPS = [
   {
@@ -103,36 +103,28 @@ export default async function Home() {
       <section>
         {/* An even split rather than 3/2: the hero now carries the video, and
             16:9 in two fifths of the column is too small to be worth pressing. */}
-        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
+        <div className="mx-auto grid max-w-page gap-12 px-6 py-20 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-16 lg:px-8 lg:py-28">
           <Reveal>
             <SectionLabel>Accessibility scanning</SectionLabel>
-            <AccentHeading as="h1" className="mt-4">
+            <AccentHeading as="h1" className="mt-5">
               Find what&apos;s broken on your store
             </AccentHeading>
-            <p className="mt-5 text-lg text-ink/80">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-ink/70">
               Allcess crawls your whole storefront with axe-core, then turns what it finds
               into a work list grouped by fix. No plugin, no overlay, no compliance theatre.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/signup"
-                style={{ clipPath: btnPrimaryClip }}
-                className="bg-rust px-6 py-3 text-[19px] font-bold leading-tight text-white shadow-[0_0_0_rgba(255,90,31,0)] transition-all duration-150 hover:bg-rust-dark hover:shadow-[0_0_20px_-3px_rgba(255,90,31,0.65)] active:scale-[0.97]"
-              >
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link href="/signup" className={btnPrimaryLg}>
                 Scan my store
               </Link>
-              <Link
-                href="/platform"
-                className="inline-flex items-center gap-1.5 border border-ink/20 px-6 py-3 font-medium text-ink transition-all duration-150 hover:border-ink hover:bg-ink hover:text-cream active:scale-[0.97]"
-              >
+              <Link href="/platform" className={btnSecondaryLg}>
                 See how it works
-                <ArrowRight size={16} />
               </Link>
             </div>
             {/* Why now, next to the buttons, with the directive itself a click
                 away. A customer logo row can only go up once there are
                 customers who have said yes to being named. */}
-            <p className="mt-8 max-w-md border-l-2 border-rust pl-3 text-xs leading-relaxed text-ink/60">
+            <p className="mt-10 max-w-md border-l border-line-strong pl-4 text-sm leading-6 text-ink/60">
               The{" "}
               {/* Linked to the directive itself. There is no EAA badge to show,
                   and a source someone can open beats one anyway. */}
@@ -142,18 +134,17 @@ export default async function Home() {
               >
                 European Accessibility Act
               </a>{" "}
-              may apply to your store depending on your size and where you sell. Very small
-              businesses can be exempt. Whether the law applies to you depends on your size
-              and where you sell. We are not a law firm, so check with someone who is.
+              may apply to your store, depending on your size and where you sell. Very small
+              businesses can be exempt. We are not a law firm, so check with someone who is.
             </p>
           </Reveal>
 
-          <Reveal delay={0.15} from="right">
+          <Reveal delay={0.1}>
             {/* The video leads, because a minute of watching answers "what is
                 this" faster than any still can. Source recordings live in
                 /media-source; the web copy is cropped to the app column and
                 has the scan's wait sped up. */}
-            <HoverPanel>
+            <HoverPanel className="overflow-hidden rounded-xl border border-line shadow-lg">
               <DemoVideo
                 src="/demo.mp4"
                 poster="/demo-poster.jpg"
@@ -173,38 +164,31 @@ export default async function Home() {
           <AccentHeading className="mt-3">
             Most accessibility tools give you a wall of findings
           </AccentHeading>
-          <p className="mt-4 max-w-2xl text-ink/80">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
             A scanner reports every failing element it sees. On a storefront that means
             hundreds of entries, most of them the same template repeating. It looks like an
             enormous problem and tells you nothing about where to start.
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <Reveal from="left">
-            <HoverPanel className="h-full rounded-lg border border-line bg-surface p-6 shadow-sm">
-              <p className="font-mono text-xs uppercase tracking-wide text-ink/60">
-                Without Allcess
-              </p>
-              <p className="mt-4 text-3xl font-semibold tracking-tight text-ink/70">478</p>
-              <p className="text-sm text-ink/60">findings, listed page by page</p>
-              <p className="mt-4 text-sm leading-relaxed text-ink/70">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Reveal>
+            <HoverPanel className="h-full rounded-lg border border-line bg-canvas p-8">
+              <p className="text-sm font-medium text-ink/60">Without Allcess</p>
+              <p className="mt-6 text-5xl font-semibold tabular-nums text-ink/60">478</p>
+              <p className="mt-1 text-sm text-ink/60">findings, listed page by page</p>
+              <p className="mt-6 border-t border-line pt-6 text-sm leading-6 text-ink/70">
                 Forty pages to open one at a time, with no way to tell that the same header
                 is responsible for most of it.
               </p>
             </HoverPanel>
           </Reveal>
-          <Reveal from="right" delay={0.1}>
-            <HoverPanel
-              glow
-              className="h-full rounded-lg border-2 border-rust bg-surface p-6 shadow-sm"
-            >
-              <p className="font-mono text-xs uppercase tracking-wide text-rust-deep">
-                With Allcess
-              </p>
-              <p className="mt-4 text-3xl font-semibold tracking-tight text-rust-deep">5</p>
-              <p className="text-sm text-ink/60">issues to fix, ranked by leverage</p>
-              <p className="mt-4 text-sm leading-relaxed text-ink/70">
+          <Reveal delay={0.08}>
+            <HoverPanel className="h-full rounded-lg border border-rust/70 bg-surface p-8 shadow-md ring-4 ring-rust/10">
+              <p className="text-sm font-medium text-rust-deep">With Allcess</p>
+              <p className="mt-6 text-5xl font-semibold tabular-nums text-ink">5</p>
+              <p className="mt-1 text-sm text-ink/60">issues to fix, ranked by leverage</p>
+              <p className="mt-6 border-t border-line pt-6 text-sm leading-6 text-ink/70">
                 The same scan, grouped by rule. Two of the five sit in your header template,
                 so one edit clears them across every page.
               </p>
@@ -212,27 +196,26 @@ export default async function Home() {
           </Reveal>
         </div>
         <Reveal delay={0.15}>
-          {/* /70, not the usual /60. This section is tinted, and ink at 60%
-              over `clay/40` lands at 4.48:1, which our own scanner fails. */}
-          <p className="mt-4 text-xs text-ink/70">
+          <p className="mt-5 text-sm text-ink/60">
             Real figures from a scan of a live Shopify storefront.
           </p>
         </Reveal>
       </Section>
 
       {/* THE REPORT, AS A SECOND VIDEO */}
-      <Section id="see-it" width="narrow">
+      <Section id="see-it">
+        <div className="grid gap-12 lg:grid-cols-[4fr_7fr] lg:items-center lg:gap-16">
         <Reveal>
           <SectionLabel>The report</SectionLabel>
           <AccentHeading className="mt-3">What you get back</AccentHeading>
-          <p className="mt-4 text-ink/80">
+          <p className="mt-5 text-lg leading-8 text-ink/70">
             Every issue, ordered by severity, with the pages each one touches and what to
             change. Here it is as the PDF you can hand to whoever maintains your store.
           </p>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="mt-8">
-            <HoverPanel>
+        <Reveal delay={0.08}>
+          <div>
+            <HoverPanel className="overflow-hidden rounded-xl border border-line shadow-lg">
               <DemoVideo
                 src="/report.mp4"
                 poster="/report-poster.jpg"
@@ -243,6 +226,7 @@ export default async function Home() {
             </HoverPanel>
           </div>
         </Reveal>
+        </div>
       </Section>
 
       {/* HOW IT WORKS */}
@@ -251,12 +235,14 @@ export default async function Home() {
           <SectionLabel>How it works</SectionLabel>
           <AccentHeading className="mt-3">From a URL to a work list</AccentHeading>
         </Reveal>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {STEPS.map((step, i) => (
-            <Reveal key={step.n} delay={i * 0.1} from="up" as="li">
-              <p className="font-mono text-sm text-rust-deep">/{step.n}</p>
-              <h3 className="mt-2 font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/70">{step.body}</p>
+            <Reveal key={step.n} delay={i * 0.06} as="li" className="border-t border-line-strong pt-6">
+              <p className="text-sm font-semibold tabular-nums text-rust-deep">
+                Step {Number(step.n)}
+              </p>
+              <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-ink/70">{step.body}</p>
             </Reveal>
           ))}
         </ol>
@@ -269,22 +255,19 @@ export default async function Home() {
           <AccentHeading className="mt-3">
             {`${CHECKS.length} checks, run on every page`}
           </AccentHeading>
-          <p className="mt-4 max-w-2xl text-ink/80">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
             All of them real axe-core rules. We list what we can&apos;t catch just as
             plainly.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mt-8">
+          <div className="mt-10">
             <ChecksGrid compact />
           </div>
         </Reveal>
         <Reveal delay={0.15}>
-          <Link
-            href="/checks"
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-rust-deep transition-colors hover:text-rust-deeper"
-          >
-            <Layers size={15} />
+          <Link href="/checks" className={`mt-8 text-sm ${textLink}`}>
+            <Layers size={16} />
             See every check, and what we can&apos;t catch
             <ArrowRight size={14} />
           </Link>
@@ -296,7 +279,7 @@ export default async function Home() {
         <Reveal>
           <SectionLabel>The product</SectionLabel>
           <AccentHeading className="mt-3">Six things that make it useful</AccentHeading>
-          <p className="mt-4 max-w-2xl text-ink/80">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
             Not a demo. The parts that decide whether a scan turns into fixed pages.
           </p>
         </Reveal>
@@ -305,38 +288,33 @@ export default async function Home() {
 
       {/* SECURITY TEASER */}
       <Section id="security-teaser">
-        <div className="grid gap-8 md:grid-cols-2 md:items-center">
-          <Reveal from="left">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <Reveal>
             <SectionLabel>Security</SectionLabel>
             <AccentHeading className="mt-3">
               We read your pages, we don&apos;t touch them
             </AccentHeading>
-            <p className="mt-4 text-ink/80">
+            <p className="mt-5 text-lg leading-8 text-ink/70">
               Allcess loads public pages the way a visitor&apos;s browser would. No script
               on your site, no write access, nothing left behind. Your scan history is
               yours, and deleting your account deletes it.
             </p>
-            <Link
-              href="/security"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-rust-deep transition-colors hover:text-rust-deeper"
-            >
-              <ScanLine size={15} />
+            <Link href="/security" className={`mt-8 text-sm ${textLink}`}>
+              <ScanLine size={16} />
               How we handle your data
               <ArrowRight size={14} />
             </Link>
           </Reveal>
-          <Reveal from="right" delay={0.1}>
-            <ul className="grid gap-2 text-sm">
+          <Reveal delay={0.08}>
+            <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface text-sm shadow-sm">
               {[
                 "Read-only. We never modify your site",
                 "Passwords hashed with bcrypt, screened against breach corpora",
                 "Changing your password signs out every other device",
                 "Your data is never used to train anything",
               ].map((item) => (
-                <li
-                  key={item}
-                  className="rounded-md border border-line bg-surface px-4 py-3 text-ink/80"
-                >
+                <li key={item} className="flex items-start gap-3 px-5 py-4 text-ink/80">
+                  <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" />
                   {item}
                 </li>
               ))}

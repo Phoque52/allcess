@@ -42,9 +42,9 @@ function PageRow({ page, platform }: { page: PageWithViolations; platform: Platf
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-clay/20"
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-clay/40"
       >
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-3">
           {page.status === "FAILED" ? (
             <XCircle size={16} className="shrink-0 text-sev-critical" />
           ) : hasIssues ? (
@@ -91,7 +91,7 @@ function PageRow({ page, platform }: { page: PageWithViolations; platform: Platf
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="bg-clay/10 px-4 pb-4 pt-1">
+            <div className="border-t border-line bg-canvas px-5 py-5">
               <ViolationList violations={page.violations} platform={platform} />
             </div>
           </motion.div>

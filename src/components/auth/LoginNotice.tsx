@@ -39,7 +39,7 @@ export function LoginNotice() {
   return (
     <div
       role="status"
-      className={`mb-6 flex items-start gap-2.5 rounded-sm border p-3 text-sm ${
+      className={`mb-6 flex items-start gap-2.5 rounded-md border p-3 text-sm ${
         success ? "border-moss/30 bg-moss/5 text-ink" : "border-line bg-clay/40 text-ink"
       }`}
     >

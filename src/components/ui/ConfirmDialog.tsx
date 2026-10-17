@@ -51,7 +51,7 @@ export function ConfirmDialog({
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-dialog-title"
-            className="w-full max-w-sm rounded-lg bg-surface p-6 shadow-xl"
+            className="w-full max-w-sm rounded-xl border border-line bg-surface p-6 shadow-lg"
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

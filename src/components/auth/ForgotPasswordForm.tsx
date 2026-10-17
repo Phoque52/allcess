@@ -38,7 +38,7 @@ export function ForgotPasswordForm() {
   if (status === "sent") {
     return (
       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="flex items-start gap-2.5 rounded-sm border border-moss/30 bg-moss/5 p-4">
+        <div className="flex items-start gap-2.5 rounded-md border border-moss/30 bg-moss/5 p-4">
           <MailCheck size={18} className="mt-0.5 shrink-0 text-moss" />
           <div className="text-sm">
             <p className="font-medium text-ink">Check your inbox</p>
@@ -75,7 +75,7 @@ export function ForgotPasswordForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className={`mt-1 ${inputField}`}
+          className={`mt-1.5 ${inputField}`}
         />
       </div>
 

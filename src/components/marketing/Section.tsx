@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { DrawBar } from "@/components/motion/Reveal";
 
-/** Small uppercase eyebrow with the skewed brand mark. */
+/** Small label above a section heading, led by the skewed brand mark. */
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rust-deep">
+    <p className="flex items-center gap-2 text-sm font-medium text-rust-deep">
       <DrawBar />
       {children}
     </p>
@@ -12,8 +12,9 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 }
 
 /**
- * A heading whose final full stop is set in the brand orange. Small detail,
- * but it's what makes the type feel deliberate rather than default.
+ * Section and page headings, on the shared type scale. The name is kept from
+ * when every heading ended in an orange full stop; that flourish is gone; on
+ * every heading it read as a gimmick rather than a signature.
  */
 export function AccentHeading({
   children,
@@ -26,16 +27,17 @@ export function AccentHeading({
 }) {
   const size = Tag === "h1" ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl";
   return (
-    <Tag className={`${size} font-semibold leading-tight tracking-tight ${className}`}>
+    <Tag className={`${size} max-w-3xl text-balance font-semibold text-ink ${className}`}>
       {children}
-      <span className="text-rust" aria-hidden="true">
-        .
-      </span>
     </Tag>
   );
 }
 
-/** Standard vertical rhythm + max width for a marketing section. */
+/**
+ * Standard vertical rhythm and column for a marketing section. Tinted
+ * sections sit on white, the plain ones on the grey canvas, so alternating
+ * them separates sections by surface rather than by a grey wash.
+ */
 export function Section({
   children,
   id,
@@ -53,13 +55,13 @@ export function Section({
     <section
       id={id}
       className={`${id ? "scroll-mt-20 " : ""}${bordered ? "border-t border-line " : ""}${
-        tinted ? "bg-clay/40" : ""
+        tinted ? "bg-surface" : ""
       }`}
     >
-      <div
-        className={`mx-auto px-6 py-16 md:py-20 ${width === "narrow" ? "max-w-3xl" : "max-w-5xl"}`}
-      >
-        {children}
+      {/* Narrow sections keep the same left edge as every other section and
+          only cap their measure, so headings line up down the whole page. */}
+      <div className="mx-auto max-w-page px-6 py-20 md:py-24 lg:px-8">
+        {width === "narrow" ? <div className="max-w-3xl">{children}</div> : children}
       </div>
     </section>
   );

@@ -78,24 +78,24 @@ export function SiteCard({
   return (
     <Link
       href={`/sites/${site.id}`}
-      className="group block rounded-lg border border-line bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-rust-deep hover:shadow-md"
+      className="group block rounded-lg border border-line bg-surface p-5 shadow-sm transition-colors duration-150 hover:border-line-strong"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-start gap-3">
           <Favicon url={site.url} src={site.faviconUrl} size={28} />
           <div className="min-w-0">
-            <h3 className="truncate font-medium">{site.name}</h3>
+            <h3 className="truncate font-semibold">{site.name}</h3>
             <p className="truncate text-sm text-ink/60">{site.url}</p>
           </div>
         </div>
         <ChevronRight
           aria-hidden="true"
           size={18}
-          className="mt-1 shrink-0 text-ink/30 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-rust-deep"
+          className="mt-1 shrink-0 text-ink/30 transition-colors duration-150 group-hover:text-ink"
         />
       </div>
 
-      <div className="mt-3">
+      <div className="mt-4">
         {!lastScan ? (
           <span className="text-sm text-ink/60">No scans yet</span>
         ) : (
@@ -111,7 +111,7 @@ export function SiteCard({
                     minor={issueCounts.minor}
                   />
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/60">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink/60">
                   {completed.completedAt && (
                     <LocalTime
                       date={completed.completedAt}

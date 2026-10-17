@@ -28,19 +28,19 @@ export default async function SettingsPage() {
   if (!user) redirect("/login");
 
   return (
-    <div className="mx-auto max-w-xl space-y-8">
+    <div className="max-w-2xl space-y-8">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
-        <p className="mt-1 text-sm text-ink/70">Manage your account and application settings.</p>
+        <h1 className="text-3xl font-semibold">Settings</h1>
+        <p className="mt-2 text-sm text-ink/70">Manage your account and application settings.</p>
       </div>
 
-      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm">
-        <h2 className="text-lg font-semibold tracking-tight">Account</h2>
+      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
+        <h2 className="text-lg font-semibold">Account</h2>
         <p className="mt-1 text-sm text-ink/70">
           Your name and picture live in{" "}
           <Link
             href="/profile"
-            className="text-rust-deep underline transition-colors hover:text-rust-deeper"
+            className="font-medium text-rust-deep underline underline-offset-2 transition-colors hover:text-rust-deeper"
           >
             your profile
           </Link>
@@ -66,24 +66,24 @@ export default async function SettingsPage() {
         )}
       </section>
 
-      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm">
-        <h2 className="text-lg font-semibold tracking-tight">Notifications</h2>
+      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
+        <h2 className="text-lg font-semibold">Notifications</h2>
         <div className="mt-4">
           <NotificationsForm emailNotifications={user.emailNotifications} />
           <ScanAlertSetting />
         </div>
       </section>
 
-      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm">
-        <h2 className="text-lg font-semibold tracking-tight">Security</h2>
+      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
+        <h2 className="text-lg font-semibold">Security</h2>
         <p className="mt-1 text-sm text-ink/70">
           Account created <LocalTime date={user.createdAt} format="date" />. You&apos;re signed in with an
           email and password, there's no other device or session to manage yet.
         </p>
       </section>
 
-      <section className="rounded-lg border border-danger/30 bg-surface p-6 shadow-sm">
-        <h2 className="text-lg font-semibold tracking-tight text-sev-critical">Danger Zone</h2>
+      <section className="rounded-lg border border-danger/30 bg-surface p-6 shadow-sm sm:p-8">
+        <h2 className="text-lg font-semibold text-sev-critical">Danger zone</h2>
         <div className="mt-4">
           <DeleteAccountSection />
         </div>

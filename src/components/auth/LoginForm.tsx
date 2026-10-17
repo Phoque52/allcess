@@ -43,7 +43,7 @@ export function LoginForm() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className={`mt-1 ${inputField}`}
+          className={`mt-1.5 ${inputField}`}
         />
       </div>
       <PasswordField

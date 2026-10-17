@@ -2,11 +2,11 @@
 
 import { useEffect, useId, useState } from "react";
 import { playChime, primeAudio, useScanAlertEnabled, writeScanAlertEnabled } from "@/lib/scan-alert";
+import { btnSecondarySm } from "@/lib/styles";
 
 type Permission = NotificationPermission | "unsupported" | null;
 
-const smallButton =
-  "inline-flex items-center justify-center rounded-sm border border-line-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-rust hover:bg-clay/60";
+const smallButton = btnSecondarySm;
 
 /** The scan-finished alert toggle, plus the optional desktop notification permission. */
 export function ScanAlertSetting() {

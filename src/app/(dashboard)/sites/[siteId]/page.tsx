@@ -49,21 +49,21 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
     <div className="space-y-6">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 text-sm text-rust-deep transition-colors hover:text-rust-deeper"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 transition-colors hover:text-ink"
       >
         <ArrowLeft size={15} />
         Back to your sites
       </Link>
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <Favicon url={site.url} src={site.faviconUrl} size={36} />
+        <div className="flex min-w-0 items-center gap-4">
+          <Favicon url={site.url} src={site.faviconUrl} size={44} />
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rust-deep">
+            <p className="flex items-center gap-2 text-sm font-medium text-rust-deep">
               <span className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />
               Site
             </p>
-            <h1 className="mt-1 truncate text-2xl font-semibold tracking-tight">{site.name}</h1>
+            <h1 className="mt-2 truncate text-3xl font-semibold">{site.name}</h1>
             <a
               href={site.url}
               target="_blank"
@@ -83,30 +83,30 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
       {inFlight && latest && <ScanProgress scanId={latest.id} status={latest.status} />}
 
       {lastCompleted && (
-        <div className="rounded-lg border border-line bg-surface p-5 shadow-sm">
+        <div className="rounded-lg border border-line bg-surface p-6 shadow-sm">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink/60">
+            <h2 className="text-base font-semibold text-ink">
               Latest result
             </h2>
             {lastCompleted.completedAt && (
-              <LocalTime date={lastCompleted.completedAt} className="text-xs text-ink/60">
+              <LocalTime date={lastCompleted.completedAt} className="text-sm text-ink/60">
                 {relativeTime(lastCompleted.completedAt)}
               </LocalTime>
             )}
           </div>
-          <p className="mt-2 text-2xl font-semibold tracking-tight">
+          <p className="mt-4 text-4xl font-semibold tabular-nums">
             {(lastCompleted.issueCount ?? 0).toLocaleString()}{" "}
             <span className="text-base font-normal text-ink/60">
               issue{lastCompleted.issueCount === 1 ? "" : "s"} to fix
             </span>
           </p>
-          <p className="mt-0.5 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-ink/60">
             affecting {(lastCompleted.violationCount ?? 0).toLocaleString()} element
             {lastCompleted.violationCount === 1 ? "" : "s"} across{" "}
             {lastCompleted.pagesScanned ?? 0} page
             {lastCompleted.pagesScanned === 1 ? "" : "s"}
           </p>
-          <div className="mt-3">
+          <div className="mt-5">
             <SeverityBar
               critical={latestIssueCounts.critical}
               serious={latestIssueCounts.serious}
@@ -116,7 +116,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
           </div>
           <Link
             href={`/sites/${site.id}/scans/${lastCompleted.id}`}
-            className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-rust-deep transition-colors hover:text-rust-deeper"
+            className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-rust-deep transition-colors hover:text-rust-deeper"
           >
             View full report
             <ArrowRight size={14} />
@@ -133,7 +133,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
       <TrendChart scans={site.scans} />
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink/60">
+        <h2 className="mb-4 text-base font-semibold text-ink">
           Scan history
         </h2>
         {site.scans.length === 0 ? (
@@ -146,9 +146,9 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
             {site.scans.map((scan) => (
               <li
                 key={scan.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-clay/30"
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-clay/40"
               >
-                <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex min-w-0 items-center gap-3">
                   <ScanStatusIcon status={scan.status} />
                   <div className="min-w-0">
                     <p className="text-sm font-medium">
@@ -167,7 +167,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
                   {scan.status === "COMPLETED" && (
                     <Link
                       href={`/sites/${site.id}/scans/${scan.id}`}
-                      className="inline-flex items-center gap-1 text-sm text-rust-deep transition-colors hover:text-rust-deeper"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-rust-deep transition-colors hover:text-rust-deeper"
                     >
                       View
                       <ArrowRight size={14} />

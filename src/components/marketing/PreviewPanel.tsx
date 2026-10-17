@@ -16,18 +16,15 @@ export function PreviewPanel({
   children: ReactNode;
 }) {
   return (
-    <div
-      style={{ clipPath: "polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px)" }}
-      className="overflow-hidden border border-line bg-surface shadow-sm"
-    >
-      <div className="flex items-center gap-3 border-b border-line bg-canvas px-3 py-2">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-md">
+      <div className="flex items-center gap-3 border-b border-line bg-canvas px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-line" />
           <span className="h-2 w-2 rounded-full bg-line" />
           <span className="h-2 w-2 rounded-full bg-line" />
         </span>
-        <span className="truncate font-mono text-[11px] text-ink/60">{label}</span>
-        <span className="ml-auto shrink-0 bg-ink px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cream">
+        <span className="truncate text-xs text-ink/60">{label}</span>
+        <span className="ml-auto shrink-0 rounded-sm bg-clay px-2 py-0.5 text-xs font-medium text-ink/70">
           {badge}
         </span>
       </div>

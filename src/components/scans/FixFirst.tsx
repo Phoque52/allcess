@@ -13,8 +13,9 @@ export function FixFirst({ priorities }: { priorities: IssueGroup[] }) {
   if (priorities.length === 0) return null;
 
   return (
-    <section className="rounded-lg border border-rust/40 bg-surface p-5 shadow-[0_0_24px_-10px_rgba(255,90,31,0.4)]">
-      <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rust-deep">
+    <section className="rounded-lg border border-line bg-surface shadow-sm">
+      <div className="border-b border-line px-6 py-5">
+      <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
         <span className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />
         Fix these first
       </h2>
@@ -22,15 +23,16 @@ export function FixFirst({ priorities }: { priorities: IssueGroup[] }) {
         Highest severity, and spread across the most pages. Each one is usually a single
         template change.
       </p>
-      <ol className="mt-4 space-y-3">
+      </div>
+      <ol className="divide-y divide-line">
         {priorities.map((group, i) => (
-          <li key={group.ruleId} className="flex items-start gap-3">
-            <span className="mt-0.5 text-sm font-semibold text-rust-deep">
-              {String(i + 1).padStart(2, "0")}
+          <li key={group.ruleId} className="flex items-start gap-4 px-6 py-4">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rust/10 text-xs font-semibold tabular-nums text-rust-deep">
+              {i + 1}
             </span>
             <div className="min-w-0">
               <p className="text-sm font-medium">{group.description}</p>
-              <p className="mt-0.5 text-xs text-ink/60">
+              <p className="mt-1 text-xs text-ink/60">
                 {group.elementCount.toLocaleString()} element
                 {group.elementCount === 1 ? "" : "s"} across {group.pages.length} page
                 {group.pages.length === 1 ? "" : "s"}
@@ -39,7 +41,7 @@ export function FixFirst({ priorities }: { priorities: IssueGroup[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-4 inline-flex items-center gap-1 text-xs text-ink/60">
+      <p className="flex items-center gap-1 border-t border-line px-6 py-3 text-xs text-ink/60">
         Full list below
         <ArrowRight size={12} />
       </p>

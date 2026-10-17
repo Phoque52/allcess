@@ -33,7 +33,7 @@ export function SeverityBar({
 
   if (total === 0) {
     return (
-      <div className={`h-1.5 w-full bg-moss/25 ${className}`} role="img" aria-label="No issues detected" />
+      <div className={`h-2 w-full rounded-full bg-ok/25 ${className}`} role="img" aria-label="No issues detected" />
     );
   }
 
@@ -41,7 +41,7 @@ export function SeverityBar({
 
   return (
     <div
-      className={`flex h-1.5 w-full overflow-hidden bg-clay ${className}`}
+      className={`flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-clay ${className}`}
       role="img"
       aria-label={label}
     >

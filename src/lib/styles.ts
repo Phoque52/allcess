@@ -1,39 +1,64 @@
 /**
- * Shared class strings for interactive elements, so buttons/cards read as
- * one consistent system instead of each component inventing its own hover
- * and press states.
+ * Shared class strings for interactive elements, so buttons, cards and
+ * fields read as one system instead of each component inventing its own.
  *
- * Colours here are semantic tokens, never raw palette values, which is what
- * lets the whole set follow the light/dark theme without a `dark:` variant.
- * The one deliberate exception is `text-white` on the primary button: the
- * orange fill is light in both themes, so its label must not flip with `ink`.
+ * The system, in one place:
+ *   - Controls are 40px tall (36px for `sm`), 6px radius, 14px semibold.
+ *   - Containers (cards, panels) are 8px radius with a hairline border.
+ *   - Hover changes colour only. Nothing scales, tilts or glows.
+ *
+ * Colours are semantic tokens, never raw palette values, which is what lets
+ * the whole set follow the light/dark theme without a `dark:` variant. The
+ * one deliberate exception is `text-white` on filled buttons: the fill stays
+ * the same in both themes, so its label must not flip with `ink`.
  */
-export const btnPrimaryClip = "polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px)";
+const control =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
 
-export const btnPrimary =
-  "inline-flex items-center justify-center [clip-path:polygon(8px_0,100%_0,100%_100%,0_100%,0_8px)] bg-rust px-5 py-2.5 text-[19px] font-bold leading-tight text-white shadow-[0_0_0_rgba(255,90,31,0)] transition-all duration-150 hover:bg-rust-dark hover:shadow-[0_0_18px_-3px_rgba(255,90,31,0.65)] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+const sizeMd = "h-10 px-4 text-sm";
+const sizeSm = "h-9 px-3.5 text-sm";
+const sizeLg = "h-12 px-6 text-base";
 
-export const btnSecondary =
-  "inline-flex items-center justify-center rounded-sm border border-ink px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:bg-ink hover:text-cream active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+const primaryTone = "bg-accent text-white shadow-sm hover:bg-accent-hover";
+const secondaryTone =
+  "border border-line-strong bg-surface text-ink shadow-sm hover:border-ink/40 hover:bg-clay/60";
 
-export const btnOutline =
-  "inline-flex items-center justify-center rounded-sm border border-line px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:border-rust hover:bg-clay/60 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+export const btnPrimary = `${control} ${sizeMd} ${primaryTone}`;
+export const btnPrimarySm = `${control} ${sizeSm} ${primaryTone}`;
+export const btnPrimaryLg = `${control} ${sizeLg} ${primaryTone}`;
+
+export const btnSecondary = `${control} ${sizeMd} ${secondaryTone}`;
+export const btnSecondarySm = `${control} ${sizeSm} ${secondaryTone}`;
+export const btnSecondaryLg = `${control} ${sizeLg} ${secondaryTone}`;
+
+/** Kept as an alias: older call sites asked for an outline, which is now the secondary button. */
+export const btnOutline = btnSecondary;
+
+/** Text-only action for low-emphasis commands next to a primary one. */
+export const btnGhost = `${control} ${sizeMd} text-ink/80 hover:bg-clay hover:text-ink`;
 
 // Solid red in both themes, so the label stays white and the meaning stays
-// obvious. Only the hover moves: darker on light, brighter on dark.
-export const btnDanger =
-  "inline-flex items-center justify-center rounded-md bg-danger px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:bg-danger-strong hover:shadow-md active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+// obvious.
+export const btnDanger = `${control} ${sizeMd} bg-danger text-white shadow-sm hover:bg-danger-strong`;
 
-export const btnDangerOutline =
-  "inline-flex items-center justify-center rounded-md border border-sev-critical px-4 py-2 text-sm font-medium text-sev-critical transition-all duration-150 hover:bg-danger hover:border-danger hover:text-white active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100";
+export const btnDangerOutline = `${control} ${sizeMd} border border-sev-critical/60 bg-surface text-sev-critical hover:border-danger hover:bg-danger hover:text-white`;
 
-export const card =
-  "rounded-md border border-line bg-surface shadow-sm transition-shadow duration-200";
+/** Text link in the brand colour, for inline and "View report" style links. */
+export const textLink =
+  "inline-flex items-center gap-1 font-medium text-rust-deep transition-colors hover:text-rust-deeper";
 
-export const cardHover = `${card} hover:shadow-md`;
+export const card = "rounded-lg border border-line bg-surface shadow-sm";
+
+export const cardHover = `${card} transition-colors duration-150 hover:border-line-strong`;
 
 // `line-strong` rather than `line`: a divider between rows can be faint, but
 // the border of an input is the only thing telling you where the field is,
 // and at `line` it all but disappears against a dark surface.
 export const inputField =
-  "w-full rounded-sm border border-line-strong bg-surface px-3 py-2 text-sm text-ink transition-colors duration-150 placeholder:text-ink/50 focus:border-rust focus:outline-none focus:ring-2 focus:ring-rust/30";
+  "h-10 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink shadow-sm transition-colors duration-150 placeholder:text-ink/50 focus:border-rust-deep focus:outline-none focus:ring-2 focus:ring-rust/25";
+
+/** Small field label above an input. */
+export const fieldLabel = "mb-1.5 block text-sm font-medium text-ink";
+
+/** Muted label for a statistic or a group of controls. Sentence case. */
+export const metaLabel = "text-xs font-medium text-ink/60";

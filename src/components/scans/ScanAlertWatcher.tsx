@@ -188,7 +188,7 @@ export function ScanAlertWatcher() {
                 type="button"
                 onClick={() => setFinished(null)}
                 aria-label="Dismiss"
-                className="shrink-0 rounded-sm p-1 text-ink/60 transition-colors hover:bg-clay hover:text-ink"
+                className="shrink-0 rounded-md p-1 text-ink/60 transition-colors hover:bg-clay hover:text-ink"
               >
                 <X size={16} aria-hidden="true" />
               </button>

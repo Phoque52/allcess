@@ -16,7 +16,7 @@ function ImpactPill({ impact }: { impact: string }) {
   const key = impact.toLowerCase() as SeverityKey;
   const style = SEVERITY_PILL[key] ?? SEVERITY_PILL.minor;
   return (
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${style}`}>
+    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${style}`}>
       {impact.charAt(0) + impact.slice(1).toLowerCase()}
     </span>
   );
@@ -34,9 +34,9 @@ function IssueRow({ group, platform }: { group: IssueGroup; platform: Platform |
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-clay/30"
+        className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-clay/40"
       >
-        <div className="flex min-w-0 items-start gap-2.5">
+        <div className="flex min-w-0 items-start gap-3">
           <ChevronDown
             size={16}
             className={`mt-0.5 shrink-0 text-ink/40 transition-transform duration-200 ${
@@ -45,7 +45,7 @@ function IssueRow({ group, platform }: { group: IssueGroup; platform: Platform |
           />
           <div className="min-w-0">
             <p className="font-medium">{group.description}</p>
-            <p className="mt-0.5 text-xs text-ink/60">
+            <p className="mt-1 text-xs text-ink/60">
               {group.elementCount.toLocaleString()} element
               {group.elementCount === 1 ? "" : "s"} on {group.pages.length} page
               {group.pages.length === 1 ? "" : "s"} · {group.ruleId}
@@ -64,18 +64,18 @@ function IssueRow({ group, platform }: { group: IssueGroup; platform: Platform |
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="space-y-4 bg-clay/20 px-4 pb-4 pt-1">
+            <div className="space-y-5 border-t border-line bg-canvas px-5 py-5 sm:pl-12">
               <FixGuidance ruleId={group.ruleId} platform={platform} />
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">
+                <p className="text-xs font-medium text-ink/60">
                   Example elements
                 </p>
                 <div className="mt-1.5 space-y-1">
                   {group.sampleTargets.map((target, i) => (
                     <p
                       key={i}
-                      className="break-all rounded bg-surface px-2 py-1 font-mono text-xs text-ink/80"
+                      className="break-all rounded-sm bg-surface px-2 py-1 font-mono text-xs text-ink/80"
                     >
                       {target}
                     </p>
@@ -84,7 +84,7 @@ function IssueRow({ group, platform }: { group: IssueGroup; platform: Platform |
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">
+                <p className="text-xs font-medium text-ink/60">
                   Affected pages
                 </p>
                 <ul className="mt-1.5 space-y-1">
@@ -160,7 +160,7 @@ export function IssueList({
   return (
     <div>
       {filters.length > 2 && (
-        <div className="mb-3 flex flex-wrap gap-1.5">
+        <div className="mb-4 flex flex-wrap gap-2">
           {filters.map((level) => {
             const count =
               level === "ALL"
@@ -173,10 +173,10 @@ export function IssueList({
                 type="button"
                 onClick={() => setSeverity(level)}
                 aria-pressed={selected}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex h-8 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
                   selected
-                    ? "border-rust bg-rust font-semibold text-on-rust"
-                    : "border-line bg-surface text-ink/70 hover:border-rust-deep/50 hover:text-ink"
+                    ? "border-ink bg-ink text-cream"
+                    : "border-line-strong/60 bg-surface text-ink/70 hover:border-ink/40 hover:text-ink"
                 }`}
               >
                 {level === "ALL" ? "All" : level.charAt(0) + level.slice(1).toLowerCase()} (

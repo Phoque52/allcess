@@ -68,7 +68,7 @@ export function EmailForm({
       </p>
 
       {pendingEmail && (
-        <div className="flex items-start gap-2.5 rounded-sm border border-line bg-clay/50 p-3 text-sm">
+        <div className="flex items-start gap-2.5 rounded-md border border-line bg-clay/50 p-3 text-sm">
           <MailCheck size={16} className="mt-0.5 shrink-0 text-rust-deep" />
           <div className="flex-1">
             <p className="text-ink">
@@ -98,7 +98,7 @@ export function EmailForm({
             required
             value={newEmail}
             onChange={(e) => setNewEmail(e.target.value)}
-            className={`mt-1 ${inputField}`}
+            className={`mt-1.5 ${inputField}`}
           />
         </div>
         <div>
@@ -112,7 +112,7 @@ export function EmailForm({
             autoComplete="current-password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className={`mt-1 ${inputField}`}
+            className={`mt-1.5 ${inputField}`}
           />
           <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/70">
             <ShieldAlert size={12} />

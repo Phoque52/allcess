@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { btnSecondarySm } from "@/lib/styles";
 
 type SendState = "idle" | "sending" | "sent" | "error";
 
@@ -62,7 +63,7 @@ export function EmailVerificationNotice({ email, verified }: { email: string; ve
               type="button"
               onClick={resend}
               disabled={state === "sending" || state === "sent"}
-              className="rounded-sm border border-line-strong px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-rust hover:bg-clay/60 disabled:opacity-60"
+              className={btnSecondarySm}
             >
               {state === "sending" ? "Sending…" : state === "sent" ? "Sent" : "Send it again"}
             </button>

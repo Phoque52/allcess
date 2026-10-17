@@ -2,6 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { btnSecondary } from "@/lib/styles";
 
 function GoogleMark() {
   return (
@@ -37,7 +38,7 @@ export function GoogleButton({ label = "Continue with Google" }: { label?: strin
         setLoading(true);
         signIn("google", { redirectTo: "/dashboard" });
       }}
-      className="inline-flex w-full items-center justify-center gap-2.5 rounded-sm border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-all duration-150 hover:border-ink/40 hover:bg-clay/60 active:scale-[0.99] disabled:opacity-50"
+      className={`w-full ${btnSecondary}`}
     >
       <GoogleMark />
       {loading ? "Redirecting…" : label}
@@ -47,7 +48,7 @@ export function GoogleButton({ label = "Continue with Google" }: { label?: strin
 
 export function AuthDivider() {
   return (
-    <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-ink/60">
+    <div className="flex items-center gap-3 text-xs font-medium text-ink/60">
       <span className="h-px flex-1 bg-line" />
       or
       <span className="h-px flex-1 bg-line" />

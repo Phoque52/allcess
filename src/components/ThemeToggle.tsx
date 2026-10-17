@@ -56,7 +56,7 @@ export function ThemeToggle({
         role="menuitem"
         onClick={toggle}
         aria-label={label}
-        className={`flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-clay/40 ${className}`}
+        className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-clay ${className}`}
       >
         {/* Both rows are always in the DOM; CSS picks one. The label names
             the destination, not the current state, because "Dark theme" in a
@@ -78,7 +78,7 @@ export function ThemeToggle({
       type="button"
       onClick={toggle}
       aria-label={label}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-sm text-ink/70 transition-colors duration-150 hover:bg-clay hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust/40 ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-md text-ink/70 transition-colors duration-150 hover:bg-clay hover:text-ink ${className}`}
     >
       <Sun size={17} aria-hidden="true" className="dark:hidden" />
       <Moon size={17} aria-hidden="true" className="hidden dark:block" />

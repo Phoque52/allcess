@@ -122,7 +122,7 @@ export function ProfileForm({
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className={`mt-1 ${inputField}`}
+          className={`mt-1.5 ${inputField}`}
         />
       </div>
 
@@ -135,7 +135,7 @@ export function ProfileForm({
           type="email"
           value={email}
           disabled
-          className={`mt-1 ${inputField} cursor-not-allowed bg-clay/40 text-ink/60`}
+          className={`mt-1.5 ${inputField} cursor-not-allowed bg-clay/40 text-ink/60`}
         />
         <p className="mt-1 text-xs text-ink/70">
           Changing your email needs your password —{" "}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site-meta";
+import { Logo } from "@/components/Logo";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -30,18 +31,12 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-line bg-clay/30">
-      <div className="mx-auto max-w-5xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-page px-6 py-16 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[2fr_repeat(3,1fr)]">
           <div>
-            <p className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-              <span
-                className="inline-block h-4 w-2 -skew-x-[12deg] bg-rust"
-                aria-hidden="true"
-              />
-              Allcess
-            </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink/70">
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm text-ink/70">
               Automated accessibility scanning for small stores. We tell you what we found
               and how to fix it, and we don&apos;t pretend that&apos;s the same as compliance.
             </p>
@@ -49,15 +44,15 @@ export function MarketingFooter() {
 
           {COLUMNS.map((column) => (
             <div key={column.title}>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-ink/60">
+              <h2 className="text-sm font-semibold text-ink">
                 {column.title}
               </h2>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-4 space-y-3 text-sm">
                 {column.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-ink/70 transition-colors hover:text-rust-deep"
+                      className="text-ink/70 transition-colors hover:text-ink"
                     >
                       {link.label}
                     </Link>
@@ -68,13 +63,13 @@ export function MarketingFooter() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink/60">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-8 text-sm text-ink/60">
           <p>© {new Date().getFullYear()} Allcess</p>
           {/* PLACEHOLDER: registered company name and address go here once the
               entity exists. Terms already name Türkiye as the jurisdiction. */}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="transition-colors hover:text-rust-deep"
+            className="transition-colors hover:text-ink"
           >
             {CONTACT_EMAIL}
           </a>

@@ -2,9 +2,9 @@ import type { Scan } from "@prisma/client";
 import { LocalDateText } from "@/components/LocalTime";
 
 const MAX_SCANS_SHOWN = 12;
-const CHART_HEIGHT = 120;
-const BAR_WIDTH = 28;
-const BAR_GAP = 14;
+const CHART_HEIGHT = 140;
+const BAR_WIDTH = 36;
+const BAR_GAP = 24;
 
 const SEVERITY_LAYERS: { key: keyof Pick<Scan, "criticalCount" | "seriousCount" | "moderateCount" | "minorCount">; color: string }[] = [
   { key: "criticalCount", color: "rgb(var(--bar-critical))" },
@@ -29,7 +29,7 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
   const totals = completed.map((s) => s.violationCount ?? 0);
   const maxTotal = Math.max(...totals, 1);
   const width = completed.length * (BAR_WIDTH + BAR_GAP) + BAR_GAP;
-  const height = CHART_HEIGHT + 36;
+  const height = CHART_HEIGHT + 44;
 
   return (
     // Same reason as the palette table on /about: once the bars outgrow the
@@ -39,13 +39,13 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
       role="region"
       aria-label="Trend across scans"
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-line bg-surface p-4 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rust/40"
+      className="overflow-x-auto rounded-lg border border-line bg-surface px-6 py-5 shadow-sm"
     >
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-ink">Trend across scans</h3>
-        <div className="flex items-center gap-3 text-xs text-ink/70">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-base font-semibold text-ink">Trend across scans</h3>
+        <div className="flex items-center gap-4 text-xs text-ink/70">
           {SEVERITY_LAYERS.map((layer) => (
-            <span key={layer.key} className="inline-flex items-center gap-1">
+            <span key={layer.key} className="inline-flex items-center gap-1.5 capitalize">
               <span
                 className="inline-block h-2 w-2 rounded-full"
                 style={{ backgroundColor: layer.color }}
@@ -56,6 +56,7 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
         </div>
       </div>
       <svg width={width} height={height} role="img" aria-label="Violation count trend across recent scans">
+        <line x1={0} x2={width} y1={CHART_HEIGHT + 0.5} y2={CHART_HEIGHT + 0.5} style={{ stroke: "rgb(var(--line))" }} />
         {completed.map((scan, i) => {
           const x = BAR_GAP + i * (BAR_WIDTH + BAR_GAP);
           let yCursor = CHART_HEIGHT;
@@ -75,9 +76,11 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
                     x={x}
                     y={seg.y}
                     width={BAR_WIDTH}
-                    height={seg.height}
+                    // A 1px gap between stacked segments keeps adjacent
+                    // severities distinct without outlines.
+                    height={Math.max(seg.height - 1, 1)}
                     style={{ fill: seg.color }}
-                    rx={2}
+                    rx={1.5}
                   />
                 ) : null
               )}
@@ -93,18 +96,18 @@ export function TrendChart({ scans }: { scans: Scan[] }) {
               )}
               <text
                 x={x + BAR_WIDTH / 2}
-                y={CHART_HEIGHT + 16}
+                y={CHART_HEIGHT + 18}
                 textAnchor="middle"
-                fontSize="9"
+                fontSize="11"
                 style={{ fill: "rgb(var(--moss))" }}
               >
                 <LocalDateText date={scan.createdAt} format="day" />
               </text>
               <text
                 x={x + BAR_WIDTH / 2}
-                y={CHART_HEIGHT + 28}
+                y={CHART_HEIGHT + 34}
                 textAnchor="middle"
-                fontSize="9"
+                fontSize="11"
                 fontWeight="600"
                 style={{ fill: "rgb(var(--ink))" }}
               >

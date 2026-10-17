@@ -35,7 +35,7 @@ export function ScanResultsView({
       <div
         role="tablist"
         aria-label="Group results by"
-        className="mb-4 inline-flex border border-line bg-surface p-0.5"
+        className="mb-5 inline-flex rounded-lg border border-line bg-clay p-1"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -47,11 +47,11 @@ export function ScanResultsView({
               aria-selected={selected}
               type="button"
               onClick={() => setView(tab.key)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium transition-colors ${
-                selected ? "bg-rust font-semibold text-on-rust" : "text-ink/70 hover:bg-clay/60 hover:text-ink"
+              className={`inline-flex h-8 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors ${
+                selected ? "bg-surface text-ink shadow-sm" : "text-ink/70 hover:text-ink"
               }`}
             >
-              <Icon size={14} />
+              <Icon size={15} />
               {tab.label}
             </button>
           );

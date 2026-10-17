@@ -146,7 +146,7 @@ function AlertToggle() {
         primeAudio();
         writeScanAlertEnabled(!enabled);
       }}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-medium transition-colors hover:bg-clay ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors hover:bg-clay ${
         enabled ? "text-rust-deep" : "text-ink/70"
       }`}
     >

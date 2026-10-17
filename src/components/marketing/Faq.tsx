@@ -13,7 +13,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <ul className="mt-8 divide-y divide-line border-y border-line">
+    <ul className="mt-10 divide-y divide-line border-y border-line">
       {items.map((item, i) => {
         const expanded = open === i;
         return (
@@ -22,11 +22,11 @@ export function Faq({ items }: { items: FaqItem[] }) {
               type="button"
               onClick={() => setOpen(expanded ? null : i)}
               aria-expanded={expanded}
-              className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:text-rust-deep"
+              className="flex w-full items-start justify-between gap-6 py-5 text-left transition-colors hover:text-rust-deep"
             >
-              <span className="font-medium">{item.q}</span>
+              <span className="text-base font-medium">{item.q}</span>
               <Plus
-                size={18}
+                size={20}
                 aria-hidden="true"
                 className={`mt-0.5 shrink-0 text-ink/40 transition-transform duration-200 ${
                   expanded ? "rotate-45" : ""
@@ -42,7 +42,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.22, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 pr-8 text-sm leading-relaxed text-ink/70">{item.a}</p>
+                  <p className="max-w-2xl pb-6 pr-10 text-base leading-7 text-ink/70">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

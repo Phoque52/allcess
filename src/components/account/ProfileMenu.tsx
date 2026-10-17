@@ -47,7 +47,7 @@ export function ProfileMenu({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-clay/40 focus:outline-none focus:ring-2 focus:ring-rust"
+        className="flex h-10 items-center gap-2.5 rounded-md px-2 transition-colors duration-150 hover:bg-clay"
       >
         <Avatar name={name} email={email} image={image} size={28} />
         <span className="hidden max-w-[10rem] truncate text-sm font-medium text-ink sm:inline">
@@ -59,7 +59,7 @@ export function ProfileMenu({
         {open && (
           <motion.div
             role="menu"
-            className="absolute right-0 z-40 mt-2 w-48 origin-top-right rounded-md border border-line bg-surface py-1 shadow-lg"
+            className="absolute right-0 z-40 mt-1 w-56 origin-top-right rounded-lg border border-line bg-surface p-1 shadow-lg"
             initial={{ opacity: 0, scale: 0.95, y: -4 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
@@ -69,7 +69,7 @@ export function ProfileMenu({
               href="/profile"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink transition-colors hover:bg-clay/40"
+              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-clay"
             >
               <User size={15} className="text-ink/60" />
               Profile
@@ -78,7 +78,7 @@ export function ProfileMenu({
               href="/settings"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 px-4 py-2 text-sm text-ink transition-colors hover:bg-clay/40"
+              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-clay"
             >
               <Settings size={15} className="text-ink/60" />
               Settings
@@ -92,7 +92,7 @@ export function ProfileMenu({
               type="button"
               role="menuitem"
               onClick={() => signOut({ redirectTo: "/login" })}
-              className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-sev-critical transition-colors hover:bg-clay/40"
+              className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-sev-critical transition-colors hover:bg-sev-critical-soft"
             >
               <LogOut size={15} />
               Sign out

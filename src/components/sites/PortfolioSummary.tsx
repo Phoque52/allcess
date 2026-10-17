@@ -4,18 +4,20 @@ import { SeverityBar } from "@/components/scans/SeverityBar";
 function Stat({
   label,
   value,
-  accent,
+  dot,
 }: {
   label: string;
   value: number;
-  accent?: string;
+  /** Severity colour for the small key dot; omitted for the total. */
+  dot?: string;
 }) {
   return (
-    <div>
-      <p className={`text-2xl font-semibold tracking-tight ${accent ?? "text-ink"}`}>
-        {value.toLocaleString()}
+    <div className="py-3 sm:px-6 sm:py-4 sm:first:pl-0">
+      <p className="flex items-center gap-2 text-sm text-ink/60">
+        {dot && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />}
+        {label}
       </p>
-      <p className="text-xs uppercase tracking-wide text-ink/60">{label}</p>
+      <p className="mt-1 text-3xl font-semibold tabular-nums text-ink">{value.toLocaleString()}</p>
     </div>
   );
 }
@@ -81,44 +83,42 @@ export function PortfolioSummary({
                 hint: "Run a first scan to see where they stand.",
               }
             : {
-                icon: <CheckCircle2 size={18} className="text-moss" />,
+                icon: <CheckCircle2 size={18} className="text-ok" />,
                 text: "No critical or serious issues outstanding",
                 hint: "Automated scans only catch part of the picture, but nothing urgent is flagged.",
               };
 
   return (
     <div className="rounded-lg border border-line bg-surface shadow-sm">
-      <div className="flex items-start gap-3 border-b border-line p-5">
+      <div className="flex items-start gap-3 border-b border-line px-6 py-5">
         <span className="mt-0.5 shrink-0">{headline.icon}</span>
         <div>
-          <p className="font-medium">{headline.text}</p>
-          <p className="mt-0.5 text-sm text-ink/60">{headline.hint}</p>
+          <p className="font-semibold">{headline.text}</p>
+          <p className="mt-1 text-sm text-ink/60">{headline.hint}</p>
         </div>
       </div>
 
-      <div className="p-5">
+      <div className="px-6 py-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-ink/60">
-            Issues to fix, by severity
-          </h2>
-          <span className="text-xs text-ink/60">
+          <h2 className="text-sm font-medium text-ink">Issues to fix, by severity</h2>
+          <span className="text-sm text-ink/60">
             {totalSites} site{totalSites === 1 ? "" : "s"}
           </span>
         </div>
 
-        <div className="mt-2">
+        <div className="mt-3">
           <SeverityBar critical={critical} serious={serious} moderate={moderate} minor={minor} />
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-5">
-          <Stat label="Total" value={issues} accent="text-rust-deep" />
-          <Stat label="Critical" value={critical} accent="text-sev-critical" />
-          <Stat label="Serious" value={serious} accent="text-sev-serious" />
-          <Stat label="Moderate" value={moderate} accent="text-sev-moderate" />
-          <Stat label="Minor" value={minor} accent="text-ink/60" />
+        <div className="mt-3 grid grid-cols-2 gap-x-6 sm:mt-2 sm:grid-cols-5 sm:gap-x-0 sm:divide-x sm:divide-line">
+          <Stat label="Total" value={issues} />
+          <Stat label="Critical" value={critical} dot="bg-bar-critical" />
+          <Stat label="Serious" value={serious} dot="bg-bar-serious" />
+          <Stat label="Moderate" value={moderate} dot="bg-bar-moderate" />
+          <Stat label="Minor" value={minor} dot="bg-bar-minor" />
         </div>
 
-        <p className="mt-4 border-t border-line pt-3 text-xs text-ink/60">
+        <p className="mt-2 border-t border-line pt-4 text-sm text-ink/60">
           Between them, these issues affect{" "}
           <span className="font-medium text-ink">{elements.toLocaleString()}</span> element
           {elements === 1 ? "" : "s"}. One issue is usually one fix, however many elements it

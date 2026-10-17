@@ -15,6 +15,7 @@ import { SeverityBadge } from "@/components/SeverityBadge";
 import { Favicon } from "@/components/Favicon";
 import { LocalTime } from "@/components/LocalTime";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { btnSecondary } from "@/lib/styles";
 
 export default async function ScanResultsPage({
   params,
@@ -51,7 +52,7 @@ export default async function ScanResultsPage({
   const backLink = (
     <Link
       href={`/sites/${siteId}`}
-      className="inline-flex items-center gap-1.5 text-sm text-rust-deep transition-colors hover:text-rust-deeper"
+      className="inline-flex items-center gap-1.5 text-sm font-medium text-ink/60 transition-colors hover:text-ink"
     >
       <ArrowLeft size={15} />
       Back to {scan.site.name}
@@ -64,7 +65,7 @@ export default async function ScanResultsPage({
         {backLink}
         <div className="flex items-center gap-3">
           <Favicon url={scan.site.url} src={scan.site.faviconUrl} size={28} />
-          <h1 className="text-xl font-semibold tracking-tight">{scan.site.name}</h1>
+          <h1 className="text-xl font-semibold">{scan.site.name}</h1>
         </div>
         <ScanProgress scanId={scan.id} status={scan.status} />
       </div>
@@ -76,7 +77,7 @@ export default async function ScanResultsPage({
       <div className="space-y-4">
         {backLink}
         <div className="flex items-start justify-between gap-4">
-          <h1 className="text-xl font-semibold tracking-tight">Scan failed</h1>
+          <h1 className="text-xl font-semibold">Scan failed</h1>
           <DeleteScanButton scanId={scan.id} redirectTo={`/sites/${siteId}`} />
         </div>
         <p className="text-sm text-sev-critical">{scan.errorMessage}</p>
@@ -85,21 +86,21 @@ export default async function ScanResultsPage({
   }
 
   return (
-    <FadeIn className="space-y-6">
+    <FadeIn className="space-y-8">
       {backLink}
 
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <Favicon url={scan.site.url} src={scan.site.faviconUrl} size={32} />
+        <div className="flex min-w-0 items-center gap-4">
+          <Favicon url={scan.site.url} src={scan.site.faviconUrl} size={44} />
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-rust-deep">
+            <p className="flex items-center gap-2 text-sm font-medium text-rust-deep">
               <span className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />
               Scan report
             </p>
-            <h1 className="mt-1 truncate text-2xl font-semibold tracking-tight">
+            <h1 className="mt-2 truncate text-3xl font-semibold">
               {scan.site.name}
             </h1>
-            <p className="text-sm text-ink/60">
+            <p className="mt-1 text-sm text-ink/60">
               {scan.completedAt && (
                 <LocalTime date={scan.completedAt}>{relativeTime(scan.completedAt)}</LocalTime>
               )}
@@ -112,7 +113,7 @@ export default async function ScanResultsPage({
               )}
             </p>
             {(scan.platform === "SHOPIFY" || scan.platform === "WOOCOMMERCE") && (
-              <span className="mt-1.5 inline-block rounded-full bg-moss/10 px-2 py-0.5 text-xs font-medium text-moss">
+              <span className="mt-3 inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-ink/70">
                 {scan.platform === "SHOPIFY" ? "Shopify" : "WooCommerce"} detected, fix guidance
                 tailored below
               </span>
@@ -122,22 +123,22 @@ export default async function ScanResultsPage({
         <div className="flex shrink-0 items-center gap-3">
           <ReportDownloadLink
             scanId={scan.id}
-            className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:border-rust-deep hover:text-rust-deep"
+            className={btnSecondary}
           />
           <DeleteScanButton scanId={scan.id} redirectTo={`/sites/${siteId}`} />
         </div>
       </div>
 
-      <div className="rounded-lg border border-line bg-surface p-5 shadow-sm">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="rounded-lg border border-line bg-surface p-6 shadow-sm">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-2xl font-semibold tracking-tight">
+            <p className="text-4xl font-semibold tabular-nums">
               {issueGroups.length.toLocaleString()}{" "}
               <span className="text-base font-normal text-ink/60">
                 issue{issueGroups.length === 1 ? "" : "s"} to fix
               </span>
             </p>
-            <p className="mt-0.5 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-ink/60">
               affecting {(scan.violationCount ?? 0).toLocaleString()} element
               {scan.violationCount === 1 ? "" : "s"} across{" "}
               {scan.pagesScanned ?? 0} page{scan.pagesScanned === 1 ? "" : "s"}
@@ -147,7 +148,7 @@ export default async function ScanResultsPage({
               live in the line above, so the two units never sit side by side
               pretending to be the same thing. */}
           <div className="text-right">
-            <p className="mb-1.5 text-xs uppercase tracking-wide text-ink/60">Issues by severity</p>
+            <p className="mb-2 text-xs font-medium text-ink/60">Issues by severity</p>
             <div className="flex flex-wrap justify-end gap-2">
               <SeverityBadge label="Critical" count={issuesBySeverity.CRITICAL} color="red" />
               <SeverityBadge label="Serious" count={issuesBySeverity.SERIOUS} color="orange" />
@@ -156,7 +157,7 @@ export default async function ScanResultsPage({
             </div>
           </div>
         </div>
-        <div className="mt-3">
+        <div className="mt-5">
           <SeverityBar
             critical={issuesBySeverity.CRITICAL}
             serious={issuesBySeverity.SERIOUS}
@@ -167,7 +168,7 @@ export default async function ScanResultsPage({
       </div>
 
       {scan.violationCount === 0 ? (
-        <div className="flex items-center gap-2 rounded-lg border border-moss/30 bg-moss/5 px-4 py-4 text-sm text-moss">
+        <div className="flex items-center gap-2 rounded-lg border border-ok/30 bg-ok/5 px-5 py-4 text-sm font-medium text-ok">
           <CheckCircle2 size={16} />
           No issues detected across this scan.
         </div>

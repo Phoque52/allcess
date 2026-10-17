@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
+import { btnPrimarySm, btnGhost } from "@/lib/styles";
 
 const NAV = [
   { label: "Platform", href: "/platform" },
@@ -58,8 +60,8 @@ function LegalMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`inline-flex items-center gap-1 transition-colors hover:text-rust-deep ${
-          active ? "font-medium text-rust-deep" : "text-ink/70"
+        className={`inline-flex h-9 items-center gap-1 rounded-md px-3 font-medium transition-colors hover:bg-clay hover:text-ink ${
+          active ? "text-ink" : "text-ink/70"
         }`}
       >
         Legal
@@ -73,7 +75,7 @@ function LegalMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-36 origin-top-right rounded-md border border-line bg-surface py-1 shadow-lg"
+          className="absolute right-0 z-50 mt-1 w-40 origin-top-right rounded-lg border border-line bg-surface p-1 shadow-lg"
         >
           {LEGAL.map((item) => (
             <Link
@@ -82,8 +84,8 @@ function LegalMenu() {
               role="menuitem"
               aria-current={pathname === item.href ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={`block px-4 py-2 text-sm transition-colors hover:bg-clay/40 ${
-                pathname === item.href ? "font-medium text-rust-deep" : "text-ink"
+              className={`block rounded-md px-3 py-2 text-sm transition-colors hover:bg-clay ${
+                pathname === item.href ? "font-medium text-ink" : "text-ink/80"
               }`}
             >
               {item.label}
@@ -100,19 +102,15 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2 text-base font-semibold tracking-tight text-ink transition-colors hover:text-rust-deep sm:text-lg"
-        >
-          <span className="inline-block h-4 w-2 -skew-x-[12deg] bg-rust" aria-hidden="true" />
-          Allcess
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="shrink-0 rounded-md">
+          <Logo />
         </Link>
 
         {/* `lg` rather than `md`: six items plus the sign-up cluster no longer
             fit a tablet width without the nav colliding with the buttons. */}
-        <nav aria-label="Main" className="hidden items-center gap-5 text-sm lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 text-sm lg:flex">
           {NAV.map((item) => {
             const active = pathname === item.href;
             return (
@@ -120,8 +118,8 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`transition-colors hover:text-rust-deep ${
-                  active ? "font-medium text-rust-deep" : "text-ink/70"
+                className={`inline-flex h-9 items-center rounded-md px-3 font-medium transition-colors hover:bg-clay hover:text-ink ${
+                  active ? "text-ink" : "text-ink/70"
                 }`}
               >
                 {item.label}
@@ -131,19 +129,12 @@ export function SiteHeader() {
           <LegalMenu />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="hidden whitespace-nowrap rounded-sm border border-ink/20 px-3 py-1.5 text-sm font-medium text-ink transition-all duration-150 hover:border-ink hover:bg-ink hover:text-cream active:scale-[0.97] sm:inline-block sm:px-4 sm:py-2"
-          >
+          <Link href="/login" className={`${btnGhost} hidden h-9 px-3 sm:inline-flex`}>
             Log in
           </Link>
-          <Link
-            href="/signup"
-            style={{ clipPath: "polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px)" }}
-            className="whitespace-nowrap bg-rust px-3 py-1.5 text-sm font-bold text-on-rust shadow-[0_0_0_rgba(255,90,31,0)] transition-all duration-150 hover:bg-rust-dark hover:shadow-[0_0_18px_-2px_rgba(255,90,31,0.6)] active:scale-[0.97] sm:px-4 sm:py-2"
-          >
+          <Link href="/signup" className={btnPrimarySm}>
             Sign up
           </Link>
           <button
@@ -151,7 +142,7 @@ export function SiteHeader() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="rounded-sm p-1.5 text-ink transition-colors hover:bg-clay lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink transition-colors hover:bg-clay lg:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -166,7 +157,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-sm px-2 py-2 text-sm text-ink/80 transition-colors hover:bg-clay hover:text-ink"
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-ink/80 transition-colors hover:bg-clay hover:text-ink"
                 >
                   {item.label}
                 </Link>
@@ -175,7 +166,7 @@ export function SiteHeader() {
           </ul>
           {/* Flattened on mobile: a dropdown inside an already-open drawer is
               a second layer for no gain. */}
-          <p className="mt-3 border-t border-line px-2 pt-3 text-xs font-semibold uppercase tracking-wide text-ink/60">
+          <p className="mt-3 border-t border-line px-3 pt-3 text-xs font-medium text-ink/60">
             Legal
           </p>
           <ul className="mt-1 space-y-1">
@@ -184,7 +175,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-sm px-2 py-2 text-sm text-ink/80 transition-colors hover:bg-clay hover:text-ink"
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-ink/80 transition-colors hover:bg-clay hover:text-ink"
                 >
                   {item.label}
                 </Link>

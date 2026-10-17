@@ -43,7 +43,7 @@ export function PasswordField({
       <label className="block text-sm font-medium text-ink" htmlFor={id}>
         {label}
       </label>
-      <div className="relative mt-1">
+      <div className="relative mt-1.5">
         <input
           id={id}
           // Toggling the type is what actually reveals the value. Password
@@ -66,7 +66,7 @@ export function PasswordField({
           aria-pressed={visible}
           aria-label={visible ? "Hide password" : "Show password"}
           title={visible ? "Hide password" : "Show password"}
-          className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm p-2 text-ink/60 transition-colors hover:bg-clay hover:text-ink focus:outline-none focus:ring-2 focus:ring-rust-deep/40"
+          className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-ink/60 transition-colors hover:bg-clay hover:text-ink focus:outline-none focus:ring-2 focus:ring-rust-deep/40"
         >
           {visible ? <EyeOff size={16} /> : <Eye size={16} />}
         </button>

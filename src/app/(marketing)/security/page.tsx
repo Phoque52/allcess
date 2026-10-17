@@ -49,20 +49,20 @@ export default function SecurityPage() {
       <Section bordered={false}>
         <Reveal>
           <SectionLabel>Security</SectionLabel>
-          <AccentHeading as="h1" className="mt-4">
+          <AccentHeading as="h1" className="mt-5">
             What we do with your data, in plain terms
           </AccentHeading>
         </Reveal>
       </Section>
 
       <Section>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {PRACTICES.map((practice, i) => (
             <Reveal key={practice.title} delay={i * 0.06} from={i % 2 === 0 ? "left" : "right"}>
-              <HoverPanel className="h-full rounded-lg border border-line bg-surface p-6 shadow-sm">
-                <h2 className="font-semibold">{practice.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink/70">{practice.body}</p>
-                <p className="mt-4 border-t border-line pt-3 font-mono text-xs uppercase tracking-wide text-rust-deep">
+              <HoverPanel className="h-full rounded-lg border border-line bg-surface p-8 shadow-sm">
+                <h2 className="text-lg font-semibold">{practice.title}</h2>
+                <p className="mt-2 text-sm leading-6 text-ink/70">{practice.body}</p>
+                <p className="mt-6 border-t border-line pt-4 text-sm font-medium text-rust-deep">
                   {practice.detail}
                 </p>
               </HoverPanel>
@@ -77,12 +77,12 @@ export default function SecurityPage() {
         <Reveal>
           <SectionLabel>Not yet</SectionLabel>
           <AccentHeading className="mt-3">What we don&apos;t have</AccentHeading>
-          <p className="mt-4 text-ink/80">
+          <p className="mt-5 text-lg leading-8 text-ink/70">
             Larger vendors list certifications here. We don&apos;t have them yet, and
             implying otherwise would be exactly the behaviour this product exists to
             contrast with.
           </p>
-          <ul className="mt-6 space-y-2 text-sm text-ink/70">
+          <ul className="mt-8 space-y-3 text-sm text-ink/70">
             {[
               "No SOC 2 report. We're too early to have been audited.",
               "No single sign-on or SAML yet.",

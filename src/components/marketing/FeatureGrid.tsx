@@ -1,35 +1,30 @@
 import { Reveal } from "@/components/motion/Reveal";
-import { HoverPanel } from "@/components/motion/HoverPanel";
 
 export interface Feature {
   title: string;
   body: string;
-  /** Short factual stat shown under the card, e.g. "40 PAGES PER SCAN". */
+  /** Short factual stat shown at the foot of the card, e.g. "Up to 100 pages per scan". */
   metric: string;
 }
 
 /**
- * Numbered feature cards with a hard number under each. The metric is the
- * point: a claim with a figure attached reads as a product decision, a claim
- * without one reads as marketing.
+ * Feature cards with a hard number under each. The metric is the point: a
+ * claim with a figure attached reads as a product decision, a claim without
+ * one reads as marketing. Laid out as a ruled grid rather than floating
+ * cards, so six of them read as one considered set.
  */
 export function FeatureGrid({ features }: { features: Feature[] }) {
   return (
-    <div className="mt-10 grid gap-4 md:grid-cols-2">
-      {features.map((feature, i) => (
-        <Reveal key={feature.title} delay={i * 0.06} from={i % 2 === 0 ? "left" : "right"}>
-          <HoverPanel className="h-full rounded-lg border border-line bg-surface p-6 shadow-sm">
-            <p className="font-mono text-xs text-ink/60">
-              {String(i + 1).padStart(2, "0")} / {String(features.length).padStart(2, "0")}
-            </p>
-            <h3 className="mt-3 font-semibold">{feature.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink/70">{feature.body}</p>
-            <p className="mt-4 border-t border-line pt-3 font-mono text-xs uppercase tracking-wide text-rust-deep">
-              {feature.metric}
-            </p>
-          </HoverPanel>
-        </Reveal>
-      ))}
-    </div>
+    <Reveal>
+      <div className="mt-12 grid overflow-hidden rounded-lg border border-line bg-line shadow-sm [gap:1px] md:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <div key={feature.title} className="flex flex-col bg-surface p-8">
+            <h3 className="text-lg font-semibold text-ink">{feature.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-6 text-ink/70">{feature.body}</p>
+            <p className="mt-6 text-sm font-medium text-rust-deep">{feature.metric}</p>
+          </div>
+        ))}
+      </div>
+    </Reveal>
   );
 }

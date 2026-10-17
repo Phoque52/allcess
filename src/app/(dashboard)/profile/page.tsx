@@ -16,12 +16,12 @@ export default async function ProfilePage() {
   if (!user) redirect("/login");
 
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="max-w-2xl space-y-8">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Profile</h1>
-        <p className="mt-1 text-sm text-ink/70">Manage your personal information.</p>
+        <h1 className="text-3xl font-semibold">Profile</h1>
+        <p className="mt-2 text-sm text-ink/70">Manage your personal information.</p>
       </div>
-      <div className="rounded-lg border border-line bg-surface p-6 shadow-sm">
+      <div className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
         <ProfileForm user={user} />
       </div>
     </div>

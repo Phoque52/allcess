@@ -31,6 +31,12 @@ const config: Config = {
         "rust-deep": token("rust-deep"),
         "rust-deeper": token("rust-deeper"),
         "on-rust": token("on-rust"),
+        // Filled orange that carries white text: buttons and the selected
+        // state of segmented controls. Deeper than `rust` so a 14px label
+        // clears 4.5:1 (4.77:1), where white on the brand orange only
+        // reaches 3.1:1 and needed oversized bold type to pass.
+        accent: token("accent"),
+        "accent-hover": token("accent-hover"),
         clay: token("clay"),
         moss: token("moss"),
         line: token("line"),
@@ -60,7 +66,46 @@ const config: Config = {
         "danger-strong": token("danger-strong"),
       },
       fontFamily: {
-        sans: ["var(--font-titillium)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "var(--font-sans-ext)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      // One type scale for the whole product, roughly a major third, with
+      // line heights on a 4px grid and tracking that tightens as size grows.
+      // Overrides Tailwind's defaults so the existing `text-*` classes all
+      // land on it rather than each page picking its own in-between sizes.
+      fontSize: {
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }], // 11/16
+        xs: ["0.75rem", { lineHeight: "1rem" }], // 12/16
+        sm: ["0.875rem", { lineHeight: "1.25rem" }], // 14/20
+        base: ["1rem", { lineHeight: "1.5rem" }], // 16/24
+        lg: ["1.125rem", { lineHeight: "1.75rem" }], // 18/28
+        xl: ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.005em" }], // 20/28
+        "2xl": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em" }], // 24/32
+        "3xl": ["1.875rem", { lineHeight: "2.375rem", letterSpacing: "-0.015em" }], // 30/38
+        "4xl": ["2.375rem", { lineHeight: "2.875rem", letterSpacing: "-0.02em" }], // 38/46
+        "5xl": ["3rem", { lineHeight: "3.5rem", letterSpacing: "-0.025em" }], // 48/56
+      },
+      // Three radii, by role: 4px for small inline things (badges inside
+      // text, checkboxes), 6px for controls, 8px for anything that contains
+      // other things. Pills (rounded-full) are kept for counts and filters.
+      borderRadius: {
+        sm: "4px",
+        DEFAULT: "6px",
+        md: "6px",
+        lg: "8px",
+        xl: "12px",
+      },
+      maxWidth: {
+        page: "72rem", // 1152px, the marketing column
+        app: "64rem", // 1024px, the signed-in column
+      },
+      boxShadow: {
+        // Quiet elevation: a hairline plus a short, low-opacity drop. Cards
+        // are separated by their border, the shadow only grounds them.
+        sm: "0 1px 2px 0 rgb(16 24 40 / 0.04)",
+        DEFAULT: "0 1px 3px 0 rgb(16 24 40 / 0.06), 0 1px 2px -1px rgb(16 24 40 / 0.04)",
+        md: "0 4px 12px -2px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.04)",
+        lg: "0 12px 32px -8px rgb(16 24 40 / 0.14), 0 4px 8px -4px rgb(16 24 40 / 0.06)",
       },
     },
   },

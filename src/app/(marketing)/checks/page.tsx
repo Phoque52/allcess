@@ -17,10 +17,10 @@ export default function ChecksPage() {
       <Section bordered={false}>
         <Reveal>
           <SectionLabel>What we check</SectionLabel>
-          <AccentHeading as="h1" className="mt-4">
+          <AccentHeading as="h1" className="mt-5">
             {`${CHECKS.length} checks, and the limits of all of them`}
           </AccentHeading>
-          <p className="mt-5 max-w-2xl text-lg text-ink/80">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
             Every item below is a real axe-core rule that a scan reports on. {GUIDED_RULE_COUNT}{" "}
             of them come with written fix guidance that names what to change.
           </p>
@@ -40,14 +40,14 @@ export default function ChecksPage() {
         <Reveal>
           <SectionLabel>The limits</SectionLabel>
           <AccentHeading className="mt-3">What a scan cannot tell you</AccentHeading>
-          <p className="mt-4 max-w-2xl text-ink/80">
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
             Independent research puts automated tools at catching somewhere between a third
             and a little over half of real accessibility problems. These are the kinds of
             things that need a person.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
-          <ul className="mt-8 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {CANNOT_CHECK.map((item) => (
               <li
                 key={item}

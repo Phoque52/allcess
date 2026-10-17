@@ -59,7 +59,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
       <motion.div
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-start gap-2.5 rounded-sm border border-moss/30 bg-moss/5 p-4 text-sm"
+        className="flex items-start gap-2.5 rounded-md border border-moss/30 bg-moss/5 p-4 text-sm"
       >
         <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-moss" />
         <div>

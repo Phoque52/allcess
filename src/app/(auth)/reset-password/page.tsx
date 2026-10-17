@@ -12,16 +12,16 @@ export default async function ResetPasswordPage({
   const { token } = await searchParams;
 
   return (
-    <main className="mx-auto w-full max-w-sm px-4 py-12">
+    <main className="mx-auto w-full max-w-[26rem] px-4 py-16">
       <FadeIn>
-        <div className="rounded-lg border border-line bg-surface p-8 shadow-sm">
-          <h1 className="mb-6 text-2xl font-semibold tracking-tight text-ink">
+        <div className="rounded-lg border border-line bg-surface p-8 shadow-md sm:p-10">
+          <h1 className="mb-6 text-2xl font-semibold text-ink">
             Choose a new password
           </h1>
           <ResetPasswordForm token={token ?? ""} />
         </div>
-        <p className="mt-4 text-center text-sm text-ink/70">
-          <Link href="/login" className="text-rust-deep underline transition-colors hover:text-rust-deeper">
+        <p className="mt-6 text-center text-sm text-ink/70">
+          <Link href="/login" className="font-medium text-rust-deep underline underline-offset-2 transition-colors hover:text-rust-deeper">
             Back to log in
           </Link>
         </p>

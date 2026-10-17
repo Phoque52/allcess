@@ -1,4 +1,5 @@
 import { LEGAL_LAST_UPDATED } from "@/lib/site-meta";
+import { Logo } from "@/components/Logo";
 
 /**
  * Letterhead for the legal pages: the logo lockup over the document title,
@@ -7,13 +8,10 @@ import { LEGAL_LAST_UPDATED } from "@/lib/site-meta";
  */
 export function LegalHeader({ title }: { title: string }) {
   return (
-    <header className="border-b-2 border-rust pb-6">
-      <p className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-ink">
-        <span className="inline-block h-5 w-2.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />
-        Allcess
-      </p>
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-rust-deep">Legal</p>
-      <h1 className="mt-2 text-2xl font-semibold">{title}</h1>
+    <header className="border-b border-line pb-8">
+      <Logo size="lg" />
+      <p className="mt-8 text-sm font-medium text-rust-deep">Legal</p>
+      <h1 className="mt-2 text-3xl font-semibold">{title}</h1>
       <p className="mt-2 text-sm text-ink/70">Last updated: {LEGAL_LAST_UPDATED}</p>
     </header>
   );

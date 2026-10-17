@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { Logo } from "@/components/Logo";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
 import { ScanAlertWatcher } from "@/components/scans/ScanAlertWatcher";
 import { EmailVerificationNotice } from "@/components/account/EmailVerificationNotice";
@@ -19,19 +20,15 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-2 font-semibold tracking-tight text-ink transition-colors hover:text-rust-deep"
-          >
-            <span className="inline-block h-4 w-2 -skew-x-[12deg] bg-rust" aria-hidden="true" />
-            Allcess
+      <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-app items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/dashboard" className="rounded-md">
+            <Logo />
           </Link>
           <ProfileMenu name={user.name} email={user.email} image={user.image} />
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-app px-4 py-10 sm:px-6 lg:px-8">
         {/* Suspense because the notice reads the query string, which the
             confirmation link comes back with. */}
         <Suspense fallback={null}>

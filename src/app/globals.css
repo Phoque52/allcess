@@ -16,10 +16,10 @@
 :root {
   color-scheme: light;
 
-  --canvas: 244 245 247; /* #F4F5F7 page background */
+  --canvas: 246 247 249; /* #F6F7F9 page background */
   --surface: 255 255 255; /* #FFFFFF cards and panels */
-  --clay: 238 240 242; /* #EEF0F2 subtle fills, hover states */
-  --line: 220 223 227; /* #DCDFE3 dividers and card edges */
+  --clay: 239 241 244; /* #EFF1F4 subtle fills, hover states */
+  --line: 226 229 234; /* #E2E5EA dividers and card edges */
   --line-strong: 168 175 183; /* #A8AFB7 the visible edge of a control */
   --ink: 21 24 28; /* #15181C primary text */
   --cream: 255 255 255; /* #FFFFFF text that sits on top of `ink` */
@@ -33,6 +33,8 @@
   --rust-deep: 194 65 12; /* #C2410C links, icons, interactive text */
   --rust-deeper: 154 51 9; /* #9A3309 hover on the above */
   --on-rust: 21 24 28; /* #15181C fixed dark text for orange fills */
+  --accent: 204 68 16; /* #CC4410 button fill, white text 4.77:1 */
+  --accent-hover: 179 59 12; /* #B33B0C */
 
   /* Severity keeps the conventional red/orange/yellow/grey register in both
      themes. People read these by habit and re-hueing them would cost more
@@ -78,6 +80,8 @@
   --rust-deep: 255 139 77; /* #FF8B4D 7.4:1 on surface */
   --rust-deeper: 255 168 117; /* #FFA875 */
   --on-rust: 21 24 28; /* still dark: orange is a light fill in both themes */
+  --accent: 204 68 16; /* same fill: white text on it doesn't change with theme */
+  --accent-hover: 179 59 12; /* darker on hover here too: anything brighter drops white text under 4.5:1 */
 
   --sev-critical: 255 107 107; /* #FF6B6B */
   --sev-serious: 255 162 76; /* #FFA24C */
@@ -100,6 +104,25 @@
 
 html {
   scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "kern", "liga";
+}
+
+/* Figures that line up in columns wherever numbers are compared: counts,
+   prices, dates in tables. */
+.tabular-nums,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One focus ring for every interactive element, in the brand orange, offset
+   so it never sits on top of the control's own border. */
+:focus-visible {
+  outline: 2px solid rgb(var(--rust-deep));
+  outline-offset: 2px;
 }
 
 /* Edge ships its own reveal control inside password inputs. We provide our

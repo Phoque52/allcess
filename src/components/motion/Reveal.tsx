@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Scroll-triggered reveals with a bit more character than a plain fade:
- * content slides in along one axis and settles, the way panels snap into
- * place in the instrumentation UIs this design borrows from.
+ * Scroll-triggered reveal: a short fade with an 8px rise, the same for every
+ * direction. It used to slide in from the left or right; sideways motion on
+ * every section read as busy, and a quiet, uniform entrance keeps attention
+ * on the content.
  *
  * `motion-reduce` is handled by framer-motion's own reduced-motion support,
  * which drops the transform and leaves the opacity change.
@@ -14,9 +15,9 @@ import type { ReactNode } from "react";
 type Direction = "up" | "left" | "right";
 
 const OFFSETS: Record<Direction, { x?: number; y?: number }> = {
-  up: { y: 24 },
-  left: { x: -28 },
-  right: { x: 28 },
+  up: { y: 8 },
+  left: { y: 8 },
+  right: { y: 8 },
 };
 
 export function Reveal({
@@ -43,8 +44,8 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, ...OFFSETS[from] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, delay: Math.min(delay, 0.12), ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </Motion>
@@ -52,19 +53,11 @@ export function Reveal({
 }
 
 /**
- * A short orange rule that draws itself in from zero width when scrolled to.
- * Used as the leading mark on section labels.
+ * The small skewed bar from the logo, used as the leading mark on section
+ * labels. Static: it's a brand mark, not an event.
  */
-export function DrawBar({ delay = 0 }: { delay?: number }) {
+export function DrawBar() {
   return (
-    <motion.span
-      aria-hidden="true"
-      className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust"
-      initial={{ scaleY: 0, opacity: 0 }}
-      whileInView={{ scaleY: 1, opacity: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.4, delay, ease: "easeOut" }}
-      style={{ originY: 1 }}
-    />
+    <span aria-hidden="true" className="inline-block h-3 w-1.5 shrink-0 -skew-x-[12deg] bg-rust" />
   );
 }

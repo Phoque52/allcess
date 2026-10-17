@@ -107,7 +107,7 @@ export default async function DashboardPage() {
       />
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink/60">
+        <h2 className="mb-4 text-base font-semibold text-ink">
           Sorted by what needs attention
         </h2>
         <SiteList sites={sortedSites} issueCounts={siteIssueCounts} />

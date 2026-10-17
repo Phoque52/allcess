@@ -16,7 +16,7 @@ export function SeverityBadge({
 }) {
   if (!count) return null;
   return (
-    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${COLORS[color]}`}>
+    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums ${COLORS[color]}`}>
       {label}: {count}
     </span>
   );

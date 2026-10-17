@@ -48,7 +48,7 @@ function Fields({
             placeholder="My Shopify Store"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={`mt-1 ${inputField}`}
+            className={`mt-1.5 ${inputField}`}
           />
         </div>
         <div>
@@ -61,7 +61,7 @@ function Fields({
             placeholder="https://example.com"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            className={`mt-1 ${inputField}`}
+            className={`mt-1.5 ${inputField}`}
           />
         </div>
       </div>
@@ -127,7 +127,7 @@ export function AddSiteForm({ startOpen = false }: { startOpen?: boolean }) {
   // Empty account: no dialog, just the form.
   if (startOpen) {
     return (
-      <div className="rounded-lg border border-line bg-surface p-6 shadow-sm">
+      <div className="rounded-lg border border-line bg-surface p-8 shadow-sm">
         <Fields
           name={name}
           url={url}
@@ -144,7 +144,7 @@ export function AddSiteForm({ startOpen = false }: { startOpen?: boolean }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={btnPrimary}>
-        <Plus size={15} className="mr-1.5" />
+        <Plus size={16} />
         Add a site
       </button>
 
@@ -162,7 +162,7 @@ export function AddSiteForm({ startOpen = false }: { startOpen?: boolean }) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="add-site-title"
-              className="w-full max-w-lg rounded-lg bg-surface p-6 shadow-xl"
+              className="w-full max-w-lg rounded-xl border border-line bg-surface p-8 shadow-lg"
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -171,7 +171,7 @@ export function AddSiteForm({ startOpen = false }: { startOpen?: boolean }) {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 id="add-site-title" className="text-lg font-semibold tracking-tight">
+                  <h2 id="add-site-title" className="text-lg font-semibold">
                     Add a site
                   </h2>
                   <p className="mt-0.5 text-sm text-ink/60">
@@ -183,7 +183,7 @@ export function AddSiteForm({ startOpen = false }: { startOpen?: boolean }) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close"
-                  className="rounded-sm p-1 text-ink/40 transition-colors hover:bg-clay hover:text-ink"
+                  className="rounded-md p-1 text-ink/40 transition-colors hover:bg-clay hover:text-ink"
                 >
                   <X size={16} />
                 </button>
