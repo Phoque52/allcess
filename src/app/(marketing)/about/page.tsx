@@ -123,23 +123,29 @@ export default function AboutPage() {
                 </a>
               </div>
             </div>
-            <div className="rounded-lg border border-line bg-surface p-8 shadow-sm">
-              <p className="text-sm leading-6 text-ink/80">
-                Ayaz Ata Türkmen is a web developer based in Istanbul, building and
-                releasing production websites since 2019, currently alongside continuing
-                education.
-              </p>
-              <p className="mt-4 text-sm leading-6 text-ink/80">
-                Allcess is the current focus. The crawler, the reporting pipeline and this
-                site are designed and maintained solo, and that scope is deliberate: a
-                product is easier to stand behind when it claims only what it can be shown
-                to do. It is also why this site documents what automated scanning misses
-                rather than quietly leaving that out.
-              </p>
-              <p className="mt-4 text-sm leading-6 text-ink/80">
-                Interests outside of work include music and ice hockey.
-              </p>
-            </div>
+            {/* The founder's own words, translated from the Turkish he wrote
+                them in. A quote rather than a bio: it says why the product
+                exists, which the card beside it can't. */}
+            <figure className="flex flex-col justify-center rounded-lg border border-line bg-surface p-8 shadow-sm md:p-10">
+              <span aria-hidden="true" className="text-5xl font-semibold leading-none text-rust">
+                &ldquo;
+              </span>
+              <blockquote className="mt-2 space-y-4 text-lg leading-8 text-ink">
+                <p>
+                  The whole point of the internet is to connect people, and to let them
+                  communicate regardless of physical borders. Shutting people with
+                  disabilities out of that breaks the internet&apos;s most basic rule. If
+                  anyone should find the internet accessible, it is them.
+                </p>
+                <p>
+                  Allcess exists so that small businesses, which make up so much of
+                  today&apos;s internet, are accessible to them too.
+                </p>
+              </blockquote>
+              <figcaption className="mt-6 border-t border-line pt-4 text-sm text-ink/60">
+                <span className="font-medium text-ink">Ayaz Ata Türkmen</span>, founder
+              </figcaption>
+            </figure>
           </div>
         </Reveal>
       </Section>
