@@ -148,9 +148,9 @@ export default async function Home() {
               <DemoVideo
                 src="/demo.mp4"
                 poster="/demo-poster.jpg"
-                width={1440}
-                height={1114}
-                description="A walkthrough of Allcess. A site is added and a scan is started; the crawler works through 20 pages, sped up; the report then opens showing 9 issues to fix across 742 affected elements, ordered by severity, and one issue is expanded to show example elements and the pages it affects."
+                width={1328}
+                height={712}
+                description="A walkthrough of Allcess. A store called Celeritas is added from the dashboard and a scan is started; the wait while it crawls is sped up. The site page then shows the latest result, a Scan finished alert appears, and the scan report opens with its summary and a button to download the PDF report."
               />
             </HoverPanel>
           </Reveal>
@@ -219,8 +219,8 @@ export default async function Home() {
               <DemoVideo
                 src="/report.mp4"
                 poster="/report-poster.jpg"
-                width={1440}
-                height={1214}
+                width={1222}
+                height={1116}
                 description="A scroll through an exported Allcess PDF report, at double speed. It opens with a summary of 9 issues by severity and a table of the 20 pages scanned, then gives each page's findings in turn, each with its rule, severity and example elements."
               />
             </HoverPanel>
