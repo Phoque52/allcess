@@ -9,7 +9,6 @@ imageAuthor: Stefanie Loos / re:publica
 imageLicense: CC BY-SA 2.0
 imageLicenseUrl: https://creativecommons.org/licenses/by-sa/2.0
 imageSource: https://commons.wikimedia.org/wiki/File:Re-publica_22_-_Tag_3_(52134772257).jpg
-draft: true
 ---
 
 Most people who build websites have never watched someone use one with a screen reader. That is simply how the work usually goes: a page gets designed by looking at it, tested by clicking through it, and shipped. Whether it works for someone who cannot see it, or cannot use a mouse, is a question nobody in the room thought to ask.

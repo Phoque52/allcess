@@ -9,7 +9,6 @@ imageAuthor: Michal Klajban
 imageLicense: CC BY-SA 3.0
 imageLicenseUrl: https://creativecommons.org/licenses/by-sa/3.0
 imageSource: https://commons.wikimedia.org/wiki/File:Brno,_Universal_Learning_Design,_Braille_laptop_2_-_detail_(2).JPG
-draft: true
 ---
 
 The internet's whole promise is that distance stops mattering. You can talk to someone on another continent, buy from a shop in a city you've never visited, learn from a teacher you will never meet. Physical borders were supposed to stop being the thing that decides who gets in.

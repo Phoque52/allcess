@@ -22,7 +22,6 @@ import { Marked, type Tokens } from "marked";
  *   imageLicense: CC BY-SA 4.0
  *   imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
  *   imageSource: https://commons.wikimedia.org/wiki/File:...
- *   draft: true
  *   ---
  *
  * `image` is optional: a picture to use as the article's thumbnail and
@@ -31,10 +30,6 @@ import { Marked, type Tokens } from "marked";
  * `imageAuthor`, `imageLicense`, `imageLicenseUrl` and `imageSource` lines
  * produce the credit shown under the cover. Without one, the article
  * gets a generated cover in the brand style (see ArticleCover).
- *
- * `draft: true` keeps an article off the live site while it is being written:
- * drafts show on a local `npm run dev` server, marked as drafts, and nowhere
- * in a production build.
  */
 
 const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
@@ -62,15 +57,12 @@ export interface ArticleMeta {
   imageAlt?: string;
   /** Credit for a photo that needs one (Creative Commons licences do). */
   imageCredit?: ImageCredit;
-  draft: boolean;
   readingMinutes: number;
 }
 
 export interface Article extends ArticleMeta {
   html: string;
 }
-
-const showDrafts = process.env.NODE_ENV !== "production";
 
 /**
  * Frontmatter is a handful of `key: value` lines, so it is parsed here rather
@@ -181,7 +173,6 @@ function readArticleFile(fileName: string): Article {
             source: typeof data.imageSource === "string" ? data.imageSource : undefined,
           }
         : undefined,
-    draft: data.draft === true,
     readingMinutes: readingMinutes(body),
     html: renderer.parse(body, { async: false }) as string,
   };
@@ -196,7 +187,6 @@ function allArticleFiles(): string[] {
 export function getArticles(): ArticleMeta[] {
   return allArticleFiles()
     .map(readArticleFile)
-    .filter((a) => showDrafts || !a.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     .map(({ html, ...meta }) => meta);
@@ -207,7 +197,6 @@ export function getArticle(slug: string): Article | null {
   const file = `${slug}.md`;
   if (!allArticleFiles().includes(file)) return null;
   const article = readArticleFile(file);
-  if (article.draft && !showDrafts) return null;
   return article;
 }
 
