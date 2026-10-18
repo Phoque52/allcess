@@ -21,8 +21,7 @@ export function CtaBand() {
               <SectionLabel>Get started</SectionLabel>
               <AccentHeading className="mt-3">See what&apos;s actually on your site</AccentHeading>
               <p className="mt-4 max-w-xl text-lg text-ink/70">
-                Add a URL and get a scan back in minutes. No plugin, no code on your site, no
-                sales call.
+                Add your store&apos;s address and have a full scan back in minutes.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link href="/signup" className={btnPrimaryLg}>

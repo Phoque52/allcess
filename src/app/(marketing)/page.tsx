@@ -17,7 +17,7 @@ const STEPS = [
   {
     n: "01",
     title: "Add your URL",
-    body: "We check the site is reachable before saving it. No plugin, no script tag, nothing to install on your store.",
+    body: "We check the site is reachable before saving it. There is nothing to install on your store.",
   },
   {
     n: "02",
@@ -79,7 +79,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Will scanning slow down or change my site?",
-    a: "No. We load your pages the way any visitor's browser would and read the rendered result. Nothing is written, injected or left behind, and we only scan pages we can reach from your URL.",
+    a: "No. We load your pages the way any visitor's browser would and read the rendered result. Your site stays exactly as it was, and we only scan pages we can reach from your URL.",
   },
   {
     q: "What about the European Accessibility Act?",
@@ -90,7 +90,7 @@ const FAQ_ITEMS: FaqItem[] = [
 export const metadata = {
   title: "Accessibility scanning for small stores",
   description:
-    "Allcess crawls your storefront with axe-core and turns what it finds into a plain-English work list, grouped by fix. No plugin, no overlay, no compliance claims.",
+    "Allcess crawls your storefront with axe-core and turns what it finds into a plain-English work list, grouped by fix, with nothing to install on your store.",
 };
 
 export default async function Home() {
@@ -111,7 +111,8 @@ export default async function Home() {
             </AccentHeading>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink/70">
               Allcess crawls your whole storefront with axe-core, then turns what it finds
-              into a work list grouped by fix. No plugin, no overlay, no compliance theatre.
+              into a work list grouped by fix. It reads your store from the outside, so
+              there is nothing to install.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link href="/signup" className={btnPrimaryLg}>
@@ -280,7 +281,7 @@ export default async function Home() {
           <SectionLabel>The product</SectionLabel>
           <AccentHeading className="mt-3">Six things that make it useful</AccentHeading>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
-            Not a demo. The parts that decide whether a scan turns into fixed pages.
+            The parts that decide whether a scan turns into fixed pages.
           </p>
         </Reveal>
         <FeatureGrid features={FEATURES} />
@@ -295,9 +296,9 @@ export default async function Home() {
               We read your pages, we don&apos;t touch them
             </AccentHeading>
             <p className="mt-5 text-lg leading-8 text-ink/70">
-              Allcess loads public pages the way a visitor&apos;s browser would. No script
-              on your site, no write access, nothing left behind. Your scan history is
-              yours, and deleting your account deletes it.
+              Allcess loads public pages the way a visitor&apos;s browser would and only
+              ever reads them. Your scan history is yours, and deleting your account
+              deletes it.
             </p>
             <Link href="/security" className={`mt-8 text-sm ${textLink}`}>
               <ScanLine size={16} />

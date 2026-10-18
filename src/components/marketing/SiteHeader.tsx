@@ -13,6 +13,7 @@ const NAV = [
   { label: "Checks", href: "/checks" },
   { label: "Security", href: "/security" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Articles", href: "/articles" },
   { label: "About", href: "/about" },
 ];
 
@@ -112,7 +113,7 @@ export function SiteHeader() {
             fit a tablet width without the nav colliding with the buttons. */}
         <nav aria-label="Main" className="hidden items-center gap-1 text-sm lg:flex">
           {NAV.map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}

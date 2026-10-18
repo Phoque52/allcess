@@ -23,7 +23,7 @@ const PROJECT: Feature[] = [
   },
   {
     title: "It changes nothing on your site",
-    body: "No script tag, no plugin, no overlay. Pages load in headless Chrome the way a visitor's browser would, the rendered result is read, and nothing is written back. The scanner needs no credentials for your store.",
+    body: "Pages load in headless Chrome the way a visitor's browser would. Allcess reads what renders, writes nothing back, and never needs a login to your store.",
     metric: "Read only, no install",
   },
   {
@@ -46,7 +46,7 @@ const PROJECT: Feature[] = [
 const STYLE_NOTES: { title: string; body: string }[] = [
   {
     title: "Restraint over decoration",
-    body: "Orange on near white, or on near black, and very little else. Sections are separated by surface and spacing rather than ornaments, so the findings are always the loudest thing on the screen. No illustration, no stock photography, no gradients.",
+    body: "Orange on near white, or on near black, and very little else. Sections are separated by surface and spacing rather than ornaments, so the findings are always the loudest thing on the screen.",
   },
   {
     title: "IBM Plex Sans",
@@ -66,7 +66,7 @@ const STYLE_NOTES: { title: string; body: string }[] = [
   },
   {
     title: "Motion that stays out of the way",
-    body: "Sections fade in once as they scroll into view, and controls answer a click by showing what changed. Nothing tilts, glows or bounces. Under prefers-reduced-motion the decorative part is removed rather than slowed down.",
+    body: "Sections fade in once as they scroll into view, and controls answer a click by showing what changed. Under prefers-reduced-motion the decorative part is removed rather than slowed down.",
   },
 ];
 
@@ -173,9 +173,8 @@ export default function AboutPage() {
           <SectionLabel>Styling</SectionLabel>
           <AccentHeading className="mt-3">The design system</AccentHeading>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-ink/70">
-            Warm orange on near white, or on near black, and very little else. No
-            illustration, no stock photography, no gradients doing the work that structure
-            should do.
+            Warm orange on near white or near black, with structure and spacing doing the
+            work that decoration usually does.
           </p>
         </Reveal>
 
