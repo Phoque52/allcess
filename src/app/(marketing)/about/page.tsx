@@ -98,17 +98,9 @@ export default function AboutPage() {
         <Reveal delay={0.08}>
           <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1.6fr]">
             <div className="rounded-lg border border-line bg-surface p-8 shadow-sm">
-              {/* Monogram tile. Swap it for an <img> if a photo turns up. */}
-              <div
-                className="flex h-20 w-20 items-center justify-center rounded-lg bg-ink text-3xl font-semibold text-cream"
-                aria-hidden="true"
-              >
-                A
-              </div>
-              <p className="mt-6 text-lg font-semibold">Ayaz Ata Türkmen</p>
-              <p className="text-sm text-ink/70">Founder and CEO, Allcess</p>
+              <p className="text-lg font-semibold">Ayaz Ata Türkmen</p>
+              <p className="mt-1 text-sm text-ink/70">Founder and CEO, Allcess</p>
               <p className="text-sm text-ink/70">Istanbul, Türkiye</p>
-              <p className="text-sm text-ink/70">Allcess, as in all access.</p>
               {/* The rule sits on the wrapper, not the link: on the link it
                   would only be as wide as the text. */}
               <div className="mt-6 border-t border-line pt-4">

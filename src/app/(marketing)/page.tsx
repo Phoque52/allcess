@@ -107,7 +107,7 @@ export default async function Home() {
           <Reveal>
             <SectionLabel>Accessibility scanning</SectionLabel>
             <AccentHeading as="h1" className="mt-5">
-              Find what&apos;s broken on your store
+              All access for every store
             </AccentHeading>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink/70">
               Allcess crawls your whole storefront with axe-core, then turns what it finds
@@ -149,9 +149,9 @@ export default async function Home() {
               <DemoVideo
                 src="/demo.mp4"
                 poster="/demo-poster.jpg"
-                width={1328}
-                height={712}
-                description="A walkthrough of Allcess. A store called Celeritas is added from the dashboard and a scan is started; the wait while it crawls is sped up. The site page then shows the latest result, a Scan finished alert appears, and the scan report opens with its summary and a button to download the PDF report."
+                width={1600}
+                height={1000}
+                description="An animated introduction to Allcess. A store address is typed in and a scan starts. The crawler works through 40 pages while the findings count climbs to 478. Those 478 findings then gather into 5 groups, one per fix. The report lists the 5 issues by severity and opens the first one, buttons with no label, to show the fix: one edit in the header template that clears it on all 40 pages. It ends with the dated PDF report and weekly re-scans whose results fall from 478 to 31."
               />
             </HoverPanel>
           </Reveal>
