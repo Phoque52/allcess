@@ -60,7 +60,10 @@ export async function GET(
         "Content-Disposition": `attachment; filename="accessibility-report-${safeName}-${dateStamp}.pdf"`,
       },
     });
-  } catch {
+  } catch (error) {
+    // The visitor gets a short message; the cause goes to the server log so a
+    // failure in production (Chrome missing, a timeout) can be diagnosed.
+    console.error(`[report] PDF generation failed for scan ${scanId}:`, error);
     return NextResponse.json({ error: "Couldn't generate the report. Try again." }, { status: 500 });
   } finally {
     if (browser) await browser.close().catch(() => {});

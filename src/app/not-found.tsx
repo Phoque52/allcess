@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { btnPrimary } from "@/lib/styles";
 
+export const metadata: Metadata = { title: "Page not found" };
+
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center text-ink">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 text-center text-ink">
       <p className="flex items-center gap-2 text-sm font-medium text-rust-deep">
         <span className="inline-block h-3 w-1.5 -skew-x-[12deg] bg-rust" aria-hidden="true" />
         404
@@ -15,6 +18,6 @@ export default function NotFound() {
       <Link href="/" className={`mt-6 ${btnPrimary}`}>
         Go to homepage
       </Link>
-    </div>
+    </main>
   );
 }

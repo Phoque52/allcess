@@ -10,7 +10,7 @@ import { ChecksGrid } from "@/components/marketing/ChecksGrid";
 import { Faq, type FaqItem } from "@/components/marketing/Faq";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { DemoVideo } from "@/components/marketing/DemoVideo";
-import { CHECKS } from "@/lib/marketing/checks";
+import { CHECKS, GUIDED_RULE_COUNT } from "@/lib/marketing/checks";
 import { btnPrimaryLg, btnSecondaryLg, textLink } from "@/lib/styles";
 
 const STEPS = [
@@ -45,7 +45,7 @@ const FEATURES: Feature[] = [
   {
     title: "Fix guidance, not just rule names",
     body: "Each finding comes with what to change and why it matters. When we detect Shopify or WooCommerce, the guidance names the theme files you'd actually edit.",
-    metric: "16 rules with written guidance",
+    metric: `${GUIDED_RULE_COUNT} rules with written guidance`,
   },
   {
     title: "A dated record you can hand over",
@@ -83,7 +83,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "What about the European Accessibility Act?",
-    a: "The EAA may apply to your store depending on your size and where you sell. It covers e-commerce services in the EU, but very small businesses can be exempt. Allcess helps you find and document problems. It isn't legal advice. Whether the law applies to you depends on your size and where you sell. We are not a law firm, so check with someone who is.",
+    a: "The EAA may apply to your store depending on your size and where you sell. It covers e-commerce services in the EU, but very small businesses can be exempt. Allcess helps you find and document problems, but it isn't legal advice. We are not a law firm, so check with someone who is.",
   },
 ];
 

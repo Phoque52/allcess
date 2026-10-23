@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, XCircle, Clock } from "lucide-react";
@@ -21,6 +22,21 @@ function ScanStatusIcon({ status }: { status: string }) {
   if (status === "COMPLETED") return <CheckCircle2 size={15} className="text-moss" />;
   if (status === "FAILED") return <XCircle size={15} className="text-sev-critical" />;
   return <Clock size={15} className="animate-pulse text-rust-deep" />;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ siteId: string }>;
+}): Promise<Metadata> {
+  const { siteId } = await params;
+  const session = await auth();
+  if (!session?.user) return {};
+  const site = await prisma.site.findFirst({
+    where: { id: siteId, userId: session.user.id },
+    select: { name: true },
+  });
+  return site ? { title: site.name } : {};
 }
 
 export default async function SitePage({ params }: { params: Promise<{ siteId: string }> }) {

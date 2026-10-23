@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
@@ -16,6 +17,27 @@ import { Favicon } from "@/components/Favicon";
 import { LocalTime } from "@/components/LocalTime";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { btnSecondary } from "@/lib/styles";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ siteId: string; scanId: string }>;
+}): Promise<Metadata> {
+  const { siteId, scanId } = await params;
+  const session = await auth();
+  if (!session?.user) return {};
+  const scan = await prisma.scan.findFirst({
+    where: { id: scanId, siteId, site: { userId: session.user.id } },
+    select: { createdAt: true, site: { select: { name: true } } },
+  });
+  if (!scan) return {};
+  const date = scan.createdAt.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  return { title: `Scan of ${scan.site.name}, ${date}` };
+}
 
 export default async function ScanResultsPage({
   params,

@@ -46,6 +46,7 @@ export default function ArticlesPage() {
                   <ArticleCover
                     slug={article.slug}
                     image={article.image}
+                    sizes="(min-width: 768px) 22rem, 100vw"
                     // No alt here: the link already says what it leads to,
                     // and a description would be read out a second time.
                     className="transition-colors duration-150 group-hover:border-line-strong"
