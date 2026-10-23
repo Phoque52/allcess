@@ -5,7 +5,10 @@
  * on. The trade-off is that the class is set outside React's knowledge, so
  * the root element carries `suppressHydrationWarning`.
  */
-export const THEME_STORAGE_KEY = "allcess-theme";
+// Renamed from "allcess-theme" when the default changed from dark to light,
+// so a dark choice saved under the old default doesn't outlive the change:
+// everyone starts in light, and picking dark again is one click.
+export const THEME_STORAGE_KEY = "allcess-theme-v2";
 
 export type Theme = "light" | "dark";
 
