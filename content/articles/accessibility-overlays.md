@@ -3,6 +3,12 @@ title: Why an accessibility widget can't fix your store
 description: Overlays promise to make a site accessible with one line of code. Disabled users, accessibility professionals and the US Federal Trade Commission have all said otherwise. Here is what they do, where they fall short, and what works instead.
 date: 2026-10-25
 tags: [Overlays, Small stores]
+image: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Hand-on-high-contrast-accessible-computer-keyboard.jpg/1920px-Hand-on-high-contrast-accessible-computer-keyboard.jpg
+imageAlt: An older person's hand resting on a computer keyboard with large black letters on bright yellow keys.
+imageAuthor: Francisclarke
+imageLicense: CC BY-SA 4.0
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0
+imageSource: https://commons.wikimedia.org/wiki/File:Hand-on-high-contrast-accessible-computer-keyboard.jpg
 ---
 
 If you run an online store, you have probably seen the pitch. Paste one line of code into your theme, a small icon appears in the corner of every page, and your site becomes accessible, often "compliant" within a couple of days. Some of these tools are free, most cost a monthly fee, and several are a single click away in the Shopify and WordPress app stores.
