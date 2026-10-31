@@ -147,8 +147,8 @@ export default async function Home() {
                 has the scan's wait sped up. */}
             <HoverPanel className="overflow-hidden rounded-xl border border-line shadow-lg">
               <DemoVideo
-                src="/demo.mp4"
-                poster="/demo-poster.jpg"
+                src="/demo.mp4?v=2026-11-01"
+                poster="/demo-poster.jpg?v=2026-11-01"
                 width={1600}
                 height={1000}
                 description="An animated introduction to Allcess. A store address is typed in and a scan starts. The crawler works through 40 pages while the findings count climbs to 478. Those 478 findings then gather into 5 groups, one per fix. The report lists the 5 issues by severity and opens the first one, buttons with no label, to show the fix: one edit in the header template that clears it on all 40 pages. It ends with the dated PDF report and weekly re-scans whose results fall from 478 to 31."
