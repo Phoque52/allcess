@@ -88,6 +88,10 @@ const FAQ_ITEMS: FaqItem[] = [
     a: "Yes. There's no contract, paid plans will run month to month or by the year, and you can delete your account and everything in it from Settings whenever you like.",
   },
   {
+    q: "Can I get a refund?",
+    a: "Yes. Any payment can be refunded in full within 14 days, first payment or renewal, with no reason needed. The Refund Policy has the details.",
+  },
+  {
     q: "Do the prices include VAT?",
     a: "No. Prices are shown before VAT, which is added at checkout where it applies.",
   },
