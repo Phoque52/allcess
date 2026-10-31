@@ -98,7 +98,7 @@ export function DemoVideo({
 
   return (
     <div
-      className="relative w-full overflow-hidden border border-line bg-black shadow-sm"
+      className="relative w-full overflow-hidden border border-line shadow-sm"
       style={width && height ? { aspectRatio: `${width} / ${height}` } : undefined}
     >
       {/* No controls, and pointer-events-none so the video itself can't be
@@ -118,7 +118,7 @@ export function DemoVideo({
         disablePictureInPicture
         disableRemotePlayback
         aria-describedby={description ? descriptionId : undefined}
-        className="pointer-events-none h-full w-full object-contain"
+        className="pointer-events-none block h-full w-full object-cover"
       />
       {description && (
         <p id={descriptionId} className="sr-only">
