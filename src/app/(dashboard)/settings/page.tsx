@@ -8,6 +8,7 @@ import { NotificationsForm } from "@/components/account/NotificationsForm";
 import { ScanAlertSetting } from "@/components/account/ScanAlertSetting";
 import { DeleteAccountSection } from "@/components/account/DeleteAccountSection";
 import { LocalTime } from "@/components/LocalTime";
+import { PLANS } from "@/lib/billing/plans";
 
 export const metadata = { title: "Settings" };
 
@@ -23,6 +24,7 @@ export default async function SettingsPage() {
       passwordHash: true,
       emailNotifications: true,
       createdAt: true,
+      plan: true,
     },
   });
   if (!user) redirect("/login");
@@ -64,6 +66,20 @@ export default async function SettingsPage() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
+        <h2 className="text-lg font-semibold">Plan and billing</h2>
+        <p className="mt-1 text-sm text-ink/70">
+          You&apos;re on the {PLANS[user.plan].name} plan.{" "}
+          <Link
+            href="/settings/billing"
+            className="font-medium text-rust-deep underline underline-offset-2 transition-colors hover:text-rust-deeper"
+          >
+            Manage your plan
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">

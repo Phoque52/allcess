@@ -10,6 +10,7 @@ import { MAX_PAGES } from "@/lib/scan-limits";
 import { CHROME_LAUNCH_OPTIONS } from "@/lib/chrome";
 import { discoverFaviconUrl } from "@/lib/favicon-discovery";
 import { notifyScheduledScanFinished } from "@/lib/scan-notifications";
+import { PLANS, effectivePlan } from "@/lib/billing/plans";
 
 const NAVIGATION_TIMEOUT_MS = 30_000;
 const ANALYSIS_TIMEOUT_MS = 30_000;
@@ -96,8 +97,10 @@ export async function runScan(scanId: string): Promise<void> {
 
   const scan = await prisma.scan.findUniqueOrThrow({
     where: { id: scanId },
-    include: { site: true },
+    include: { site: { include: { user: { select: { plan: true } } } } },
   });
+  // The plan's page cap, never more than the crawler's own hard limit.
+  const pageCap = Math.min(MAX_PAGES, PLANS[effectivePlan(scan.site.user.plan)].maxPagesPerScan);
 
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
   const startedAt = Date.now();
@@ -124,7 +127,7 @@ export async function runScan(scanId: string): Promise<void> {
     // question: 166 unlabelled links in one list is 1 problem to fix, not 166.
     const failingRules = new Set<string>();
 
-    while (queue.length > 0 && scannedCount < MAX_PAGES && Date.now() - startedAt < SCAN_BUDGET_MS) {
+    while (queue.length > 0 && scannedCount < pageCap && Date.now() - startedAt < SCAN_BUDGET_MS) {
       const pageUrl = queue.shift()!;
       const page = await browser.newPage();
       page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT_MS);

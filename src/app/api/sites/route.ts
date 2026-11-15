@@ -4,9 +4,10 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { addSiteSchema, normalizeUrl } from "@/lib/validations";
 import { isSafeToFetch } from "@/lib/url-safety";
+import { PLANS, billingEnforced, effectivePlan } from "@/lib/billing/plans";
 
-// A safety cap, not a pricing tier — there's no billing yet, so this just
-// keeps one account from queuing unbounded scans/Puppeteer processes.
+// During early access every account gets the Agency limits; this safety cap
+// still keeps one account from queuing unbounded scans/Puppeteer processes.
 const MAX_SITES_PER_USER = 20;
 
 export async function POST(req: Request) {
@@ -15,12 +16,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const siteCount = await prisma.site.count({ where: { userId: session.user.id } });
-  if (siteCount >= MAX_SITES_PER_USER) {
-    return NextResponse.json(
-      { error: `You've reached the limit of ${MAX_SITES_PER_USER} sites.` },
-      { status: 403 }
-    );
+  const [siteCount, owner] = await Promise.all([
+    prisma.site.count({ where: { userId: session.user.id } }),
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } }),
+  ]);
+  const plan = effectivePlan(owner?.plan ?? "FREE");
+  const maxSites = billingEnforced() ? PLANS[plan].maxSites : MAX_SITES_PER_USER;
+  if (siteCount >= maxSites) {
+    const error = billingEnforced()
+      ? plan === "AGENCY"
+        ? `The Agency plan covers up to ${maxSites} sites. Remove one to add another.`
+        : `The ${PLANS[plan].name} plan covers ${maxSites === 1 ? "one site" : `${maxSites} sites`}. Upgrade in Settings → Billing to add more.`
+      : `You've reached the limit of ${MAX_SITES_PER_USER} sites.`;
+    return NextResponse.json({ error }, { status: 403 });
   }
 
   const json = await req.json().catch(() => null);

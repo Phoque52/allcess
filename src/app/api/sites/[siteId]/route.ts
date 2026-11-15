@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { updateSiteScheduleSchema } from "@/lib/validations";
 import { nextRunAt, type RecurringFrequency } from "@/lib/scheduler";
+import { PLANS, effectivePlan } from "@/lib/billing/plans";
 
 export async function PATCH(
   req: Request,
@@ -31,6 +32,19 @@ export async function PATCH(
   }
 
   const { scanFrequency } = parsed.data;
+  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } });
+  const plan = effectivePlan(owner?.plan ?? "FREE");
+  if (!PLANS[plan].frequencies.includes(scanFrequency)) {
+    return NextResponse.json(
+      {
+        error:
+          plan === "FREE"
+            ? "Automatic scans are part of the paid plans. Upgrade in Settings → Billing."
+            : "Daily scans are part of the Agency plan. Upgrade in Settings → Billing.",
+      },
+      { status: 403 }
+    );
+  }
   const nextScanAt =
     scanFrequency === "NONE" ? null : nextRunAt(scanFrequency as RecurringFrequency);
 

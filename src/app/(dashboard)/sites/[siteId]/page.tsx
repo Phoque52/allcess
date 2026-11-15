@@ -13,6 +13,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { TrendChart } from "@/components/scans/TrendChart";
 import { ScheduleControl } from "@/components/sites/ScheduleControl";
+import { PLANS, effectivePlan } from "@/lib/billing/plans";
 import { SeverityBar } from "@/components/scans/SeverityBar";
 import { relativeTime } from "@/lib/relative-time";
 import { issueCountsByScan } from "@/lib/issue-counts";
@@ -49,6 +50,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
     include: { scans: { orderBy: { createdAt: "desc" } } },
   });
   if (!site) notFound();
+  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } });
 
   const latest = site.scans[0] ?? null;
   const inFlight = latest !== null && (latest.status === "PENDING" || latest.status === "RUNNING");
@@ -144,6 +146,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
         siteId={site.id}
         scanFrequency={site.scanFrequency}
         nextScanAt={site.nextScanAt}
+        allowedFrequencies={PLANS[effectivePlan(owner?.plan ?? "FREE")].frequencies}
       />
 
       <TrendChart scans={site.scans} />

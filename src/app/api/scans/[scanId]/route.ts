@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { MAX_PAGES } from "@/lib/scan-limits";
+import { PLANS, effectivePlan } from "@/lib/billing/plans";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ scanId: string }> }) {
   const session = await auth();
@@ -27,6 +28,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ scanId:
       pagesFound: true,
       pagesScanned: true,
       truncated: true,
+      site: { select: { user: { select: { plan: true } } } },
     },
   });
 
@@ -49,9 +51,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ scanId:
 
   // `pagesFound` keeps growing as the crawler discovers links, so the target
   // is whichever comes first: everything discovered, or the crawl cap.
-  const pagesTarget = Math.min(scan.pagesFound ?? 0, MAX_PAGES) || null;
+  const { site, ...rest } = scan;
+  const maxPages = Math.min(MAX_PAGES, PLANS[effectivePlan(site.user.plan)].maxPagesPerScan);
+  const pagesTarget = Math.min(scan.pagesFound ?? 0, maxPages) || null;
 
-  return NextResponse.json({ ...scan, currentUrl, pagesTarget, maxPages: MAX_PAGES });
+  return NextResponse.json({ ...rest, currentUrl, pagesTarget, maxPages });
 }
 
 export async function DELETE(

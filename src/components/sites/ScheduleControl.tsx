@@ -6,6 +6,7 @@ import { Clock } from "lucide-react";
 import type { ScanFrequency } from "@prisma/client";
 import { useTimeZone } from "@/components/LocalTime";
 import { formatInTimeZone } from "@/lib/datetime";
+import Link from "next/link";
 import { inputField } from "@/lib/styles";
 
 const LABELS: Record<ScanFrequency, string> = {
@@ -20,10 +21,13 @@ export function ScheduleControl({
   siteId,
   scanFrequency,
   nextScanAt,
+  allowedFrequencies,
 }: {
   siteId: string;
   scanFrequency: ScanFrequency;
   nextScanAt: Date | null;
+  /** What the account's plan includes; the rest are shown but can't be picked. */
+  allowedFrequencies: ScanFrequency[];
 }) {
   const router = useRouter();
   const timeZone = useTimeZone();
@@ -67,9 +71,26 @@ export function ScheduleControl({
           Automatic scans
         </label>
         <p className="mt-1 text-sm text-ink/60">
-          {frequency !== "NONE" && nextAt
-            ? `Next scan: ${formatInTimeZone(nextAt, timeZone)}`
-            : "Scans run only when you start them."}
+          {frequency !== "NONE" && !allowedFrequencies.includes(frequency) ? (
+            <>
+              Paused: your plan doesn&apos;t include {LABELS[frequency].toLowerCase()} scans.{" "}
+              <Link href="/settings/billing" className="font-medium text-rust-deep underline underline-offset-2 hover:text-rust-deeper">
+                See plans
+              </Link>
+            </>
+          ) : frequency !== "NONE" && nextAt ? (
+            `Next scan: ${formatInTimeZone(nextAt, timeZone)}`
+          ) : allowedFrequencies.length <= 1 ? (
+            <>
+              Scans run only when you start them. Automatic scans come with the{" "}
+              <Link href="/settings/billing" className="font-medium text-rust-deep underline underline-offset-2 hover:text-rust-deeper">
+                paid plans
+              </Link>
+              .
+            </>
+          ) : (
+            "Scans run only when you start them."
+          )}
         </p>
         {error && <p className="mt-1 text-sm text-sev-critical">{error}</p>}
       </div>
@@ -81,8 +102,9 @@ export function ScheduleControl({
         className={`${inputField} w-full cursor-pointer sm:w-48 disabled:opacity-50`}
       >
         {(Object.keys(LABELS) as ScanFrequency[]).map((value) => (
-          <option key={value} value={value}>
+          <option key={value} value={value} disabled={!allowedFrequencies.includes(value) && value !== frequency}>
             {LABELS[value]}
+            {allowedFrequencies.includes(value) ? "" : value === "DAILY" ? " (Agency plan)" : " (paid plans)"}
           </option>
         ))}
       </select>

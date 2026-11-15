@@ -26,6 +26,24 @@ model User {
   sessionsVersion    Int       @default(0)
   createdAt          DateTime  @default(now())
 
+  // Billing. Paddle is the source of truth: these fields are a copy kept up
+  // to date by its webhooks (src/app/api/paddle/webhook), never set by the
+  // checkout page itself, so a closed tab or a failed payment can't leave an
+  // account on a plan nobody paid for.
+  plan                 Plan            @default(FREE)
+  billingInterval      BillingInterval?
+  // Paddle's own status word: active, trialing, past_due, paused, canceled.
+  subscriptionStatus   String?
+  paddleCustomerId     String?         @unique
+  paddleSubscriptionId String?         @unique
+  // When the current paid period ends: the next renewal, or, after a
+  // cancellation, the day the account drops back to Free.
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean         @default(false)
+  // When the Paddle event behind the fields above happened. Webhooks can
+  // arrive out of order; an event older than this is skipped.
+  subscriptionEventAt  DateTime?
+
   sites    Site[]
   accounts Account[]
   tokens   VerificationToken[]
@@ -50,6 +68,27 @@ model Account {
 
   @@unique([provider, providerAccountId])
   @@index([userId])
+}
+
+enum Plan {
+  FREE
+  STORE
+  AGENCY
+}
+
+enum BillingInterval {
+  MONTH
+  YEAR
+}
+
+/// Every Paddle webhook event processed, by Paddle's own event id. Paddle
+/// retries deliveries and can send the same event more than once; recording
+/// each id lets the handler skip one it has already applied.
+model PaddleEvent {
+  id          String   @id
+  type        String
+  occurredAt  DateTime
+  processedAt DateTime @default(now())
 }
 
 enum TokenPurpose {
