@@ -97,10 +97,10 @@ export async function runScan(scanId: string): Promise<void> {
 
   const scan = await prisma.scan.findUniqueOrThrow({
     where: { id: scanId },
-    include: { site: { include: { user: { select: { plan: true } } } } },
+    include: { site: { include: { user: { select: { plan: true, createdAt: true } } } } },
   });
   // The plan's page cap, never more than the crawler's own hard limit.
-  const pageCap = Math.min(MAX_PAGES, PLANS[effectivePlan(scan.site.user.plan)].maxPagesPerScan);
+  const pageCap = Math.min(MAX_PAGES, PLANS[effectivePlan(scan.site.user)].maxPagesPerScan);
 
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
   const startedAt = Date.now();

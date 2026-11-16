@@ -47,6 +47,8 @@ export interface BillingPanelProps {
   /** When the last subscription event was applied: the page polls until it moves. */
   lastEventAt: string | null;
   earlyAccess: boolean;
+  /** When this early user's free access ends, once billing has a start date. */
+  earlyAccessEndsAt: string | null;
   paddleToken: string | null;
   paddleEnvironment: "sandbox" | "production";
 }
@@ -174,9 +176,21 @@ export function BillingPanel(props: BillingPanelProps) {
 
       {props.earlyAccess && (
         <p className="rounded-lg border border-line bg-clay/40 p-4 text-sm leading-6 text-ink/80">
-          <strong className="font-semibold text-ink">Early access:</strong> every feature is free for
-          now, whatever plan this shows. You&apos;ll hear from us at least a month before paid plans
-          start, and nothing is charged unless you choose a plan yourself.
+          <strong className="font-semibold text-ink">Early access:</strong>{" "}
+          {props.earlyAccessEndsAt ? (
+            <>
+              as one of our first users, you have every feature free until{" "}
+              <LocalTime date={props.earlyAccessEndsAt} format="date" />. After that your account
+              moves to the plan shown here, and nothing is charged unless you choose a paid plan
+              yourself.
+            </>
+          ) : (
+            <>
+              every feature is free for now, whatever plan this shows. You&apos;ll hear from us at
+              least a month before paid plans start, and nothing is charged unless you choose a plan
+              yourself.
+            </>
+          )}
         </p>
       )}
 

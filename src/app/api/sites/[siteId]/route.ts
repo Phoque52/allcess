@@ -32,8 +32,8 @@ export async function PATCH(
   }
 
   const { scanFrequency } = parsed.data;
-  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } });
-  const plan = effectivePlan(owner?.plan ?? "FREE");
+  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true, createdAt: true } });
+  const plan = owner ? effectivePlan(owner) : "FREE";
   if (!PLANS[plan].frequencies.includes(scanFrequency)) {
     return NextResponse.json(
       {

@@ -18,9 +18,9 @@ export async function POST(req: Request) {
 
   const [siteCount, owner] = await Promise.all([
     prisma.site.count({ where: { userId: session.user.id } }),
-    prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } }),
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true, createdAt: true } }),
   ]);
-  const plan = effectivePlan(owner?.plan ?? "FREE");
+  const plan = owner ? effectivePlan(owner) : "FREE";
   const maxSites = billingEnforced() ? PLANS[plan].maxSites : MAX_SITES_PER_USER;
   if (siteCount >= maxSites) {
     const error = billingEnforced()

@@ -56,7 +56,7 @@ export async function runDueScans(): Promise<void> {
       // which also keeps results emails away from addresses that may bounce.
       user: { emailVerified: { not: null } },
     },
-    include: { user: { select: { plan: true } } },
+    include: { user: { select: { plan: true, createdAt: true } } },
   });
 
   for (const site of dueSites) {
@@ -75,7 +75,7 @@ export async function runDueScans(): Promise<void> {
 
     // A schedule the owner's plan no longer covers (after a downgrade or a
     // cancellation) is kept but doesn't run, so upgrading again resumes it.
-    if (!PLANS[effectivePlan(site.user.plan)].frequencies.includes(site.scanFrequency)) continue;
+    if (!PLANS[effectivePlan(site.user)].frequencies.includes(site.scanFrequency)) continue;
 
     const scan = await prisma.scan.create({ data: { siteId: site.id, status: "PENDING", scheduled: true } });
     scanQueue.enqueue(() => runScan(scan.id));

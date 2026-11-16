@@ -28,7 +28,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ scanId:
       pagesFound: true,
       pagesScanned: true,
       truncated: true,
-      site: { select: { user: { select: { plan: true } } } },
+      site: { select: { user: { select: { plan: true, createdAt: true } } } },
     },
   });
 
@@ -52,7 +52,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ scanId:
   // `pagesFound` keeps growing as the crawler discovers links, so the target
   // is whichever comes first: everything discovered, or the crawl cap.
   const { site, ...rest } = scan;
-  const maxPages = Math.min(MAX_PAGES, PLANS[effectivePlan(site.user.plan)].maxPagesPerScan);
+  const maxPages = Math.min(MAX_PAGES, PLANS[effectivePlan(site.user)].maxPagesPerScan);
   const pagesTarget = Math.min(scan.pagesFound ?? 0, maxPages) || null;
 
   return NextResponse.json({ ...rest, currentUrl, pagesTarget, maxPages });

@@ -71,19 +71,57 @@ export function planForPrice(
 }
 
 /**
- * Early access: until BILLING_ENFORCED is "true", every account gets the top
- * plan's limits, which is what the pricing page and the Terms promise. Flip
- * it on (with a month's notice to early users) when billing goes live.
+ * Early access and the switch to paid plans, all set by environment variables
+ * (server-side only, so pages work these out on the server and pass results
+ * down):
+ *
+ *   BILLING_ENFORCED=true       plan limits apply. Until then every account
+ *                               gets the top plan, as the pricing page and
+ *                               the Terms promise.
+ *   EARLY_ACCESS_CUTOFF=<date>  accounts created before this date are early
+ *                               users. Accounts created after it get their
+ *                               real plan straight away.
+ *   EARLY_ACCESS_ENDS=<date>    early users keep the top plan until this
+ *                               date: at least a month after they're told,
+ *                               as the Terms promise.
+ *
+ * Dates are ISO, e.g. 2026-12-01. Without a cutoff, nobody counts as an early
+ * user once billing is enforced.
  */
 export function billingEnforced(): boolean {
   return process.env.BILLING_ENFORCED?.trim() === "true";
 }
 
+function envDate(name: string): Date | null {
+  const value = process.env[name]?.trim();
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/** The two account fields the rules above need. */
+export interface PlanHolder {
+  plan: PlanId;
+  createdAt: Date;
+}
+
 /**
- * The limits an account actually gets right now. Server-side only: the
- * variable isn't public, so in the browser this would always say "not
- * enforced". Pages work it out on the server and pass the result down.
+ * Whether this account still has early access, and until when. `endsAt` is
+ * null while billing isn't enforced at all (early access has no end date yet).
  */
-export function effectivePlan(plan: PlanId): PlanId {
-  return billingEnforced() ? plan : "AGENCY";
+export function earlyAccessFor(
+  user: PlanHolder,
+  now: Date = new Date()
+): { active: boolean; endsAt: Date | null } {
+  if (!billingEnforced()) return { active: true, endsAt: null };
+  const cutoff = envDate("EARLY_ACCESS_CUTOFF");
+  const ends = envDate("EARLY_ACCESS_ENDS");
+  const isEarlyUser = cutoff !== null && user.createdAt < cutoff;
+  if (isEarlyUser && ends && now < ends) return { active: true, endsAt: ends };
+  return { active: false, endsAt: null };
+}
+
+/** The limits an account actually gets right now: its own plan, or the top plan during early access. */
+export function effectivePlan(user: PlanHolder): PlanId {
+  return earlyAccessFor(user).active ? "AGENCY" : user.plan;
 }

@@ -50,7 +50,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
     include: { scans: { orderBy: { createdAt: "desc" } } },
   });
   if (!site) notFound();
-  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true } });
+  const owner = await prisma.user.findUnique({ where: { id: session.user.id }, select: { plan: true, createdAt: true } });
 
   const latest = site.scans[0] ?? null;
   const inFlight = latest !== null && (latest.status === "PENDING" || latest.status === "RUNNING");
@@ -146,7 +146,7 @@ export default async function SitePage({ params }: { params: Promise<{ siteId: s
         siteId={site.id}
         scanFrequency={site.scanFrequency}
         nextScanAt={site.nextScanAt}
-        allowedFrequencies={PLANS[effectivePlan(owner?.plan ?? "FREE")].frequencies}
+        allowedFrequencies={PLANS[owner ? effectivePlan(owner) : "FREE"].frequencies}
       />
 
       <TrendChart scans={site.scans} />

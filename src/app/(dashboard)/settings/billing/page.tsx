@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { BillingPanel } from "@/components/billing/BillingPanel";
-import { billingEnforced } from "@/lib/billing/plans";
+import { earlyAccessFor } from "@/lib/billing/plans";
 import { paddleEnvironment } from "@/lib/billing/paddle";
 
 export const metadata = { title: "Billing" };
@@ -25,9 +25,11 @@ export default async function BillingPage() {
       cancelAtPeriodEnd: true,
       paddleCustomerId: true,
       subscriptionEventAt: true,
+      createdAt: true,
     },
   });
   if (!user) redirect("/login");
+  const earlyAccess = earlyAccessFor(user);
 
   return (
     <div className="max-w-3xl space-y-8">
@@ -53,7 +55,8 @@ export default async function BillingPage() {
         cancelAtPeriodEnd={user.cancelAtPeriodEnd}
         hasCustomer={Boolean(user.paddleCustomerId)}
         lastEventAt={user.subscriptionEventAt?.toISOString() ?? null}
-        earlyAccess={!billingEnforced()}
+        earlyAccess={earlyAccess.active}
+        earlyAccessEndsAt={earlyAccess.endsAt?.toISOString() ?? null}
         paddleToken={process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN?.trim() || null}
         paddleEnvironment={paddleEnvironment()}
       />
