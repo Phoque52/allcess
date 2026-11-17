@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { HoverPanel } from "@/components/motion/HoverPanel";
 import { Section, SectionLabel, AccentHeading } from "@/components/marketing/Section";
@@ -9,17 +9,13 @@ import { btnPrimary, btnSecondary } from "@/lib/styles";
 export const metadata = {
   title: "Pricing",
   description:
-    "Allcess is free for one store and up to 25 pages. Store is €19 a month, Agency is €79 a month for up to 10 stores. Free for everyone during early access.",
+    "Allcess is free for one store and up to 25 pages. Store is €19 a month, Agency is €79 a month for up to 10 stores.",
 };
 
 /**
- * Early access pricing.
- *
- * The prices and limits are real, but none of it is enforced yet: there is no
- * billing (Stripe doesn't operate in Turkey, so it needs a merchant of record
- * such as Paddle or Lemon Squeezy first) and every account gets everything.
- * The early access note and the FAQ say so, and they must keep saying so until
- * limits and checkout exist.
+ * Pricing. Plan limits are enforced and the paid plans are sold through
+ * Paddle (Settings > Billing). Keep these numbers in step with
+ * src/lib/billing/plans.ts and the prices in the Paddle catalogue.
  */
 const TIERS = [
   {
@@ -48,7 +44,7 @@ const TIERS = [
       "Automatic weekly or monthly scans, results by email",
       "Trend history across scans",
     ],
-    cta: "Join early access",
+    cta: "Get Store",
     href: "/signup",
     featured: true,
   },
@@ -64,7 +60,7 @@ const TIERS = [
       "Portfolio view sorted by what needs attention",
       "Priority email support",
     ],
-    cta: "Join early access",
+    cta: "Get Agency",
     href: "/signup",
     featured: false,
   },
@@ -72,8 +68,12 @@ const TIERS = [
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    q: "What does early access mean?",
-    a: "Every plan is free while billing isn't open yet, and your account gets everything on this page. When billing opens you'll hear from us at least a month ahead, you pick a plan yourself, and nothing is charged until you do.",
+    q: "How do I upgrade?",
+    a: "Create a free account, then choose Store or Agency under Settings, Billing. Payment is handled by Paddle, and you can switch plans or cancel from the same page at any time.",
+  },
+  {
+    q: "I joined during early access. What happens now?",
+    a: "Accounts created during early access keep every feature for free for one more month, until the date shown on your billing page. After that your account moves to the Free plan, and nothing is charged unless you choose a paid plan yourself.",
   },
   {
     q: "What counts as a site?",
@@ -85,7 +85,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Can I cancel any time?",
-    a: "Yes. There's no contract, paid plans will run month to month or by the year, and you can delete your account and everything in it from Settings whenever you like.",
+    a: "Yes. There's no contract, paid plans run month to month or by the year, and you can delete your account and everything in it from Settings whenever you like.",
   },
   {
     q: "Can I get a refund?",
@@ -115,15 +115,6 @@ export default function PricingPage() {
             on how many stores you track, how much of each store a scan covers, and how
             often it runs on its own.
           </p>
-
-          <div className="mt-10 flex max-w-2xl items-start gap-3 rounded-lg border border-rust/30 bg-rust/5 px-5 py-4">
-            <Sparkles size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-rust-deep" />
-            <p className="text-sm leading-6 text-ink/80">
-              <span className="font-semibold text-ink">Early access: every plan is free for now.</span>{" "}
-              Billing opens later. You&apos;ll hear from us a month before, and nothing is
-              charged until you choose a plan.
-            </p>
-          </div>
         </Reveal>
       </Section>
 
