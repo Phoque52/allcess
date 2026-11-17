@@ -72,10 +72,6 @@ const FAQ_ITEMS: FaqItem[] = [
     a: "Create a free account, then choose Store or Agency under Settings, Billing. Payment is handled by Paddle, and you can switch plans or cancel from the same page at any time.",
   },
   {
-    q: "I joined during early access. What happens now?",
-    a: "Accounts created during early access keep every feature for free for one more month, until the date shown on your billing page. After that your account moves to the Free plan, and nothing is charged unless you choose a paid plan yourself.",
-  },
-  {
     q: "What counts as a site?",
     a: "One store address. yourstore.com and www.yourstore.com are the same site. A different domain, or a subdomain such as a staging copy, counts as another.",
   },

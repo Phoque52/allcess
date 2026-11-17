@@ -74,13 +74,6 @@ export default function TermsPage() {
         .
       </p>
 
-      <h2 className={h2}>Early access</h2>
-      <p className={p}>
-        Accounts created before paid plans open get every feature for free during early
-        access. When paid plans open, we&apos;ll email you at least one month ahead. Your
-        account then moves to the Free plan, and nothing is charged unless you choose a paid
-        plan yourself.
-      </p>
 
       <h2 className={h2}>Sites you submit for scanning</h2>
       <p className={p}>
