@@ -44,4 +44,4 @@ export const LEGAL_ADDRESS = process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim() || ""
 export const REFUND_DAYS = 14;
 
 /** Bump when the Terms, Privacy or Refund text materially changes. */
-export const LEGAL_LAST_UPDATED = "17 November 2026";
+export const LEGAL_LAST_UPDATED = "19 November 2026";

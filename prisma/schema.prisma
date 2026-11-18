@@ -30,16 +30,16 @@ model User {
   // to date by its webhooks (src/app/api/paddle/webhook), never set by the
   // checkout page itself, so a closed tab or a failed payment can't leave an
   // account on a plan nobody paid for.
-  plan                 Plan            @default(FREE)
+  plan                 Plan             @default(FREE)
   billingInterval      BillingInterval?
   // Paddle's own status word: active, trialing, past_due, paused, canceled.
   subscriptionStatus   String?
-  paddleCustomerId     String?         @unique
-  paddleSubscriptionId String?         @unique
+  paddleCustomerId     String?          @unique
+  paddleSubscriptionId String?          @unique
   // When the current paid period ends: the next renewal, or, after a
   // cancellation, the day the account drops back to Free.
   currentPeriodEnd     DateTime?
-  cancelAtPeriodEnd    Boolean         @default(false)
+  cancelAtPeriodEnd    Boolean          @default(false)
   // When the Paddle event behind the fields above happened. Webhooks can
   // arrive out of order; an event older than this is skipped.
   subscriptionEventAt  DateTime?
@@ -178,7 +178,7 @@ model Scan {
 
   pagesFound   Int? // distinct same-origin pages discovered while crawling
   pagesScanned Int? // how many were actually scanned (<= pagesFound, capped)
-  truncated    Boolean @default(false) // true if more pages were found than the cap allows
+  truncated    Boolean   @default(false) // true if more pages were found than the cap allows
   platform     Platform? // detected from the entry page; null if not yet detected or scan failed early
 
   // Two different units, and conflating them misleads people: `issueCount`
@@ -243,4 +243,105 @@ model Violation {
 
   @@index([scanId, ruleId])
   @@index([scanPageId])
+}
+
+// ---------------------------------------------------------------------------
+// Outreach: finding stores and agencies, scanning their sites, and emailing
+// them a free report. Admin-only (ADMIN_EMAILS); nothing here is visible to
+// ordinary accounts.
+// ---------------------------------------------------------------------------
+
+enum ProspectKind {
+  AGENCY
+  STORE
+}
+
+enum ProspectStatus {
+  NEW // added, not scanned yet
+  SCANNING // scan queued or running
+  READY // scanned, first email drafted and waiting for approval
+  CONTACTED // first email sent
+  FOLLOWED_UP // follow-up sent
+  REPLIED // they wrote back (set by hand)
+  CUSTOMER // they paid (set by hand)
+  NOT_INTERESTED
+  UNSUBSCRIBED // asked not to be emailed; never contacted again
+  BOUNCED // the address doesn't exist
+  SKIPPED // set aside by hand, or the scan failed
+}
+
+/// A store or agency we may email. One per domain.
+model Prospect {
+  id                  String         @id @default(cuid())
+  domain              String         @unique // bare host, e.g. examplestore.com
+  url                 String // where the scan starts
+  name                String
+  kind                ProspectKind
+  contactEmail        String
+  contactName         String?
+  country             String?
+  /// Where the contact was found, e.g. the page with the published address.
+  source              String?
+  notes               String?        @db.Text
+  status              ProspectStatus @default(NEW)
+  /// Secret part of the free report and unsubscribe links.
+  token               String         @unique
+  /// The site and latest scan behind the free report. The site belongs to the
+  /// outreach system account, never to a real user.
+  siteId              String?        @unique
+  scanId              String?
+  issueCount          Int?
+  reportFirstViewedAt DateTime?
+  reportViews         Int            @default(0)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  emails OutreachEmail[]
+
+  @@index([status])
+}
+
+enum OutreachEmailKind {
+  FIRST
+  FOLLOW_UP
+}
+
+enum OutreachEmailStatus {
+  DRAFT // written, waiting for approval
+  QUEUED // approved; the sender will send it at `sendAfter`
+  SENDING // claimed by the sender; never picked up twice
+  SENT
+  FAILED
+  CANCELLED // the prospect unsubscribed, replied or was skipped first
+}
+
+model OutreachEmail {
+  id         String              @id @default(cuid())
+  prospectId String
+  kind       OutreachEmailKind
+  status     OutreachEmailStatus @default(DRAFT)
+  toEmail    String
+  subject    String
+  body       String              @db.Text
+  approvedAt DateTime?
+  /// Earliest moment the sender may send it. Spread out so a batch doesn't
+  /// leave in one burst, which is what spam filters look for.
+  sendAfter  DateTime?
+  sentAt     DateTime?
+  messageId  String?
+  error      String?             @db.Text
+  createdAt  DateTime            @default(now())
+
+  prospect Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+
+  @@index([status, sendAfter])
+  @@index([prospectId])
+}
+
+/// Addresses that must never be emailed again: unsubscribes and hard bounces.
+/// Checked before anything is drafted, queued or sent.
+model EmailSuppression {
+  email     String   @id
+  reason    String
+  createdAt DateTime @default(now())
 }

@@ -11,6 +11,7 @@ import { CHROME_LAUNCH_OPTIONS } from "@/lib/chrome";
 import { discoverFaviconUrl } from "@/lib/favicon-discovery";
 import { notifyScheduledScanFinished } from "@/lib/scan-notifications";
 import { PLANS, effectivePlan } from "@/lib/billing/plans";
+import { OUTREACH_OWNER_EMAIL, PROSPECT_PAGE_CAP } from "@/lib/outreach/constants";
 
 const NAVIGATION_TIMEOUT_MS = 30_000;
 const ANALYSIS_TIMEOUT_MS = 30_000;
@@ -97,10 +98,15 @@ export async function runScan(scanId: string): Promise<void> {
 
   const scan = await prisma.scan.findUniqueOrThrow({
     where: { id: scanId },
-    include: { site: { include: { user: { select: { plan: true, createdAt: true } } } } },
+    include: { site: { include: { user: { select: { plan: true, createdAt: true, email: true } } } } },
   });
   // The plan's page cap, never more than the crawler's own hard limit.
-  const pageCap = Math.min(MAX_PAGES, PLANS[effectivePlan(scan.site.user)].maxPagesPerScan);
+  // Outreach scans of other people's stores stay small: enough pages for a
+  // useful report, without leaning on a server whose owner didn't ask for it.
+  const pageCap =
+    scan.site.user.email === OUTREACH_OWNER_EMAIL
+      ? PROSPECT_PAGE_CAP
+      : Math.min(MAX_PAGES, PLANS[effectivePlan(scan.site.user)].maxPagesPerScan);
 
   let browser: Awaited<ReturnType<typeof puppeteer.launch>> | null = null;
   const startedAt = Date.now();

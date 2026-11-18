@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isAdminEmail } from "@/lib/outreach/config";
 import { Logo } from "@/components/Logo";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
 import { ScanAlertWatcher } from "@/components/scans/ScanAlertWatcher";
@@ -25,7 +26,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <Link href="/dashboard" className="rounded-md">
             <Logo />
           </Link>
-          <ProfileMenu name={user.name} email={user.email} image={user.image} />
+          <ProfileMenu
+            name={user.name}
+            email={user.email}
+            image={user.image}
+            isAdmin={Boolean(user.emailVerified) && isAdminEmail(user.email)}
+          />
         </div>
       </header>
       <main className="mx-auto max-w-app px-4 py-10 sm:px-6 lg:px-8">

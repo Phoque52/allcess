@@ -98,6 +98,17 @@ export default function PrivacyPage() {
         for international transfers.
       </p>
 
+      <h2 className={h2}>If we emailed you about your store</h2>
+      <p className={p}>
+        We sometimes write to online stores and web agencies with a free accessibility report on
+        their public website. For that we keep the business&apos;s name and website, the contact
+        address it publishes, where we found that address, the results of the scan, and the emails
+        we sent and their replies. The legal basis is our legitimate interest in telling businesses
+        about a service relevant to them. Every email has a link to opt out; once you use it, or
+        ask us at {CONTACT_EMAIL}, we never email you again and keep only the address itself, so it
+        stays off our list. We delete the rest on request.
+      </p>
+
       <h2 className={h2}>How scanning works</h2>
       <p className={p}>
         When you run a scan, our server loads the URL you submitted in an automated browser

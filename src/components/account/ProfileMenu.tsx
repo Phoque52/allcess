@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { User, Settings, CreditCard, LogOut } from "lucide-react";
+import { User, Settings, CreditCard, Send, LogOut } from "lucide-react";
 import { Avatar } from "@/components/account/Avatar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -12,10 +12,12 @@ export function ProfileMenu({
   name,
   email,
   image,
+  isAdmin = false,
 }: {
   name: string | null;
   email: string;
   image: string | null;
+  isAdmin?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -92,6 +94,17 @@ export function ProfileMenu({
               <CreditCard size={15} className="text-ink/60" />
               Billing
             </Link>
+            {isAdmin && (
+              <Link
+                href="/admin/outreach"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-ink transition-colors hover:bg-clay"
+              >
+                <Send size={15} className="text-ink/60" />
+                Outreach
+              </Link>
+            )}
             <div className="my-1 border-t border-line" />
             {/* Deliberately does not close the menu: it is a setting you may
                 want to flip back immediately, not a navigation. */}

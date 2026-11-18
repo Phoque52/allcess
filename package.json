@@ -22,6 +22,7 @@
     "marked": "18.1.1",
     "next": "latest",
     "next-auth": "beta",
+    "nodemailer": "^8.0.11",
     "pg": "^8.23.0",
     "puppeteer": "latest",
     "react": "latest",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@types/bcryptjs": "latest",
     "@types/node": "latest",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "latest",
     "@types/react-dom": "latest",
