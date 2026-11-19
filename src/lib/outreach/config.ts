@@ -17,8 +17,9 @@ import { envPositiveInt, envString } from "@/lib/env";
  *   OUTREACH_FROM_EMAIL       hello@allcess.com by default
  *   OUTREACH_FROM_NAME        "Ayaz from Allcess" by default
  *   OUTREACH_DAILY_LIMIT      most emails sent per day (UTC), 10 by default
- *   OUTREACH_SEND_HOURS_UTC   window for sending, "13-21" by default: 9am to
- *                             5pm on the US east coast, where most targets are
+ *   OUTREACH_SEND_HOURS_UTC   window for US recipients, "13-21" by default:
+ *                             9am to 5pm on the US east coast
+ *   OUTREACH_SEND_HOURS_UTC_EUROPE  window for European recipients, "7-15"
  *   OUTREACH_FOLLOW_UP_DAYS   days without a reply before a follow-up is
  *                             drafted, 4 by default
  *
@@ -58,21 +59,47 @@ export const fromName = () => envString(process.env.OUTREACH_FROM_NAME, "Ayaz fr
 export const dailyLimit = () => envPositiveInt(process.env.OUTREACH_DAILY_LIMIT, 10);
 export const followUpDays = () => envPositiveInt(process.env.OUTREACH_FOLLOW_UP_DAYS, 4);
 
-/** Sending window in UTC hours, [start, end). */
-export function sendWindowUtc(): [number, number] {
-  const match = /^(\d{1,2})-(\d{1,2})$/.exec(process.env.OUTREACH_SEND_HOURS_UTC?.trim() ?? "");
+function parseHours(value: string | undefined, fallback: [number, number]): [number, number] {
+  const match = /^(\d{1,2})-(\d{1,2})$/.exec(value?.trim() ?? "");
   if (match) {
     const start = Number(match[1]);
     const end = Number(match[2]);
     if (start >= 0 && end <= 24 && start < end) return [start, end];
   }
-  return [13, 21];
+  return fallback;
 }
 
-export function inSendWindow(now: Date = new Date()): boolean {
-  const [start, end] = sendWindowUtc();
+/** Countries whose emails go out in European working hours. */
+const EUROPE = new Set(["NL", "BE", "LU", "DE", "AT", "FR", "IE", "GB", "UK", "DK", "SE", "NO", "FI", "ES", "PT", "IT", "PL", "CH"]);
+
+export type SendRegion = "us" | "europe";
+
+export function regionOf(country: string | null | undefined): SendRegion {
+  return EUROPE.has(country?.trim().toUpperCase() ?? "") ? "europe" : "us";
+}
+
+/**
+ * Sending window in UTC hours, [start, end), for the recipient's region, so
+ * an email lands in their working day:
+ *   OUTREACH_SEND_HOURS_UTC         US and the rest, "13-21" by default
+ *   OUTREACH_SEND_HOURS_UTC_EUROPE  Europe, "7-15" by default (8 to 4 in
+ *                                   Amsterdam in winter, 9 to 5 in summer)
+ */
+export function sendWindowUtc(region: SendRegion = "us"): [number, number] {
+  return region === "europe"
+    ? parseHours(process.env.OUTREACH_SEND_HOURS_UTC_EUROPE, [7, 15])
+    : parseHours(process.env.OUTREACH_SEND_HOURS_UTC, [13, 21]);
+}
+
+export function inSendWindow(now: Date = new Date(), region: SendRegion = "us"): boolean {
+  const [start, end] = sendWindowUtc(region);
   const hour = now.getUTCHours();
   return hour >= start && hour < end;
+}
+
+/** Whether any region's window is open right now. */
+export function anySendWindowOpen(now: Date = new Date()): boolean {
+  return inSendWindow(now, "us") || inSendWindow(now, "europe");
 }
 
 export { PROSPECT_PAGE_CAP, OUTREACH_OWNER_EMAIL } from "@/lib/outreach/constants";

@@ -74,7 +74,8 @@ export default async function OutreachPage({
   const count = (...s: ProspectStatus[]) =>
     counts.filter((c) => s.includes(c.status)).reduce((n, c) => n + c._count, 0);
   const totalProspects = counts.reduce((n, c) => n + c._count, 0);
-  const [windowStart, windowEnd] = sendWindowUtc();
+  const [usStart, usEnd] = sendWindowUtc("us");
+  const [euStart, euEnd] = sendWindowUtc("europe");
 
   const stats = [
     { label: "Prospects", value: totalProspects },
@@ -120,9 +121,11 @@ export default async function OutreachPage({
         {mailbox ? (
           <>
             <p className="text-ink/80">
-              From <strong>{mailbox.email}</strong>, through Zoho. {todaySent} of {dailyLimit()} sent today.
-              Emails go out between {windowStart}:00 and {windowEnd}:00 UTC
-              {inSendWindow() ? " (open now)" : " (closed now)"}, one every few minutes.
+              From <strong>{mailbox.email}</strong>, through Zoho. {todaySent} of {dailyLimit()} sent today,
+              one every few minutes, during the recipient&apos;s working day: US addresses between{" "}
+              {usStart}:00 and {usEnd}:00 UTC{inSendWindow(undefined, "us") ? " (open now)" : " (closed now)"}, European
+              ones between {euStart}:00 and {euEnd}:00 UTC
+              {inSendWindow(undefined, "europe") ? " (open now)" : " (closed now)"}.
               {queued.length > 0 && ` ${queued.length} waiting to send.`}
               {failed > 0 && ` ${failed} failed: open the prospect to see why.`}
             </p>

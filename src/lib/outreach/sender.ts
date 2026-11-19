@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { dailyLimit, inSendWindow } from "@/lib/outreach/config";
+import { anySendWindowOpen, dailyLimit, inSendWindow, regionOf } from "@/lib/outreach/config";
 import { mailerReady, sendOutreachMessage } from "@/lib/outreach/mailer";
 import { oneClickUnsubscribeUrl, unsubscribeUrl } from "@/lib/outreach/drafts";
 import {
@@ -24,14 +24,27 @@ export async function sentToday(now: Date = new Date()): Promise<number> {
  * slow and steady the way a person sends mail.
  */
 export async function sendNextDue(now: Date = new Date()): Promise<"sent" | "idle" | "failed"> {
-  if (!inSendWindow(now) || !(await mailerReady())) return "idle";
+  if (!anySendWindowOpen(now) || !(await mailerReady())) return "idle";
   if ((await sentToday(now)) >= dailyLimit()) return "idle";
 
-  const next = await prisma.outreachEmail.findFirst({
+  // Never two in quick succession, even when a batch waited for a window to
+  // open: at least 4 minutes apart, usually more.
+  const last = await prisma.outreachEmail.findFirst({
+    where: { status: "SENT" },
+    orderBy: { sentAt: "desc" },
+    select: { sentAt: true },
+  });
+  const gapMinutes = 4 + Math.floor(Math.random() * 6);
+  if (last?.sentAt && now.getTime() - last.sentAt.getTime() < gapMinutes * 60 * 1000) return "idle";
+
+  // The oldest due email whose recipient is in their working hours now.
+  const due = await prisma.outreachEmail.findMany({
     where: { status: "QUEUED", sendAfter: { lte: now } },
     orderBy: { sendAfter: "asc" },
     include: { prospect: true },
+    take: 100,
   });
+  const next = due.find((e) => inSendWindow(now, regionOf(e.prospect.country)));
   if (!next) return "idle";
 
   // Claimed atomically, so two server processes overlapping during a deploy

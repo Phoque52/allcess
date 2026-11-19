@@ -61,6 +61,65 @@ const SHORT_NAMES: Record<string, string> = {
   "target-size": "buttons or links too small to tap",
 };
 
+/** The same short names in Dutch, for emails to Dutch agencies and stores. */
+const SHORT_NAMES_NL: Record<string, string> = {
+  "image-alt": "afbeeldingen zonder tekstbeschrijving",
+  "link-name": "links die een schermlezer niet kan benoemen",
+  "button-name": "knoppen zonder label",
+  "input-button-name": "knoppen zonder label",
+  label: "formuliervelden zonder label",
+  "select-name": "keuzemenu's zonder label",
+  "color-contrast": "tekst met te weinig contrast met de achtergrond",
+  "html-has-lang": "pagina's die hun taal niet aangeven",
+  "document-title": "pagina's zonder titel",
+  "meta-viewport": "pagina's waarop inzoomen geblokkeerd is",
+  "aria-hidden-focus": "verborgen elementen die het toetsenbord toch bereikt",
+  "frame-title": "ingesloten frames zonder titel",
+  "heading-order": "koppen die niveaus overslaan",
+  "page-has-heading-one": "pagina's zonder hoofdkop",
+  "landmark-one-main": "pagina's zonder hoofdinhoud-gebied",
+  region: "inhoud buiten de herkenningspunten van de pagina",
+  "duplicate-id-aria": "dubbele ID's die schermlezer-labels breken",
+  "nested-interactive": "knoppen of links die in elkaar zitten",
+  "scrollable-region-focusable": "scrollgebieden die het toetsenbord niet bereikt",
+  "svg-img-alt": "iconen zonder tekstbeschrijving",
+  "role-img-alt": "afbeeldingen zonder tekstbeschrijving",
+  list: "lijsten die een schermlezer verkeerd voorleest",
+  listitem: "lijsten die een schermlezer verkeerd voorleest",
+  "aria-allowed-attr": "ongeldige toegankelijkheidsattributen",
+  "aria-required-children": "menu's of lijsten waar verplichte onderdelen ontbreken",
+  "link-in-text-block": "links die alleen door kleur opvallen",
+  "aria-valid-attr": "verkeerd gespelde toegankelijkheidsattributen",
+  "aria-valid-attr-value": "toegankelijkheidsattributen met ongeldige waarden",
+  "aria-roles": "elementen met een ongeldige rol",
+  "aria-required-attr": "elementen zonder verplicht toegankelijkheidsattribuut",
+  "aria-required-parent": "menu- of lijstitems buiten hun container",
+  "aria-prohibited-attr": "labels die schermlezers moeten negeren",
+  "aria-command-name": "bedieningselementen zonder toegankelijke naam",
+  "aria-input-field-name": "invoervelden zonder toegankelijke naam",
+  "aria-toggle-field-name": "schakelaars en vinkjes zonder naam",
+  "image-redundant-alt": "afbeeldingsbeschrijvingen die tekst ernaast herhalen",
+  "empty-heading": "lege koppen",
+  "duplicate-id": "dubbele element-ID's",
+  "duplicate-id-active": "dubbele ID's op knoppen of links",
+  tabindex: "elementen die de tabvolgorde verstoren",
+  bypass: "geen manier om het menu over te slaan",
+  "valid-lang": "tekst met een ongeldige taalcode",
+  "html-lang-valid": "pagina's met een ongeldige taalcode",
+  "td-headers-attr": "tabelcellen met kapotte koppelingen naar koppen",
+  "th-has-data-cells": "tabelkoppen zonder gegevens",
+  "object-alt": "ingesloten objecten zonder tekstalternatief",
+  "input-image-alt": "afbeeldingsknoppen zonder tekstalternatief",
+  "area-alt": "klikbare afbeeldingsgebieden zonder tekstalternatief",
+  "autocomplete-valid": "formuliervelden met de verkeerde invulhint",
+  "target-size": "knoppen of links die te klein zijn om aan te tikken",
+};
+
+/** Dutch short name, or the English one when there is no translation yet. */
+export function shortNameNl(ruleId: string, english: string): string {
+  return SHORT_NAMES_NL[ruleId] ?? english;
+}
+
 export interface IssueLine {
   ruleId: string;
   impact: string;
