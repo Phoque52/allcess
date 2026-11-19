@@ -3,7 +3,9 @@ import {
   CONTACT_EMAIL,
   LEGAL_JURISDICTION,
   LEGAL_NAME,
+  OPERATORS,
   REFUND_DAYS,
+  SINGLE_OPERATOR,
 } from "@/lib/site-meta";
 import { LegalHeader } from "@/components/legal/LegalHeader";
 
@@ -20,8 +22,9 @@ export default function TermsPage() {
 
       <p className="mt-6 text-sm leading-relaxed text-ink/80">
         These terms govern your use of Allcess (&quot;the Service&quot;), which is operated by{" "}
-        {LEGAL_NAME}, an individual based in {LEGAL_JURISDICTION} (&quot;we&quot;,
-        &quot;us&quot;). By creating an account or continuing to use the Service, you agree to
+        {OPERATORS}, {SINGLE_OPERATOR ? "an individual" : "individuals"} based in{" "}
+        {LEGAL_JURISDICTION} (&quot;we&quot;, &quot;us&quot;).
+        {!SINGLE_OPERATOR && <> Paid plans are sold by {LEGAL_NAME}.</>} By creating an account or continuing to use the Service, you agree to
         them. If you don&apos;t agree, don&apos;t use the Service.
       </p>
 

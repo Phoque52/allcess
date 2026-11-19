@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, LEGAL_NAME } from "@/lib/site-meta";
+import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site-meta";
 import { Logo } from "@/components/Logo";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
@@ -67,7 +67,7 @@ export function MarketingFooter() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-8 text-sm text-ink/60">
           <p>
-            © {new Date().getFullYear()} Allcess, operated by {LEGAL_NAME}
+            © {new Date().getFullYear()} Allcess, operated by {OPERATOR_NAME}
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}

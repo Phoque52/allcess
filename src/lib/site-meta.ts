@@ -33,6 +33,20 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://loc
 export const LEGAL_NAME = process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() || "Ayaz Ata Türkmen";
 
 /**
+ * The person who builds and runs Allcess, shown wherever the site says who's
+ * behind it. When the legal seller is someone else, the legal pages name
+ * both, always with the operator first, and the footer names only the
+ * operator.
+ */
+export const OPERATOR_NAME = process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim() || "Ayaz Ata Türkmen";
+
+/** True when the operator is also the legal seller. */
+export const SINGLE_OPERATOR = OPERATOR_NAME === LEGAL_NAME;
+
+/** "Ayaz Ata Türkmen", or "Ayaz Ata Türkmen and <seller>". */
+export const OPERATORS = SINGLE_OPERATOR ? OPERATOR_NAME : `${OPERATOR_NAME} and ${LEGAL_NAME}`;
+
+/**
  * Postal address for legal and privacy contact, shown in the Privacy Policy.
  * Set in the environment rather than committed: for an individual seller it
  * may be a home address, and a business or virtual address can replace it

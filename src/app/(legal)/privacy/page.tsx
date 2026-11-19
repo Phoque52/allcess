@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, LEGAL_ADDRESS, LEGAL_NAME } from "@/lib/site-meta";
+import { CONTACT_EMAIL, LEGAL_ADDRESS, OPERATORS, SINGLE_OPERATOR } from "@/lib/site-meta";
 import { LegalHeader } from "@/components/legal/LegalHeader";
 
 export const metadata = { title: "Privacy Policy" };
@@ -19,8 +19,8 @@ export default function PrivacyPage() {
 
       <h2 className={h2}>Who we are</h2>
       <p className={p}>
-        Allcess is operated by {LEGAL_NAME}, who is responsible for your data under this
-        policy (the &quot;controller&quot;).
+        Allcess is operated by {OPERATORS}, who {SINGLE_OPERATOR ? "is" : "are"} responsible
+        for your data under this policy (the &quot;controller&quot;).
         {LEGAL_ADDRESS && <> Postal address: {LEGAL_ADDRESS}.</>} For anything about your
         data, email {CONTACT_EMAIL}.
       </p>

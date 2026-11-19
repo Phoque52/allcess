@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, LEGAL_NAME, REFUND_DAYS } from "@/lib/site-meta";
+import { CONTACT_EMAIL, OPERATORS, REFUND_DAYS } from "@/lib/site-meta";
 import { LegalHeader } from "@/components/legal/LegalHeader";
 
 export const metadata = { title: "Refund Policy" };
@@ -15,7 +15,7 @@ export default function RefundsPage() {
 
       <p className="mt-6 text-sm leading-relaxed text-ink/80">
         If Allcess isn&apos;t right for you, you can have your money back. This policy covers
-        every paid plan sold by {LEGAL_NAME} under the Allcess name.
+        every paid plan of Allcess, which is run by {OPERATORS}.
       </p>
 
       <h2 className={h2}>{REFUND_DAYS}-day full refund</h2>
