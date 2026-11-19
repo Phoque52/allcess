@@ -2,14 +2,21 @@ import Link from "next/link";
 import type { ProspectStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/outreach/admin";
-import { dailyLimit, fromEmail, inSendWindow, sendWindowUtc, smtpSettings } from "@/lib/outreach/config";
+import { dailyLimit, fromEmail, inSendWindow, sendWindowUtc } from "@/lib/outreach/config";
+import { getMailbox, ZOHO_SCOPES, zohoConsoleUrl } from "@/lib/outreach/zoho";
 import { sentToday } from "@/lib/outreach/sender";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LocalTime } from "@/components/LocalTime";
 import { btnPrimary, btnSecondarySm, card, fieldLabel, inputField, metaLabel, textLink } from "@/lib/styles";
 import { STATUS_LABEL, StatusPill } from "./StatusPill";
-import { addOneProspect, approveSelected, importProspects } from "./actions";
+import {
+  addOneProspect,
+  approveSelected,
+  connectMailbox,
+  disconnectMailbox,
+  importProspects,
+} from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Outreach", robots: { index: false, follow: false } };
@@ -24,13 +31,21 @@ const FILTERS: { key: string; label: string; statuses?: ProspectStatus[] }[] = [
 export default async function OutreachPage({
   searchParams,
 }: {
-  searchParams: Promise<{ filter?: string; imported?: string; skipped?: string; approved?: string }>;
+  searchParams: Promise<{
+    filter?: string;
+    imported?: string;
+    skipped?: string;
+    approved?: string;
+    mailbox?: string;
+    mailbox_error?: string;
+  }>;
 }) {
   await requireAdmin();
   const params = await searchParams;
   const filter = FILTERS.find((f) => f.key === params.filter) ?? FILTERS[1];
 
-  const [counts, totalSent, todaySent, viewed, drafts, queued, failed, prospects] = await Promise.all([
+  const [mailbox, counts, totalSent, todaySent, viewed, drafts, queued, failed, prospects] = await Promise.all([
+    getMailbox(),
     prisma.prospect.groupBy({ by: ["status"], _count: true }),
     prisma.outreachEmail.count({ where: { status: "SENT" } }),
     sentToday(),
@@ -59,7 +74,6 @@ export default async function OutreachPage({
   const count = (...s: ProspectStatus[]) =>
     counts.filter((c) => s.includes(c.status)).reduce((n, c) => n + c._count, 0);
   const totalProspects = counts.reduce((n, c) => n + c._count, 0);
-  const smtp = smtpSettings();
   const [windowStart, windowEnd] = sendWindowUtc();
 
   const stats = [
@@ -98,21 +112,64 @@ export default async function OutreachPage({
       </section>
 
       {/* Sending status */}
-      <section className={`${card} p-5 text-sm`}>
+      <section id="mailbox" className={`${card} space-y-3 p-5 text-sm`}>
         <h2 className="text-base font-semibold">Sending</h2>
-        {smtp ? (
-          <p className="mt-2 text-ink/80">
-            From <strong>{fromEmail()}</strong>. {todaySent} of {dailyLimit()} sent today. Emails go out
-            between {windowStart}:00 and {windowEnd}:00 UTC
-            {inSendWindow() ? " (open now)" : " (closed now)"}, one every few minutes.
-            {queued.length > 0 && ` ${queued.length} waiting to send.`}
-            {failed > 0 && ` ${failed} failed: open the prospect to see why.`}
-          </p>
+        {params.mailbox === "connected" && (
+          <p role="status" className="font-medium text-ink">Mailbox connected. Approved emails will go out from it.</p>
+        )}
+        {mailbox ? (
+          <>
+            <p className="text-ink/80">
+              From <strong>{mailbox.email}</strong>, through Zoho. {todaySent} of {dailyLimit()} sent today.
+              Emails go out between {windowStart}:00 and {windowEnd}:00 UTC
+              {inSendWindow() ? " (open now)" : " (closed now)"}, one every few minutes.
+              {queued.length > 0 && ` ${queued.length} waiting to send.`}
+              {failed > 0 && ` ${failed} failed: open the prospect to see why.`}
+            </p>
+            <form action={disconnectMailbox}>
+              <button type="submit" className={btnSecondarySm}>Disconnect the mailbox</button>
+            </form>
+          </>
         ) : (
-          <p className="mt-2 text-sev-critical">
-            No mailbox is set up yet, so nothing will be sent. Approved emails wait in the queue until
-            OUTREACH_SMTP_HOST, OUTREACH_SMTP_USER and OUTREACH_SMTP_PASS are set in Railway.
-          </p>
+          <>
+            <p className="text-sev-critical">
+              The mailbox isn&apos;t connected yet, so nothing will be sent. Approved emails wait in the
+              queue until it is.
+            </p>
+            {params.mailbox_error && (
+              <p role="alert" className="font-medium text-sev-critical">{params.mailbox_error}</p>
+            )}
+            <ol className="list-decimal space-y-1 pl-5 text-ink/80">
+              <li>
+                Signed in to Zoho as {fromEmail()}, open the{" "}
+                <a href={zohoConsoleUrl()} target="_blank" rel="noopener" className={textLink}>Zoho API console</a>{" "}
+                and add a client of type <strong>Self Client</strong>.
+              </li>
+              <li>
+                On its <strong>Generate Code</strong> tab, paste this as the scope:{" "}
+                <code className="select-all rounded bg-ink/5 px-1">{ZOHO_SCOPES}</code>, choose 10 minutes, any
+                description, and press Create.
+              </li>
+              <li>Copy the code it shows, and from the <strong>Client Secret</strong> tab the client ID and secret, into the boxes below.</li>
+            </ol>
+            <form action={connectMailbox} className="grid gap-3 sm:grid-cols-3">
+              <div>
+                <label htmlFor="clientId" className={fieldLabel}>Client ID</label>
+                <input id="clientId" name="clientId" required autoComplete="off" className={inputField} />
+              </div>
+              <div>
+                <label htmlFor="clientSecret" className={fieldLabel}>Client secret</label>
+                <input id="clientSecret" name="clientSecret" type="password" required autoComplete="off" className={inputField} />
+              </div>
+              <div>
+                <label htmlFor="code" className={fieldLabel}>Code</label>
+                <input id="code" name="code" required autoComplete="off" className={inputField} />
+              </div>
+              <div className="sm:col-span-3">
+                <button type="submit" className={btnPrimary}>Connect the mailbox</button>
+              </div>
+            </form>
+          </>
         )}
       </section>
 

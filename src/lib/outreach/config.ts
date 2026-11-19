@@ -6,6 +6,10 @@ import { envPositiveInt, envString } from "@/lib/env";
  * sends what, and how much, lives in the code.
  *
  *   ADMIN_EMAILS              comma-separated accounts that can open /admin
+ *   (the mailbox itself is connected from the Outreach page and sends
+ *   through Zoho's API; SMTP below is only a fallback, and Railway blocks
+ *   it on smaller plans)
+ *   OUTREACH_ZOHO_REGION      Zoho data centre: eu (default), com or in
  *   OUTREACH_SMTP_HOST        the mailbox's SMTP server, e.g. smtp.zoho.eu
  *   OUTREACH_SMTP_PORT        465 (TLS) by default
  *   OUTREACH_SMTP_USER        usually the address itself

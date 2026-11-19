@@ -329,6 +329,9 @@ model OutreachEmail {
   sendAfter  DateTime?
   sentAt     DateTime?
   messageId  String?
+  /// The mail provider's own id for the sent message (Zoho's), used to send
+  /// the follow-up as a reply in the same thread.
+  providerId String?
   error      String?             @db.Text
   createdAt  DateTime            @default(now())
 
@@ -336,6 +339,24 @@ model OutreachEmail {
 
   @@index([status, sendAfter])
   @@index([prospectId])
+}
+
+/// The mailbox outreach sends through, connected from the Outreach page.
+/// One row. Railway blocks SMTP on its smaller plans, so mail goes out
+/// through the provider's web API instead, which still sends it from the real
+/// mailbox with that domain's SPF and DKIM. The secret and the refresh token
+/// are stored encrypted with AUTH_SECRET.
+model OutreachMailbox {
+  id                    String   @id @default("default")
+  provider              String   @default("zoho")
+  region                String   @default("eu")
+  email                 String
+  accountId             String
+  clientId              String
+  clientSecretEncrypted String   @db.Text
+  refreshTokenEncrypted String   @db.Text
+  connectedAt           DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 /// Addresses that must never be emailed again: unsubscribes and hard bounces.

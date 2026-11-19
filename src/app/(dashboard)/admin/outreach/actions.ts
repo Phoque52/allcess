@@ -6,6 +6,8 @@ import type { ProspectKind, ProspectStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/outreach/admin";
 import { csvToObjects } from "@/lib/outreach/csv";
+import { fromEmail } from "@/lib/outreach/config";
+import { connectZoho, disconnectZoho } from "@/lib/outreach/zoho";
 import {
   addProspects,
   approveDrafts,
@@ -142,4 +144,25 @@ export async function deleteProspect(formData: FormData) {
     ...(prospect.siteId ? [prisma.site.delete({ where: { id: prospect.siteId } })] : []),
   ]);
   redirect(BASE);
+}
+
+/** Connects the Zoho mailbox from the Self Client's ID, secret and one-time code. */
+export async function connectMailbox(formData: FormData) {
+  await requireAdmin();
+  const clientId = String(formData.get("clientId") ?? "").trim();
+  const clientSecret = String(formData.get("clientSecret") ?? "").trim();
+  const code = String(formData.get("code") ?? "").trim();
+  if (!clientId || !clientSecret || !code) {
+    redirect(`${BASE}?mailbox_error=${encodeURIComponent("Fill in all three boxes.")}#mailbox`);
+  }
+  const error = await connectZoho({ clientId, clientSecret, code, email: fromEmail() });
+  revalidatePath(BASE);
+  redirect(error ? `${BASE}?mailbox_error=${encodeURIComponent(error)}#mailbox` : `${BASE}?mailbox=connected`);
+}
+
+export async function disconnectMailbox() {
+  await requireAdmin();
+  await disconnectZoho();
+  revalidatePath(BASE);
+  redirect(`${BASE}#mailbox`);
 }

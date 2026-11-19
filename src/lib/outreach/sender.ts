@@ -1,7 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { dailyLimit, inSendWindow, smtpSettings } from "@/lib/outreach/config";
-import { sendOutreachMessage } from "@/lib/outreach/mailer";
+import { dailyLimit, inSendWindow } from "@/lib/outreach/config";
+import { mailerReady, sendOutreachMessage } from "@/lib/outreach/mailer";
 import { oneClickUnsubscribeUrl, unsubscribeUrl } from "@/lib/outreach/drafts";
 import {
   CLOSED_STATUSES,
@@ -24,7 +24,7 @@ export async function sentToday(now: Date = new Date()): Promise<number> {
  * slow and steady the way a person sends mail.
  */
 export async function sendNextDue(now: Date = new Date()): Promise<"sent" | "idle" | "failed"> {
-  if (!smtpSettings() || !inSendWindow(now)) return "idle";
+  if (!inSendWindow(now) || !(await mailerReady())) return "idle";
   if ((await sentToday(now)) >= dailyLimit()) return "idle";
 
   const next = await prisma.outreachEmail.findFirst({
@@ -54,7 +54,7 @@ export async function sendNextDue(now: Date = new Date()): Promise<"sent" | "idl
     next.kind === "FOLLOW_UP"
       ? await prisma.outreachEmail.findFirst({
           where: { prospectId: prospect.id, kind: "FIRST", status: "SENT" },
-          select: { messageId: true },
+          select: { messageId: true, providerId: true },
         })
       : null;
 
@@ -65,13 +65,20 @@ export async function sendNextDue(now: Date = new Date()): Promise<"sent" | "idl
     unsubscribeUrl: unsubscribeUrl(prospect),
     oneClickUnsubscribeUrl: oneClickUnsubscribeUrl(prospect),
     inReplyTo: earlier?.messageId,
+    replyToProviderId: earlier?.providerId,
   });
 
   if (result.ok) {
     await prisma.$transaction([
       prisma.outreachEmail.update({
         where: { id: next.id },
-        data: { status: "SENT", sentAt: new Date(), messageId: result.messageId, error: null },
+        data: {
+          status: "SENT",
+          sentAt: new Date(),
+          messageId: result.messageId,
+          providerId: result.providerId,
+          error: null,
+        },
       }),
       prisma.prospect.update({
         where: { id: prospect.id },
