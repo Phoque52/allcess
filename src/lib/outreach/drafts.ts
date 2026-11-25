@@ -16,6 +16,8 @@ import { shortNameNl, type ProspectScanSummary } from "@/lib/outreach/summary";
 
 export const reportUrl = (p: Pick<Prospect, "token">) => `${SITE_URL}/r/${p.token}`;
 export const unsubscribeUrl = (p: Pick<Prospect, "token">) => `${SITE_URL}/unsubscribe/${p.token}`;
+/** Where a first email sends people: signing up needs no reply and no card. */
+export const signupUrl = () => `${SITE_URL}/signup`;
 /** RFC 8058 one-click endpoint, for the List-Unsubscribe header. */
 export const oneClickUnsubscribeUrl = (p: Pick<Prospect, "token">) =>
   `${SITE_URL}/api/outreach/unsubscribe/${p.token}`;
@@ -88,15 +90,17 @@ function firstEmailNl(p: Prospect, summary: ProspectScanSummary): Draft {
       body: [
         greetingNl(p),
         "",
-        `${intro}. De belangrijkste:`,
+        `Ik heb een scanner gebouwd die webshops controleert op toegankelijkheidsproblemen. Ik heb hem op ${p.domain} zelf losgelaten, zodat je ziet wat hij oplevert in plaats van dat je mij op mijn woord moet geloven.`,
+        "",
+        `${issues} op ${pages}. De belangrijkste:`,
         "",
         topIssuesNl(summary),
         "",
-        report,
+        `Het volledige rapport, zonder account (in het Engels): ${reportUrl(p)}`,
         "",
-        "Ik schrijf jullie als bureau, omdat de webshops van jullie klanten dezelfde check nodig hebben. Sinds juni 2025 geldt de European Accessibility Act voor veel webshops, en Allcess scant tot 10 klantwebshops op een vast schema, legt elk probleem in gewone taal uit en maakt een PDF-rapport dat je naar je klant kunt sturen.",
+        "Ik schrijf bureaus aan omdat de webshops van jullie klanten dezelfde check nodig hebben, en steeds meer klanten ernaar vragen sinds de European Accessibility Act afgelopen juni is ingegaan. Allcess groepeert bevindingen per oplossing in plaats van per pagina, dus één aanpassing in het thema die 40 pagina's oplost, staat er als één regel. Elke scan is te exporteren als gedateerd PDF-rapport dat je aan je klant kunt geven.",
         "",
-        "Als dat nuttig is voor jullie klanten, help ik jullie graag op weg. Zo niet, dan hoop ik dat het rapport helpt bij jullie eigen site.",
+        `Als dat nuttig lijkt, kun je gratis een klantwebshop scannen op ${signupUrl()} — geen creditcard, en geen gesprek met mij. Zo niet, dan is het rapport hierboven van jou.`,
         "",
         "Groet,",
         "Ayaz",
@@ -152,15 +156,17 @@ export function firstEmail(p: Prospect, summary: ProspectScanSummary): Draft {
       body: [
         greeting(p),
         "",
-        `I ran a free accessibility scan on ${p.domain} and it found ${issues} across ${pages}. The main ones:`,
+        `I built a scanner that checks e-commerce sites for accessibility problems. I ran it on ${p.domain} itself, so you can see what it produces rather than take my word for it.`,
+        "",
+        `${issues} across ${pages}. The main ones:`,
         "",
         topIssues(summary),
         "",
-        `The full report, with where each problem is and how to fix it, is here (no sign-up): ${reportUrl(p)}`,
+        `Full report, no sign-up: ${reportUrl(p)}`,
         "",
-        "I'm writing to you as an agency because this is the same check your clients' stores need. More of them are asking about the ADA in the US and the European Accessibility Act in the EU, and Allcess scans up to 10 client stores on a schedule, explains each problem in plain language and gives you a PDF report to send them.",
+        "I'm writing to agencies because your clients' stores need the same check, and more of them are asking since the European Accessibility Act came into force last June. Allcess groups findings by fix instead of by page, so one theme edit that clears 40 pages shows up as a single line, and every scan exports to a dated PDF you can hand to the client.",
         "",
-        "If that would be useful for your clients, I'd be glad to set you up. If not, I hope the report helps with your own site.",
+        `If that's useful, you can scan a client store free at ${signupUrl()} — no card, and no call with me. If not, the report above is yours to keep.`,
         "",
         "Ayaz",
         "Allcess, allcess.com",
