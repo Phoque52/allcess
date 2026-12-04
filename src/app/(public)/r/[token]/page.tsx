@@ -44,7 +44,8 @@ function platformNameOf(platform: string | null): string | null {
 function pathOf(url: string): string {
   try {
     const { pathname, search } = new URL(url);
-    return (pathname + search) || "/";
+    const path = pathname + search;
+    return !path || path === "/" ? "Home page" : path;
   } catch {
     return url;
   }
