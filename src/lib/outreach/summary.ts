@@ -1,4 +1,5 @@
 import "server-only";
+import type { Platform } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { describeRule } from "@/lib/axe-rule-descriptions";
 import { SEVERITY_ORDER } from "@/lib/violations";
@@ -120,6 +121,21 @@ export function shortNameNl(ruleId: string, english: string): string {
   return SHORT_NAMES_NL[ruleId] ?? english;
 }
 
+/**
+ * One place the problem actually occurs, so the report can point at a real
+ * element instead of describing the rule in the abstract. The first one found
+ * is as good as any: the point is to give someone something to search their
+ * theme for, not to list all 166 of them.
+ */
+export interface IssueExample {
+  /** The page it was found on. */
+  pageUrl: string;
+  /** axe's CSS path to the element, e.g. ".header__icon > a". */
+  selector: string | null;
+  /** The element's own markup, trimmed to something readable. */
+  html: string | null;
+}
+
 export interface IssueLine {
   ruleId: string;
   impact: string;
@@ -130,6 +146,8 @@ export interface IssueLine {
   count: number;
   /** Pages it appears on. */
   pages: number;
+  /** Where to go and look. Absent only if the violation row had nothing usable. */
+  example?: IssueExample;
 }
 
 export interface ProspectScanSummary {
@@ -140,6 +158,38 @@ export interface ProspectScanSummary {
   violationCount: number;
   bySeverity: { critical: number; serious: number; moderate: number; minor: number };
   issues: IssueLine[];
+  /** Detected from the entry page; decides which platform's fix notes to show. */
+  platform: Platform | null;
+}
+
+/**
+ * axe stores `target` as an array of CSS selectors, and nests it one level
+ * deeper when the element sits inside an iframe. Flatten it and take the
+ * last, most specific entry.
+ */
+export function selectorOf(target: unknown): string | null {
+  const flat: string[] = [];
+  const walk = (value: unknown) => {
+    if (typeof value === "string") flat.push(value);
+    else if (Array.isArray(value)) value.forEach(walk);
+  };
+  walk(target);
+  const last = flat[flat.length - 1];
+  return last?.trim() ? last.trim().slice(0, 200) : null;
+}
+
+/**
+ * axe's `html` is the element's opening tag and contents. Long ones (a whole
+ * product card, say) are cut at the first tag boundary past the limit so the
+ * snippet still ends somewhere sensible.
+ */
+export function trimSnippet(html: string | null | undefined, max = 220): string | null {
+  const s = html?.replace(/\s+/g, " ").trim();
+  if (!s) return null;
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const lastGt = cut.lastIndexOf(">");
+  return (lastGt > max * 0.5 ? cut.slice(0, lastGt + 1) : cut) + " …";
 }
 
 export function shortName(ruleId: string, help: string): string {
@@ -157,9 +207,19 @@ export async function summarizeScan(scanId: string): Promise<ProspectScanSummary
       status: true,
       completedAt: true,
       pagesScanned: true,
+      platform: true,
       violationCount: true,
       violations: {
-        select: { ruleId: true, impact: true, description: true, helpUrl: true, scanPageId: true },
+        select: {
+          ruleId: true,
+          impact: true,
+          description: true,
+          helpUrl: true,
+          scanPageId: true,
+          target: true,
+          html: true,
+          scanPage: { select: { url: true } },
+        },
       },
     },
   });
@@ -178,6 +238,11 @@ export async function summarizeScan(scanId: string): Promise<ProspectScanSummary
         count: 0,
         pages: 0,
         pageIds: new Set(),
+        example: {
+          pageUrl: v.scanPage.url,
+          selector: selectorOf(v.target),
+          html: trimSnippet(v.html),
+        },
       };
       byRule.set(v.ruleId, line);
     }
@@ -206,5 +271,6 @@ export async function summarizeScan(scanId: string): Promise<ProspectScanSummary
     violationCount: scan.violationCount ?? scan.violations.length,
     bySeverity,
     issues,
+    platform: scan.platform,
   };
 }

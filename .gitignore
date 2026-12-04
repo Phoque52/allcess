@@ -20,3 +20,6 @@ media-source/
 .claude/
 .DS_Store
 *.log
+
+# Scratch files written by Claude
+Claude outputs/
