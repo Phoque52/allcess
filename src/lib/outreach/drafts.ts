@@ -16,8 +16,14 @@ import { shortNameNl, type ProspectScanSummary } from "@/lib/outreach/summary";
 
 export const reportUrl = (p: Pick<Prospect, "token">) => `${SITE_URL}/r/${p.token}`;
 export const unsubscribeUrl = (p: Pick<Prospect, "token">) => `${SITE_URL}/unsubscribe/${p.token}`;
-/** Where a first email sends people: signing up needs no reply and no card. */
+/** Kept for the store emails and the site; the agency pitch no longer uses it. */
 export const signupUrl = () => `${SITE_URL}/signup`;
+/**
+ * What one paid audit costs. Agencies get a one-off price they can mark up
+ * and bill on, which is the thing the free-trial pitch never gave them: 93
+ * emails offering a free signup brought no replies at all.
+ */
+export const AUDIT_PRICE = "€150";
 /** RFC 8058 one-click endpoint, for the List-Unsubscribe header. */
 export const oneClickUnsubscribeUrl = (p: Pick<Prospect, "token">) =>
   `${SITE_URL}/api/outreach/unsubscribe/${p.token}`;
@@ -98,9 +104,11 @@ function firstEmailNl(p: Prospect, summary: ProspectScanSummary): Draft {
         "",
         `Het volledige rapport, zonder account (in het Engels): ${reportUrl(p)}`,
         "",
-        "Ik schrijf bureaus aan omdat de webshops van jullie klanten dezelfde check nodig hebben, en steeds meer klanten ernaar vragen sinds de European Accessibility Act afgelopen juni is ingegaan. Allcess groepeert bevindingen per oplossing in plaats van per pagina, dus één aanpassing in het thema die 40 pagina's oplost, staat er als één regel. Elke scan is te exporteren als gedateerd PDF-rapport dat je aan je klant kunt geven.",
+        `Dat rapport is gratis en blijft gratis. Wat ik aanbied is de betaalde versie ervan, voor de webshops van je klanten: ${AUDIT_PRICE} per webshop, eenmalig. Alle pagina's in plaats van een steekproef, bevindingen gegroepeerd per oplossing in plaats van per pagina, elk met het element en wat er moet veranderen, als gedateerd PDF-rapport dat je aan je klant kunt geven. Binnen vijf werkdagen.`,
         "",
-        `Als dat nuttig lijkt, kun je gratis een klantwebshop scannen op ${signupUrl()} — geen creditcard, en geen gesprek met mij. Zo niet, dan is het rapport hierboven van jou.`,
+        "De European Accessibility Act geldt sinds juni 2025 en dit jaar kwamen de eerste uitspraken, dus klanten beginnen ernaar te vragen. Zo kun je ze antwoorden zonder zelf een toegankelijkheidspraktijk op te bouwen.",
+        "",
+        "Wil je er een? Stuur het adres van de webshop terug. Zo niet, dan is het rapport hierboven van jou.",
         "",
         "Groet,",
         "Ayaz",
@@ -164,9 +172,11 @@ export function firstEmail(p: Prospect, summary: ProspectScanSummary): Draft {
         "",
         `Full report, no sign-up: ${reportUrl(p)}`,
         "",
-        "I'm writing to agencies because your clients' stores need the same check, and more of them are asking since the European Accessibility Act came into force last June. Allcess groups findings by fix instead of by page, so one theme edit that clears 40 pages shows up as a single line, and every scan exports to a dated PDF you can hand to the client.",
+        `That report is free and stays free. What I'm writing to offer is the paid version of it, for your clients' stores: ${AUDIT_PRICE} per store, once. Every page crawled instead of a sample, findings grouped by the fix rather than by page, each one with the element and what to change, as a dated PDF you can hand to the client. Within five working days.`,
         "",
-        `If that's useful, you can scan a client store free at ${signupUrl()} — no card, and no call with me. If not, the report above is yours to keep.`,
+        "The European Accessibility Act has been in force since June 2025 and the first rulings landed this year, so clients are starting to ask. This is a way to answer them without building an accessibility practice of your own.",
+        "",
+        "If you want one, reply with the store's address. If not, the report above is yours to keep.",
         "",
         "Ayaz",
         "Allcess, allcess.com",
